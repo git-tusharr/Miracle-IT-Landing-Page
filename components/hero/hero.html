@@ -23,7 +23,7 @@
         <!-- Live Availability Tag -->
         <div class="hero-tag">
           <span class="pulsing-dot" aria-hidden="true"></span>
-          <span class="hero-tag-text">Bhopal's Practical IT Academy • M.P. Nagar Center</span>
+          <span class="hero-tag-text">Central India's Practical IT Academy • HQ: M.P. Nagar, Bhopal</span>
         </div>
 
         <!-- Approved Exact Headline with Elevated Visual Hierarchy -->
@@ -32,9 +32,9 @@
           <span class="hero-title-highlight">Start With The Right Course.<span class="title-laser-glow" aria-hidden="true"></span></span>
         </h1>
 
-        <!-- Approved Supporting Copy with Course & Bhopal Context -->
+        <!-- Approved Supporting Copy with Course & Central India Context -->
         <p class="hero-subtitle">
-          Explore <span class="sub-pill">Full Stack</span>, <span class="sub-pill">Data Analytics</span>, <span class="sub-pill">AI/ML</span>, <span class="sub-pill">Cybersecurity</span> and other career-focused learning options in Bhopal.
+          Explore <span class="sub-pill">Full Stack</span>, <span class="sub-pill">Data Analytics</span>, <span class="sub-pill">AI/ML</span>, <span class="sub-pill">Cybersecurity</span> and other career-focused learning options across Central India.
         </p>
 
         <!-- Primary & Secondary Conversion CTAs -->
@@ -141,7 +141,7 @@
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
               <div class="search-cli-path">
-                <span class="cli-user">miracle-it@bhopal</span>:<span class="cli-dir">~/curriculum</span>$ <span class="cli-cmd">cat active_stack</span><span class="cli-blink">_</span>
+                <span class="cli-user">miracle-it@central-india</span>:<span class="cli-dir">~/curriculum</span>$ <span class="cli-cmd">cat active_stack</span><span class="cli-blink">_</span>
               </div>
             </div>
 
@@ -165,7 +165,7 @@
 
                 <div class="terminal-body code-font">
                   <div class="terminal-cli-bar" aria-hidden="true">
-                    <span class="cli-prompt">miracle-it@bhopal:~$</span>
+                    <span class="cli-prompt">miracle-it@central-india:~$</span>
                     <span class="cli-typing">npm run career:assess --target="fullstack"</span>
                     <span class="cli-cursor">_</span>
                   </div>
@@ -174,7 +174,7 @@
 <span class="c-keyword">import</span> { assessBackground } <span class="c-keyword">from</span> <span class="c-string">'@miracle-it/academy'</span>;
 
 <span class="c-keyword">const</span> student = <span class="c-keyword">await</span> assessBackground({
-  city: <span class="c-string">'Bhopal (M.P. Nagar)'</span>,
+  region: <span class="c-string">'Central India (HQ: M.P. Nagar, Bhopal)'</span>,
   background: <span class="c-string">'BCA / B.Tech / Non-IT'</span>,
   handsOnGoal: <span class="c-number">0.70</span> <span class="c-comment">// 70% Lab Coding</span>
 });
@@ -195,7 +195,7 @@
                     <span>LIVE COMPILER: 0 ERRORS</span>
                   </div>
                   <div class="term-branch-badge">
-                    <span>git:(main) ✓ Bhopal Campus</span>
+                    <span>git:(main) ✓ Central India Labs</span>
                   </div>
                 </div>
               </article>
@@ -217,17 +217,17 @@
 
                 <div class="terminal-body code-font">
                   <div class="terminal-cli-bar" aria-hidden="true">
-                    <span class="cli-prompt">miracle-it@bhopal:~$</span>
-                    <span class="cli-typing">python train_model.py --dataset="bhopal_ai"</span>
+                    <span class="cli-prompt">miracle-it@central-india:~$</span>
+                    <span class="cli-typing">python train_model.py --dataset="central_india_ai"</span>
                     <span class="cli-cursor">_</span>
                   </div>
 
                   <pre class="code-snippet"><code><span class="c-comment"># Miracle IT AI &amp; Machine Learning Track</span>
 <span class="c-keyword">import</span> torch
-<span class="c-keyword">from</span> miracle_lab <span class="c-keyword">import</span> ModelTrainer, BhopalDataset
+<span class="c-keyword">from</span> miracle_lab <span class="c-keyword">import</span> ModelTrainer, MiracleDataset
 
 model = ModelTrainer(architecture=<span class="c-string">"Transformer"</span>)
-dataset = BhopalDataset.load(domain=<span class="c-string">"Enterprise Predictive Analytics"</span>)
+dataset = MiracleDataset.load(domain=<span class="c-string">"Enterprise Predictive Analytics"</span>)
 
 <span class="c-comment"># Train on real-world datasets in academy lab</span>
 metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<span class="c-number">0.001</span>)
@@ -243,7 +243,7 @@ metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<sp
                     <span>ACCURACY: 96.4% • LIVE API</span>
                   </div>
                   <div class="term-branch-badge">
-                    <span>git:(main) ✓ Bhopal Campus</span>
+                    <span>git:(main) ✓ Central India Labs</span>
                   </div>
                 </div>
               </article>
@@ -265,7 +265,7 @@ metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<sp
 
                 <div class="terminal-body code-font">
                   <div class="terminal-cli-bar" aria-hidden="true">
-                    <span class="cli-prompt">miracle-it@bhopal:~$</span>
+                    <span class="cli-prompt">miracle-it@central-india:~$</span>
                     <span class="cli-typing">psql -d miracle_academy -f student_growth.sql</span>
                     <span class="cli-cursor">_</span>
                   </div>
@@ -278,7 +278,7 @@ metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<sp
     github_commits,
     <span class="c-fn">AVG</span>(lab_score) <span class="c-keyword">OVER</span> (<span class="c-keyword">PARTITION BY</span> track_name) <span class="c-keyword">AS</span> avg_lab_rating
   <span class="c-keyword">FROM</span> miracle_academy_cohort_2026
-  <span class="c-keyword">WHERE</span> center_location = <span class="c-string">'M.P. Nagar, Bhopal'</span>
+  <span class="c-keyword">WHERE</span> region = <span class="c-string">'Central India'</span> <span class="c-keyword">AND</span> hq = <span class="c-string">'M.P. Nagar, Bhopal'</span>
 )
 <span class="c-keyword">SELECT</span> track_name, <span class="c-fn">COUNT</span>(*) <span class="c-keyword">AS</span> job_ready_students
 <span class="c-keyword">FROM</span> student_growth
@@ -291,7 +291,7 @@ metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<sp
                     <span>QUERY EXEC: 12ms • 142 ROWS</span>
                   </div>
                   <div class="term-branch-badge">
-                    <span>git:(main) ✓ Bhopal Campus</span>
+                    <span>git:(main) ✓ Central India Labs</span>
                   </div>
                 </div>
               </article>

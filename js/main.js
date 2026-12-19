@@ -213,7 +213,7 @@ async function assemblePage() {
   // Fire analytics page_view event
   if (typeof window.trackEvent === 'function') {
     window.trackEvent('page_view', {
-      page: 'Career Counselling Landing Page (Bhopal)',
+      page: 'Career Counselling Landing Page (Central India)',
       path: window.location.pathname
     });
   }

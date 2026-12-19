@@ -22,10 +22,10 @@ const SITE_CONFIG = {
   
   whatsapp: "+917880003127", // Official WhatsApp Number with country code
   whatsappDisplay: "+91 78800 03127",
-  whatsappDefaultMessage: "Hello Miracle IT, I want to book a free career counselling visit in Bhopal.",
+  whatsappDefaultMessage: "Hello Miracle IT, I want to book a free career counselling visit.",
 
-  // Physical Location & Directions [M.P. Nagar, Bhopal Main Campus]
-  locationHub: "M.P. Nagar, Bhopal",
+  // Physical Location & Directions [M.P. Nagar, Bhopal Main Office]
+  locationHub: "Main Office: M.P. Nagar, Bhopal",
   address: "Plot No.80, 3rd Floor, Aakriti Complex, Zone-2, M.P.Nagar, Bhopal, M.P.",
   addressShort: "Zone-2, M.P. Nagar, Bhopal (M.P.)",
   landmark: "Near Sargam Cinema & Chetak Bridge • Aakriti Complex Zone-2",

@@ -36,7 +36,7 @@ function initWhyMiracleIt(container = document) {
     'Classroom Formula',
     'Capstones & Mentors',
     '1-on-1 Code Audits',
-    'Bhopal Comparison',
+    'Institute Comparison',
     'Ethical Pledge'
   ];
 
