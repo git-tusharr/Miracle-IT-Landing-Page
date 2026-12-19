@@ -76,10 +76,10 @@
   <!-- Global Design System & Component Stylesheets (Preloaded for Zero Layout Shift) -->
   <link rel="stylesheet" href="./css/global.css?v=7.0">
   <link rel="stylesheet" href="./components/header/header.css?v=7.2">
-  <link rel="stylesheet" href="./components/hero/hero.css?v=6.0">
+  <link rel="stylesheet" href="./components/hero/hero.css?v=6.3">
   <link rel="stylesheet" href="./components/problem/problem.css?v=7.0">
   <link rel="stylesheet" href="./components/courses/courses.css?v=7.0">
-  <link rel="stylesheet" href="./components/why-miracle-it/why-miracle-it.css?v=7.1">
+  <link rel="stylesheet" href="./components/why-miracle-it/why-miracle-it.css?v=7.2">
   <link rel="stylesheet" href="./components/learning-experience/learning-experience.css?v=6.0">
   <link rel="stylesheet" href="./components/who-can-join/who-can-join.css?v=6.0">
   <link rel="stylesheet" href="./components/counselling-process/counselling-process.css?v=6.5">
@@ -468,7 +468,7 @@
      HERO SECTION COMPONENT — NEXT-GEN IMMERSIVE TECH BANNER
      Approved Copy per Client Specification with Interactive Code Sandbox
      ========================================================================== -->
-      <link rel="stylesheet" href="./components/hero/hero.css?v=5.1">
+      <link rel="stylesheet" href="./components/hero/hero.css?v=6.3">
       <section class="hero-section" id="hero" data-theme="light">
         <!-- Glowing Background Ambient Orbs -->
         <div class="hero-ambient-orb hero-orb-indigo" aria-hidden="true"></div>
@@ -2384,7 +2384,7 @@ metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<sp
      A Practical, Honest Approach to Tech Education
      Miracle IT Career Academy — Central India
      ========================================================================== -->
-      <link rel="stylesheet" href="./components/why-miracle-it/why-miracle-it.css?v=7.1">
+      <link rel="stylesheet" href="./components/why-miracle-it/why-miracle-it.css?v=7.2">
 
       <section class="section why-section" id="why-miracle-it" data-theme="midnight-slate">
         <div class="container why-container">
@@ -2397,6 +2397,53 @@ metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<sp
               We replaced traditional slide lecturing with hands-on system building, small cohorts, and daily 1-on-1
               code reviews across Central India (Main Office: M.P. Nagar, Bhopal).
             </p>
+          </div>
+
+          <!-- Core 4 Highlighted Pillars -->
+          <div class="why-highlights-grid" aria-label="Key Highlights of Miracle IT Career Academy">
+            <article class="why-highlight-card why-hl-blue">
+              <div class="why-hl-top">
+                <div class="why-hl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </div>
+                <span class="why-hl-badge">01 &bull; Core Focus</span>
+              </div>
+              <h3 class="why-hl-title">Hands-On Training</h3>
+              <p class="why-hl-desc">Daily coding labs, live debugging, and production-grade builds instead of passive slide theory.</p>
+            </article>
+
+            <article class="why-highlight-card why-hl-purple">
+              <div class="why-hl-top">
+                <div class="why-hl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                </div>
+                <span class="why-hl-badge">02 &bull; Credential</span>
+              </div>
+              <h3 class="why-hl-title">Globally Recognised Certificates</h3>
+              <p class="why-hl-desc">Verified skill certificates backed by evaluated lab hours, assessments, and live GitHub proof.</p>
+            </article>
+
+            <article class="why-highlight-card why-hl-emerald">
+              <div class="why-hl-top">
+                <div class="why-hl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                </div>
+                <span class="why-hl-badge">03 &bull; Outcomes</span>
+              </div>
+              <h3 class="why-hl-title">Future-Ready Alumni</h3>
+              <p class="why-hl-desc">Graduates equipped with modern AI workflows, cloud deployment skills, and system thinking.</p>
+            </article>
+
+            <article class="why-highlight-card why-hl-amber">
+              <div class="why-hl-top">
+                <div class="why-hl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </div>
+                <span class="why-hl-badge">04 &bull; Career</span>
+              </div>
+              <h3 class="why-hl-title">Job &amp; Interview Support</h3>
+              <p class="why-hl-desc">Dedicated mock technical interviews, ATS resume clinics, portfolio reviews, and hiring referrals.</p>
+            </article>
           </div>
 
           <!-- Realistic Physical Tablet Frame Stage -->
@@ -2659,9 +2706,9 @@ metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<sp
                                 <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                               </svg>
                             </div>
-                            <h4 class="pillar-heading">Verified Skill Certification</h4>
+                            <h4 class="pillar-heading">Globally Recognised Certificates</h4>
                             <p class="pillar-sub">
-                              Earn a recognized credential from Miracle IT documenting evaluated competencies, practical
+                              Earn globally recognised certificates from Miracle IT documenting evaluated competencies, practical
                               project hours, and verified GitHub links to validate your capabilities.
                             </p>
                             <div class="pillar-footer-tag">
@@ -6239,13 +6286,14 @@ metrics = model.train(epochs=<span class="c-number">50</span>, learning_rate=<sp
                       d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                   </svg>
                 </a>
-                <span class="footer-social-btn social-linkedin is-unlinked" aria-label="LinkedIn" title="LinkedIn"
-                  role="img">
+                <a href="https://www.linkedin.com/company/miracle-it-career/" target="_blank"
+                  rel="noopener noreferrer" class="footer-social-btn social-linkedin" aria-label="LinkedIn"
+                  title="Follow on LinkedIn">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                     <path
                       d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                   </svg>
-                </span>
+                </a>
                 <a href="https://youtube.com/@miraclebhopal?si=g7GUZQXygGpWVFoy" target="_blank"
                   rel="noopener noreferrer" class="footer-social-btn social-youtube" aria-label="YouTube"
                   title="Follow on YouTube">
