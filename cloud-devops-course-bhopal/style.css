@@ -1783,76 +1783,236 @@ code, pre, .font-mono, .code-text {
 
 .testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
   margin-bottom: 2.5rem;
 }
 
+@media (min-width: 961px) {
+  .testimonials-grid > .testimonial-box:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 0.75rem);
+    justify-self: center;
+  }
+}
+
+.proof-course-section .testimonial-box,
 .testimonial-box {
-  background: #0D121F;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 1.6rem 1.35rem;
+  border-radius: 22px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 18px;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 36px -12px rgba(2, 6, 23, 0.55);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease;
+}
+
+.proof-course-section .testimonial-box:hover,
+.testimonial-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 46px -12px rgba(2, 6, 23, 0.72);
+}
+
+/* Solid background-color ensures immunity to global background-image: none !important */
+.proof-course-section .testimonial-box.card-lavender,
+.proof-course-section .testimonial-box:nth-child(4n + 1),
+.testimonial-box.card-lavender,
+.testimonial-box:nth-child(4n + 1) {
+  background-color: #6B63EB !important;
+  color: #FFFFFF !important;
+}
+
+.proof-course-section .testimonial-box.card-butter,
+.proof-course-section .testimonial-box:nth-child(4n + 2),
+.testimonial-box.card-butter,
+.testimonial-box:nth-child(4n + 2) {
+  background-color: #EFEA78 !important;
+  color: #090D16 !important;
+}
+
+.proof-course-section .testimonial-box.card-mint,
+.proof-course-section .testimonial-box:nth-child(4n + 3),
+.testimonial-box.card-mint,
+.testimonial-box:nth-child(4n + 3) {
+  background-color: #8DE4C7 !important;
+  color: #090D16 !important;
+}
+
+.proof-course-section .testimonial-box.card-peach,
+.proof-course-section .testimonial-box:nth-child(4n + 4),
+.testimonial-box.card-peach,
+.testimonial-box:nth-child(4n + 4) {
+  background-color: #FBC093 !important;
+  color: #090D16 !important;
+}
+
+.testimonial-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 205px;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: rgba(15, 23, 42, 0.14);
+}
+
+.testimonial-photo {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.testimonial-box:hover .testimonial-photo {
+  transform: scale(1.04);
+}
+
+.testimonial-content {
   display: flex;
   flex-direction: column;
-  position: relative;
-  transition: transform 250ms ease, border-color 250ms ease;
+  padding: 6px 4px 2px 0;
+  min-width: 0;
 }
 
-.testimonial-box:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 122, 0, 0.35);
+.testimonial-head {
+  margin-bottom: 0.65rem;
 }
 
-.testimonial-stars {
-  color: #F59E0B;
-  display: flex;
-  gap: 3px;
-  margin-bottom: 0.85rem;
+.proof-course-section .testimonial-box .testimonial-name,
+.testimonial-box .testimonial-name {
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.02em;
+  color: #090D16 !important;
 }
 
-.testimonial-stars svg {
-  width: 15px;
-  height: 15px;
-  fill: currentColor;
+.proof-course-section .testimonial-box .testimonial-role,
+.testimonial-box .testimonial-role {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1E293B !important;
 }
 
-.testimonial-quote {
-  font-size: 0.88rem;
-  color: #E2E8F0;
-  line-height: 1.6;
-  margin-bottom: 1.25rem;
+.proof-course-section .testimonial-box .testimonial-quote,
+.testimonial-box .testimonial-quote {
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: #0F172A !important;
+  line-height: 1.52;
+  margin: 0 0 0.9rem 0;
   flex: 1;
-  font-style: italic;
+  font-style: normal;
 }
 
-.testimonial-author {
+/* Lavender card keeps crisp white/light ink */
+.proof-course-section .testimonial-box.card-lavender .testimonial-name,
+.proof-course-section .testimonial-box:nth-child(4n + 1) .testimonial-name,
+.testimonial-box.card-lavender .testimonial-name {
+  color: #FFFFFF !important;
+}
+
+.proof-course-section .testimonial-box.card-lavender .testimonial-role,
+.proof-course-section .testimonial-box:nth-child(4n + 1) .testimonial-role,
+.testimonial-box.card-lavender .testimonial-role {
+  color: #EDE9FE !important;
+}
+
+.proof-course-section .testimonial-box.card-lavender .testimonial-quote,
+.proof-course-section .testimonial-box:nth-child(4n + 1) .testimonial-quote,
+.testimonial-box.card-lavender .testimonial-quote {
+  color: #FFFFFF !important;
+}
+
+.testimonial-footer {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
 }
 
-.author-img {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1.5px solid #FF7A00;
-  flex-shrink: 0;
-}
-
-.author-info h4 {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  margin: 0;
-}
-
-.author-info span {
+.proof-course-section .testimonial-box .testimonial-verified,
+.testimonial-box .testimonial-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
   font-size: 0.72rem;
-  color: #94A3B8;
+  font-weight: 700;
+  padding: 0.26rem 0.6rem;
+  border-radius: 9999px;
+  background-color: rgba(15, 23, 42, 0.14);
+  color: #090D16 !important;
+}
+
+.proof-course-section .testimonial-box.card-lavender .testimonial-verified,
+.proof-course-section .testimonial-box:nth-child(4n + 1) .testimonial-verified,
+.testimonial-box.card-lavender .testimonial-verified {
+  background-color: rgba(11, 18, 33, 0.28);
+  color: #FFFFFF !important;
+}
+
+.testimonial-arrow-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: #0B1221 !important;
+  color: #FFFFFF !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.28);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+
+.testimonial-box:hover .testimonial-arrow-btn {
+  transform: translate(2px, 2px) scale(1.06);
+  background-color: #020617 !important;
+}
+
+@media (max-width: 960px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .proof-course-section .testimonial-box,
+  .testimonial-box {
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    padding: 11px;
+    border-radius: 18px;
+  }
+  .testimonial-photo-wrap {
+    min-height: 162px;
+    border-radius: 12px;
+  }
+  .proof-course-section .testimonial-box .testimonial-name,
+  .testimonial-box .testimonial-name {
+    font-size: 1.04rem;
+  }
+  .proof-course-section .testimonial-box .testimonial-quote,
+  .testimonial-box .testimonial-quote {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .testimonial-arrow-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -3219,14 +3379,6 @@ code, pre, .font-mono, .code-text {
 
   .course-header-actions {
     gap: 0.5rem;
-  }
-
-  .testimonial-box {
-    padding: 1.35rem 1.1rem;
-  }
-
-  .testimonial-quote {
-    font-size: 0.86rem;
   }
 
   .student-hire-card {

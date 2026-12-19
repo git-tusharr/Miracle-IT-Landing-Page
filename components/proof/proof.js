@@ -11,7 +11,7 @@ function initProof(container = document) {
   if (section.dataset.proofInitialized === 'true') return;
   section.dataset.proofInitialized = 'true';
 
-  const tracks = section.querySelectorAll('.marquee-track');
+  const tracks = section.querySelectorAll('.marquee-track, .proof-testimonials-track');
   tracks.forEach(track => {
     // Mobile touch pause / resume
     track.addEventListener('touchstart', () => {

@@ -834,214 +834,214 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
   }
 }
 
-/* Testimonial Review Card */
-.proof-review-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 15%;
-  right: 15%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent);
-  pointer-events: none;
-}
-
+/* Split-Portrait Pastel Testimonial Card (Matches Editorial Reference) */
 .proof-review-card {
   flex-shrink: 0;
-  width: clamp(320px, 30vw, 410px);
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-2xl, 22px);
-  padding: 1.4rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.1rem;
-  box-shadow: 
-    0 14px 40px -10px rgba(0, 0, 0, 0.8),
-    0 0 25px rgba(255, 122, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  user-select: none;
+  width: clamp(390px, 34vw, 460px);
+  min-height: 224px;
+  border-radius: 22px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: 18px;
+  align-items: stretch;
   position: relative;
-  transition: 
+  overflow: hidden;
+  user-select: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 36px -12px rgba(2, 6, 23, 0.55);
+  transition:
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+    box-shadow 0.35s ease;
+}
+
+.proof-review-card::before {
+  display: none;
 }
 
 .proof-review-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  border-color: rgba(255, 122, 0, 0.45);
-  box-shadow: 
-    0 24px 50px -10px rgba(0, 0, 0, 0.95),
-    0 0 35px rgba(255, 122, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 24px 48px -12px rgba(2, 6, 23, 0.72);
 }
 
-/* Card Header: Rating Stars & Verified Badge */
-.proof-review-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+/* Pastel Color Variants (High-Contrast Explicit Typography Overrides) */
+.proof-section .proof-review-card.card-lavender,
+.proof-review-card.card-lavender {
+  background-color: #6B63EB !important;
+  background-image: linear-gradient(145deg, #756DF2 0%, #5F57DF 100%) !important;
+  color: #FFFFFF !important;
 }
 
-.proof-stars-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: #F59E0B;
+.proof-section .proof-review-card.card-butter,
+.proof-review-card.card-butter {
+  background-color: #EFEA78 !important;
+  background-image: linear-gradient(145deg, #F5F28B 0%, #E7E168 100%) !important;
+  color: #090D16 !important;
 }
 
-.proof-star-svg {
-  width: 17px;
-  height: 17px;
-  fill: #FBBF24;
-  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.5));
+.proof-section .proof-review-card.card-mint,
+.proof-review-card.card-mint {
+  background-color: #8DE4C7 !important;
+  background-image: linear-gradient(145deg, #9CECD1 0%, #7BD9BA 100%) !important;
+  color: #090D16 !important;
 }
 
-.proof-review-badge {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #10B981;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  border-radius: var(--radius-full, 9999px);
-  padding: 0.2rem 0.55rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+.proof-section .proof-review-card.card-peach,
+.proof-review-card.card-peach {
+  background-color: #FBC093 !important;
+  background-image: linear-gradient(145deg, #FDCB9F 0%, #F5B17E 100%) !important;
+  color: #090D16 !important;
 }
 
-/* Card Body: Review Quote */
-.proof-review-body {
+/* Left Column: Rounded Portrait Photo */
+.proof-card-photo-wrap {
   position: relative;
-  flex-grow: 1;
-}
-
-.proof-review-text {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #E2E8F0;
-  margin: 0;
-  font-style: normal;
-  position: relative;
-  z-index: 1;
-}
-
-/* Card Footer: Student Profile */
-.proof-review-author {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.proof-author-avatar-wrap {
-  position: relative;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  padding: 2.5px;
-  background: #E2E8F0;
-  overflow: hidden;
-  flex-shrink: 0;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 
-    0 4px 14px rgba(15, 23, 42, 0.08),
-    0 0 12px rgba(6, 182, 212, 0.18);
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-  transform: translateZ(0);
-  transition: box-shadow 0.35s ease, transform 0.35s ease;
-}
-
-.proof-author-avatar-wrap::before {
-  content: '';
-  position: absolute;
-  inset: -150%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 230deg,
-    rgba(6, 182, 212, 0) 240deg,
-    #06B6D4 280deg,
-    #FF7A00 325deg,
-    #38BDF8 355deg,
-    transparent 360deg
-  );
-  animation: borderBeamRotate 5s linear infinite;
-  pointer-events: none;
-  z-index: 0;
-  will-change: transform;
-}
-
-/* Stagger the animated border light effect across cards for a fluid wave */
-.proof-review-card:nth-child(4n + 1) .proof-author-avatar-wrap::before { animation-delay: 0s; }
-.proof-review-card:nth-child(4n + 2) .proof-author-avatar-wrap::before { animation-delay: -1.25s; }
-.proof-review-card:nth-child(4n + 3) .proof-author-avatar-wrap::before { animation-delay: -2.5s; }
-.proof-review-card:nth-child(4n + 4) .proof-author-avatar-wrap::before { animation-delay: -3.75s; }
-
-.proof-review-card:hover .proof-author-avatar-wrap {
-  box-shadow: 
-    0 6px 18px rgba(15, 23, 42, 0.14),
-    0 0 16px rgba(255, 122, 0, 0.35);
-}
-
-.proof-author-avatar {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  min-height: 192px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.14);
+}
+
+.proof-card-photo {
+  width: 100%;
+  height: 100% !important;
   object-fit: cover;
   object-position: top center;
   display: block;
-  position: relative;
-  z-index: 1;
-  background: #0F172A;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.proof-author-meta {
+.proof-review-card:hover .proof-card-photo {
+  transform: scale(1.04);
+}
+
+/* Right Column: Typography & Corner Action Badge */
+.proof-card-content {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  padding: 6px 4px 2px 0;
   min-width: 0;
 }
 
-.proof-author-name {
-  font-size: 1rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  margin: 0;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.proof-card-head {
+  margin-bottom: 0.65rem;
 }
 
-.proof-author-role {
-  font-size: 0.78rem;
-  color: #38BDF8;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.proof-section .proof-review-card .proof-card-name,
+.proof-review-card .proof-card-name {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.02em;
+  color: #090D16 !important;
+}
+
+.proof-section .proof-review-card .proof-card-role,
+.proof-review-card .proof-card-role {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1E293B !important;
+}
+
+.proof-section .proof-review-card .proof-card-desc,
+.proof-review-card .proof-card-desc {
+  font-size: 0.87rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0 0 0.9rem 0;
+  flex: 1;
+  color: #0F172A !important;
+}
+
+/* Lavender card keeps crisp high-contrast light ink */
+.proof-section .proof-review-card.card-lavender .proof-card-name,
+.proof-review-card.card-lavender .proof-card-name {
+  color: #FFFFFF !important;
+}
+
+.proof-section .proof-review-card.card-lavender .proof-card-role,
+.proof-review-card.card-lavender .proof-card-role {
+  color: #EDE9FE !important;
+}
+
+.proof-section .proof-review-card.card-lavender .proof-card-desc,
+.proof-review-card.card-lavender .proof-card-desc {
+  color: #FFFFFF !important;
+}
+
+.proof-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.proof-section .proof-review-card .proof-card-verified,
+.proof-review-card .proof-card-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.26rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.14);
+  color: #090D16 !important;
+  letter-spacing: 0.01em;
+}
+
+.proof-section .proof-review-card.card-lavender .proof-card-verified,
+.proof-review-card.card-lavender .proof-card-verified {
+  background: rgba(11, 18, 33, 0.28);
+  color: #FFFFFF !important;
+}
+
+.proof-card-arrow-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #0B1221 !important;
+  color: #FFFFFF !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.28);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+
+.proof-review-card:hover .proof-card-arrow-btn {
+  transform: translate(2px, 2px) scale(1.06);
+  background: #020617;
 }
 
 @media (max-width: 768px) {
   .proof-review-card {
-    width: min(290px, calc(100vw - 36px));
-    padding: 1.15rem;
+    width: min(350px, calc(100vw - 36px));
+    min-height: 196px;
+    padding: 12px;
+    grid-template-columns: 128px 1fr;
+    gap: 14px;
+    border-radius: 18px;
   }
-  .proof-review-text {
-    font-size: 0.88rem;
+  .proof-card-photo-wrap {
+    min-height: 170px;
+    border-radius: 12px;
+  }
+  .proof-card-name {
+    font-size: 1.08rem;
+  }
+  .proof-card-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
 }
 
@@ -1050,20 +1050,35 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
    ========================================================================== */
 @media (max-width: 380px) {
   .proof-review-card {
-    width: min(265px, calc(100vw - 44px));
-    padding: 0.95rem 0.85rem;
+    width: min(305px, calc(100vw - 32px));
+    min-height: 176px;
+    padding: 10px;
+    grid-template-columns: 104px 1fr;
+    gap: 11px;
   }
 
-  .proof-author-avatar-wrap {
-    width: 52px;
-    height: 52px;
+  .proof-card-photo-wrap {
+    min-height: 154px;
   }
 
-  .proof-review-text {
-    font-size: 0.84rem;
-    line-height: 1.5;
+  .proof-card-name {
+    font-size: 0.98rem;
   }
 
+  .proof-card-role {
+    font-size: 0.74rem;
+  }
+
+  .proof-card-desc {
+    font-size: 0.78rem;
+    line-height: 1.42;
+  }
+
+  .proof-card-arrow-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
   .proof-student-card {
     width: 170px;
   }
@@ -1121,37 +1136,29 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
 
 
 
-.section-light .proof-review-card {
-  background: #FFFFFF !important;
-  border: 1.5px solid #E2E8F0 !important;
-  border-top: 4px solid var(--color-brand) !important;
-  box-shadow: 0 8px 25px -4px rgba(15, 23, 42, 0.07) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+/* Keep split-portrait pastel cards consistent in light/dark themes */
+.section-light .proof-review-card.card-lavender {
+  background-color: #6B63EB !important;
+  background-image: linear-gradient(145deg, #756DF2 0%, #5F57DF 100%) !important;
+  color: #FFFFFF !important;
 }
 
-.section-light .proof-review-card:hover {
-  border-color: var(--color-brand) !important;
-  border-top-color: var(--color-brand) !important;
-  box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.12), 0 0 20px rgba(255, 122, 0, 0.15) !important;
+.section-light .proof-review-card.card-butter {
+  background-color: #EFEA78 !important;
+  background-image: linear-gradient(145deg, #F5F28B 0%, #E7E168 100%) !important;
+  color: #090D16 !important;
 }
 
-.section-light .proof-review-text {
-  color: #334155 !important;
+.section-light .proof-review-card.card-mint {
+  background-color: #8DE4C7 !important;
+  background-image: linear-gradient(145deg, #9CECD1 0%, #7BD9BA 100%) !important;
+  color: #090D16 !important;
 }
 
-.section-light .proof-author-name,
-.section-light .proof-reviewer-name {
-  color: #0F172A !important;
-}
-
-.section-light .proof-author-meta,
-.section-light .proof-reviewer-meta {
-  color: #64748B !important;
-}
-
-.section-light .proof-review-author {
-  border-top-color: #E2E8F0 !important;
+.section-light .proof-review-card.card-peach {
+  background-color: #FBC093 !important;
+  background-image: linear-gradient(145deg, #FDCB9F 0%, #F5B17E 100%) !important;
+  color: #090D16 !important;
 }
 
 .section-light .proof-stat-item {
@@ -1180,7 +1187,7 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
 }
 
 .section-light .proof-testimonials-title {
-  color: #0F172A !important;
+  color: #F8FAFC !important;
   font-size: clamp(1.65rem, 2.5vw, 2.25rem) !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
@@ -1188,9 +1195,9 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
 }
 
 .section-light .proof-slider-pill {
-  background: #FFF7ED !important;
-  border: 1px solid #FED7AA !important;
-  color: #C2410C !important;
+  background: rgba(255, 122, 0, 0.14) !important;
+  border: 1px solid rgba(255, 122, 0, 0.35) !important;
+  color: #FF9433 !important;
   box-shadow: 0 1px 4px rgba(255, 122, 0, 0.08) !important;
   font-weight: 700 !important;
   font-size: 0.76rem !important;
@@ -1205,7 +1212,7 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
 }
 
 .section-light .proof-slider-sub {
-  color: #475569 !important;
+  color: #CBD5E1 !important;
   font-size: 0.96rem !important;
   max-width: 620px !important;
   line-height: 1.55 !important;
