@@ -1,2 +1,21 @@
+# Next.js
+.next/
+out/
+build/
+dist/
 
+# Dependencies
+node_modules/
+
+# Environment variables
+.env*.local
+
+# Scratch and debug files
 scratch/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db

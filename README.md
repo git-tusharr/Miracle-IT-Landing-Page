@@ -1,132 +1,184 @@
-# Miracle IT Career Academy — Career Counselling Landing Page
+# Miracle IT Career Academy — Next.js App Router Application
 
-A conversion-focused, modular career counselling system and course exploration website built for **Miracle IT Career Academy** in Bhopal, Madhya Pradesh.
-
----
-
-## 1. Tech Stack
-* **HTML5** (Semantic markup, accessible heading hierarchy, ARIA roles)
-* **CSS3** (Fluid clamp typography, custom properties/tokens, responsive Flexbox/Grid, zero framework overhead)
-* **Vanilla JavaScript** (ES6+ modular controllers, asynchronous fetch component loader, zero build tools or bundlers)
-
-> Strictly **zero** React, Next.js, Vue, Tailwind CSS, Bootstrap, jQuery, or heavy animation libraries.
+Production-ready, highly modular, scalable, and optimized Next.js 14 web application for **Miracle IT Career Academy** in Bhopal, Madhya Pradesh.
 
 ---
 
-## 2. How To Run Locally
+## 1. Project Overview & Architecture
 
-### Option A — VS Code + Live Server (Recommended)
-1. Extract the ZIP file onto your computer.
-2. Open **VS Code**.
-3. Select **File** > **Open Folder...** and choose the extracted `miracle-it-career-academy` folder.
-4. In the VS Code file explorer, right-click `index.html` and select **"Open with Live Server"** (or click "Go Live" at the bottom right).
-5. The website will open in your browser at `http://127.0.0.1:5500/` with all modular components loaded seamlessly.
+This application was migrated from a static HTML/CSS/JS structure into a modern **Next.js (App Router)** codebase with **React 18** and pure, high-performance vanilla CSS.
 
-### Option B — Instant 1-Click Launch (Windows)
-1. Double-click `start.bat` inside the project folder.
-2. Your default browser will immediately open to `http://localhost:3000`.
+### Key Architectural Highlights:
+- **Next.js App Router (`src/app/`)**: Full server-side rendering (SSR) by default with client components (`'use client'`) used strictly where interactive state or browser APIs are required (e.g. form submission, tabs, 3D carousel, sticky progress bar).
+- **Independently Editable Component System**: Every major section across the homepage and course pages is isolated in its own file under `src/components/`, enabling clean updates without breaking other parts of the site.
+- **Centralized Configuration (`src/config/siteConfig.js`)**: All phone numbers, WhatsApp links, campus addresses, and operating hours are centrally defined and propagated to all headers, footers, CTAs, and maps.
+- **Unified Lead Service & API Route (`src/app/api/counselling/route.js`)**: Secure server-side endpoint proxying submissions directly to Google Apps Script and Google Sheets, with attribution tracking (`utm_*`, `fbclid`, `fbp`, `fbc`).
+- **Complete Route Fidelity & SEO**: Full canonical links, OpenGraph metadata, JSON-LD educational organization schema, GTM & Meta Pixel integrations, and route rewrites matching previous static URLs.
 
 ---
 
-## 3. Project & Component Architecture
-
-Every section of the master landing page is isolated in its own folder with its own HTML template, CSS styling, and JS controller:
+## 2. Directory Structure
 
 ```text
-/
-├── index.html                           # Master landing page shell (Live Server entry point)
-├── README.md                            # Documentation & maintenance guide
-├── server.js                            # Zero-dependency local testing server
-├── start.bat                            # 1-click launcher for Windows
+miracle-it-career-academy/
+├── public/                                  # Static Assets (Images, Favicons, Badges)
+│   ├── assets/                              # Brand logos, hero graphics, tech icons
+│   ├── PlacedStudentsMiracleIt/             # Authentic student placement photos
+│   ├── TestimonialImages/                   # Real alumni reviews & proof
+│   ├── MetaAds/                             # Meta (FB/IG) Paid Campaign landing pages
+│   └── site.webmanifest                     # PWA / Mobile Web App Manifest
 │
-├── css/
-│   └── global.css                       # Central design system, typography, resets, button styles
+├── src/
+│   ├── app/                                 # Next.js App Router Directory
+│   │   ├── layout.jsx                       # Root Layout: GTM, Meta Pixel, Schema.org, Header/Footer
+│   │   ├── page.jsx                         # Master Homepage: Assembles all modular sections
+│   │   ├── globals.css                      # Unified Global Design System & Component Tokens
+│   │   ├── courses.css                      # Scoped Course Landing Pages Stylesheet
+│   │   │
+│   │   ├── full-stack-course-bhopal/        # Full Stack Route (/full-stack-course-bhopal/)
+│   │   │   └── page.jsx
+│   │   ├── data-analytics-course-bhopal/    # Data Analytics Route (/data-analytics-course-bhopal/)
+│   │   │   └── page.jsx
+│   │   ├── ai-ml-course-bhopal/             # AI & Machine Learning Route (/ai-ml-course-bhopal/)
+│   │   │   └── page.jsx
+│   │   ├── cybersecurity-course-bhopal/     # Cybersecurity Route (/cybersecurity-course-bhopal/)
+│   │   │   └── page.jsx
+│   │   ├── cloud-devops-course-bhopal/      # Cloud & DevOps Route (/cloud-devops-course-bhopal/)
+│   │   │   └── page.jsx
+│   │   │
+│   │   ├── visit-bhopal/                    # Campus Location & Transit Matrix (/visit-bhopal/)
+│   │   │   └── page.jsx
+│   │   ├── thank-you/                       # Post-Submission Confirmation (/thank-you/)
+│   │   │   └── page.jsx
+│   │   │
+│   │   └── api/
+│   │       └── counselling/
+│   │           └── route.js                 # POST Lead Ingestion & Google Sheet Proxy
+│   │
+│   ├── components/                          # REUSABLE & INDEPENDENT COMPONENTS
+│   │   ├── layout/                          # Global Layout Components
+│   │   │   ├── Header.jsx                   # Sticky Header & Navigation Drawer
+│   │   │   ├── Footer.jsx                   # Institutional Footer & Legal Modals
+│   │   │   ├── MobileStickyCTA.jsx          # Mobile Quick-Action Bar
+│   │   │   └── ScrollProgressBar.jsx        # Smooth Top Laser Progress Indicator
+│   │   │
+│   │   ├── common/                          # Shared Utility Components
+│   │   │   ├── CounsellingForm.jsx          # Validated Lead Capture Form (Honeypot + Slots)
+│   │   │   └── UtmTracker.jsx               # Client-Side UTM & Attribution Capturer
+│   │   │
+│   │   ├── home/                            # Homepage Major Section Components
+│   │   │   ├── HeroSection.jsx              # 3D Folder Card & Code Sandbox Tabs
+│   │   │   ├── PlacedStudentsSection.jsx    # Infinite Placed Students Marquee
+│   │   │   ├── ProblemSection.jsx           # 3 Career Dilemma Cards & Trap vs Fix
+│   │   │   ├── CoursesSection.jsx           # Editorial Course Selector & Preview Card
+│   │   │   ├── WhyMiracleSection.jsx        # 5-Chapter Horizontal Tablet Story
+│   │   │   ├── LearningExperienceSection.jsx # 3D Coverflow Facility Showcase
+│   │   │   ├── WhoCanJoinSection.jsx        # 4 Audience Background Profiles
+│   │   │   ├── ProofSection.jsx             # Dual-Track Kinetic Marquee & Testimonials
+│   │   │   ├── LocationSection.jsx          # Campus Map Switcher & 3D Regional Carousel
+│   │   │   ├── FAQSection.jsx               # Editorial 2-Column Accordion
+│   │   │   └── FinalCTASection.jsx          # Final CTA Header & Embedded Form
+│   │   │
+│   │   └── courses/                         # Course Specific Section Components
+│   │       ├── fullstack/                   # FullStackHero, Curriculum, Projects, etc.
+│   │       ├── data-analytics/              # DataAnalyticsHero, Curriculum, Projects, etc.
+│   │       ├── aiml/                        # AimlHero, Curriculum, Projects, etc.
+│   │       ├── cybersecurity/               # CybersecurityHero, Curriculum, Projects, etc.
+│   │       └── cloud-devops/                # CloudDevOpsHero, Curriculum, Projects, etc.
+│   │
+│   ├── config/
+│   │   ├── siteConfig.js                    # Central Phone, WhatsApp, Centers, URLs
+│   │   └── coursesData.js                   # Master structured curriculum & tech data
+│   │
+│   └── utils/
+│       ├── analytics.js                     # Safe Event Tracking (GTM, Meta Pixel, CTA)
+│       └── leadService.js                   # Client-side Lead Normalization & Attribution
 │
-├── js/
-│   ├── config.js                        # Central business config (Phone, WhatsApp, Address, Map)
-│   ├── utm.js                           # UTM query capture & sessionStorage attribution persistence
-│   ├── analytics.js                     # Safe event bus (trackEvent) & CTA click tracking
-│   ├── lead-service.js                  # Async lead submission abstraction (demo simulation + API ready)
-│   └── main.js                          # Master Live Server component loader & orchestrator
-│
-├── components/                          # INDEPENDENT MODULAR SECTIONS
-│   ├── header/                          # Sticky Header & Navigation Drawer (header.html/css/js)
-│   ├── hero/                            # Hero Section with approved copy & CTAs (hero.html/css/js)
-│   ├── problem/                         # Student Career Dilemmas & Pain Points (problem.html/css/js)
-│   ├── courses/                         # 6 Course Selection Cards (courses.html/css/js)
-│   ├── why-miracle-it/                  # Institutional Value Pillars & Transparency (why-miracle-it.html/css/js)
-│   ├── learning-experience/             # Classroom, Lab & Mentorship Showcase (learning-experience.html/css/js)
-│   ├── who-can-join/                    # Background Matching: Tech, Non-tech, Switchers (who-can-join.html/css/js)
-│   ├── counselling-process/             # 5-Step In-Person Counselling Timeline (counselling-process.html/css/js)
-│   ├── proof/                           # Verified GitHub & Curriculum Showcase (proof.html/css/js)
-│   ├── location/                        # M.P. Nagar Hub, Timing & Map (location.html/css/js)
-│   ├── faq/                             # Accessible Vanilla JS Accordion (faq.html/css/js)
-│   ├── counselling-form/                # High-Converting Lead Form with Validation (counselling-form.html/css/js)
-│   ├── final-cta/                       # Final High-Visibility CTA Section (final-cta.html/css/js)
-│   ├── footer/                          # Institutional Footer & Legal Disclaimers (footer.html/css/js)
-│   └── mobile-sticky-cta/               # Mobile Thumb-Zone CTA Bar: Call | WhatsApp | Book (mobile-sticky-cta.html/css/js)
-│
-├── assets/
-│   ├── images/                          # Clean SVG vector placeholders (Classroom, Lab, Projects, Mentorship)
-│   └── icons/                           # Clean vector icons
-│
-├── full-stack-course-bhopal/            # Standalone Full Stack Course Page (index.html, style.css, script.js)
-├── data-analytics-course-bhopal/        # Standalone Data Analytics Course Page (index.html, style.css, script.js)
-├── ai-ml-course-bhopal/                 # Standalone AI/ML Course Page (index.html, style.css, script.js)
-├── cybersecurity-course-bhopal/         # Standalone Cybersecurity Course Page (index.html, style.css, script.js)
-├── cloud-devops-course-bhopal/          # Standalone Cloud/DevOps Course Page (index.html, style.css, script.js)
-├── visit-bhopal/                        # Standalone Campus Visit & Directions Page
-├── thank-you/                           # Post-Submission Confirmation Page
-└── MetaAds/                             # Dedicated Meta (FB/IG) Ad Landing Pages & Campaign Hub
-    ├── index.html                       # Meta Ads Campaign Hub & Live UTM URL Generator
-    ├── aiml-landing/                    # AI & ML Paid Ad Landing Page
-    ├── data-analytics-landing/          # Data Analytics Paid Ad Landing Page
-    ├── data-science-landing/            # Data Science Paid Ad Landing Page
-    └── fullstack-landing/               # Full Stack Web Dev Paid Ad Landing Page
+├── jsconfig.json                            # Path Alias Configuration (@/* -> ./src/*)
+├── next.config.mjs                          # Next.js Config (Rewrites, Headers, Trailing Slash)
+├── package.json                             # Dependencies & Scripts
+└── README.md                                # Project Documentation
+```
+
+---
+
+## 3. How to Run Locally
+
+### Prerequisites
+- Node.js (v18.17.0 or higher recommended, verified on Node v24)
+- NPM (v9 or higher)
+
+### Installation
+```bash
+# Install dependencies
+npm install
+```
+
+### Start Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Build and Start for Production
+```bash
+# Build the optimized production bundle
+npm run build
+
+# Start the production server
+npm run start
 ```
 
 ---
 
 ## 4. Central Business Configuration
 
-To update phone numbers, WhatsApp links, or address details across the **entire website**, edit just **one** file:
+To change contact phone numbers, WhatsApp messaging, campus address, or operating hours across the entire website, modify **one single file**:
 
-📁 **`js/config.js`**
+📁 **`src/config/siteConfig.js`**
 
 ```javascript
-const SITE_CONFIG = {
-  phone: "+917880003127",              // Official helpline
-  phoneDisplay: "+91 78800 03127",     // Formatted display text
-  email: "info@miracleinfoserv.com",   // Official academy email
-  whatsapp: "+917880003127",          // Official WhatsApp number
+export const SITE_CONFIG = {
+  phone: "+917880003127",
+  phoneDisplay: "+91 78800 03127",
+  whatsapp: "+917880003127",
   address: "Plot No.80, 3rd Floor, Aakriti Complex, Zone-2, M.P.Nagar, Bhopal, M.P.",
-  directionsUrl: "https://maps.google.com/?q=...",
-  apiBaseUrl: "/api/counselling"       // Backend CRM endpoint
+  landmark: "Near Sargam Cinema & Chetak Bridge • Aakriti Complex Zone-2",
+  counsellingHours: "Monday to Saturday: 10:00 AM – 7:00 PM (Sunday by appointment)",
+  // ...
 };
 ```
 
-All headers, footers, location cards, mobile sticky bars, and success screens will update automatically!
+All headers, footers, call buttons, WhatsApp links, and contact cards will update automatically.
 
 ---
 
-## 5. Client Verification Required
+## 5. Future AI-Assisted Editing Guide
 
-The following business items are configured with clean `[CLIENT TO VERIFY]` placeholders to prevent false or misleading claims:
-1. **Official Phone Number:** Replace placeholder in `js/config.js`.
-2. **Official WhatsApp Number:** Replace placeholder in `js/config.js`.
-3. **Exact Building Plot/Street Address:** Update in `js/config.js` (`address`, `landmark`).
-4. **Official Google Maps Pin:** Update `directionsUrl` and `mapEmbedUrl` in `js/config.js`.
-5. **Exact Course Fees & Batch Durations:** Marked as discussed transparently during the physical visit.
-6. **Real Classroom / Lab Photography:** Simply replace files in `assets/images/` with real JPG/PNG photographs of the same name.
+Every section is isolated to enable simple, zero-risk modifications:
+
+| If you want to modify... | Target File |
+| :--- | :--- |
+| **Hero Section & Folder Card** | `src/components/home/HeroSection.jsx` |
+| **Placed Students Marquee** | `src/components/home/PlacedStudentsSection.jsx` |
+| **Why Miracle IT Tablet Story** | `src/components/home/WhyMiracleSection.jsx` |
+| **Campus Directions & 3D Centers** | `src/components/home/LocationSection.jsx` |
+| **Common FAQ Accordion** | `src/components/home/FAQSection.jsx` |
+| **Final CTA & Booking Form** | `src/components/home/FinalCTASection.jsx` |
+| **Lead Form Fields & Validation** | `src/components/common/CounsellingForm.jsx` |
+| **Navigation & Mobile Drawer** | `src/components/layout/Header.jsx` |
+| **Full Stack Course Hero / Stages** | `src/components/courses/fullstack/FullStackHero.jsx` |
+| **Data Analytics Capstones** | `src/components/courses/data-analytics/DataAnalyticsProjects.jsx` |
+| **Global Theme Tokens & Colors** | `src/app/globals.css` |
 
 ---
 
-## 6. Backend / CRM Integration Hook
+## 6. Deployment Instructions
 
-The lead submission layer is completely abstracted in:
+This Next.js application is 100% ready for deployment on **Vercel**, **Netlify**, or any Node.js hosting platform:
 
-📁 **`js/lead-service.js`**
-
-When the client is ready to connect a real backend:
-1. Update `apiBaseUrl` in `js/config.js` to your endpoint (e.g. `https://api.miracleit.in/counselling`).
-2. `LeadService.submitCounsellingForm()` will automatically switch from local demo simulation to making a secure `POST` request with the JSON payload including form values and UTM marketing attribution parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`).
+### Deploy to Vercel (Recommended):
+1. Push this repository to GitHub/GitLab.
+2. Import the project in [Vercel](https://vercel.com).
+3. The framework preset `Next.js` is automatically detected.
+4. Click **Deploy**. All routes, static rewrites (`next.config.mjs`), and API routes will deploy instantly.

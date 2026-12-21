@@ -1,0 +1,2080 @@
+/* === cloud-devops-course-bhopal/hero.css === */
+/* ==========================================================================
+   MIRACLE IT — HERO COMPONENT STYLESHEET
+   Cloud & DevOps Course Landing Page Hero
+   Modular Component CSS: components/hero/hero.css
+   5 Separate Floating & Swapping Technology Cards
+   ========================================================================== */
+
+.course-theme-cloud-devops .course-hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.75rem, 5.5vw, 5.75rem) 0 clamp(3rem, 5vw, 4.5rem);
+  background-color: #FAFAFC;
+  background-image: 
+    radial-gradient(circle at 90% 12%, rgba(255, 153, 0, 0.12) 0%, rgba(255, 122, 0, 0.03) 40%, transparent 65%),
+    radial-gradient(circle at 10% 88%, rgba(37, 99, 235, 0.09) 0%, rgba(56, 189, 248, 0.03) 45%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.6) 100%);
+  border-bottom: 1px solid #E2E8F0;
+  color: #0F172A;
+}
+
+
+/* Ambient Network Backdrop */
+.course-theme-cloud-devops .hero-bg-network {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+
+.course-theme-cloud-devops .hero-grid-matrix {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 95%);
+}
+
+
+.course-theme-cloud-devops .hero-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation: heroOrbPulse 8s ease-in-out infinite alternate;
+}
+
+
+.course-theme-cloud-devops .hero-orb-aws {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 153, 0, 0.45) 0%, rgba(255, 122, 0, 0.1) 70%, transparent 100%);
+  top: -60px;
+  right: -40px;
+}
+
+
+.course-theme-cloud-devops .hero-orb-k8s {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(50, 108, 229, 0.4) 0%, rgba(36, 150, 237, 0.1) 70%, transparent 100%);
+  bottom: -60px;
+  left: -40px;
+  animation-delay: -4s;
+}
+
+
+@keyframes heroOrbPulse {
+  0% { transform: scale(0.92) translate(0, 0); opacity: 0.3; }
+  100% { transform: scale(1.08) translate(15px, 10px); opacity: 0.45; }
+}
+
+.course-theme-cloud-devops .hero-circuit-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.65;
+}
+
+
+.course-theme-cloud-devops .circuit-line {
+  animation: dashFlow 30s linear infinite;
+}
+
+
+.course-theme-cloud-devops .circuit-line-2 {
+  animation-direction: reverse;
+  animation-duration: 36s;
+}
+
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -1000; }
+}
+
+.course-theme-cloud-devops .course-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  align-items: center;
+  gap: clamp(1.75rem, 3.2vw, 3.25rem);
+  position: relative;
+  z-index: 1;
+}
+
+
+.course-theme-cloud-devops .hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 1.05rem;
+  border-radius: 9999px;
+  background: rgba(255, 122, 0, 0.08);
+  border: 1px solid rgba(255, 122, 0, 0.28);
+  margin-bottom: 1.35rem;
+  box-shadow: 0 2px 12px rgba(255, 122, 0, 0.1);
+}
+
+
+.course-theme-cloud-devops .pulsing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF7A00;
+  box-shadow: 0 0 10px #FF7A00;
+  animation: beaconPulse 2s infinite ease-in-out;
+}
+
+
+@keyframes beaconPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.course-theme-cloud-devops .hero-tag-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #C2410C;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+.course-theme-cloud-devops .course-hero-title {
+  font-size: clamp(2.4rem, 4.5vw, 3.85rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: #0F172A;
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+
+.course-theme-cloud-devops .hero-title-lead {
+  color: #0F172A;
+}
+
+
+.course-theme-cloud-devops .hero-title-highlight {
+  position: relative;
+  display: inline-block;
+  color: #FF7A00;
+  -webkit-text-fill-color: #FF7A00;
+  background: none;
+}
+
+
+.course-theme-cloud-devops .course-hero-desc {
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 2.25rem;
+  max-width: 560px;
+}
+
+
+.course-theme-cloud-devops .course-hero-cta-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+
+
+.course-theme-cloud-devops .hero-main-btn {
+  padding: 0.95rem 2rem;
+  font-weight: 700;
+  box-shadow: 0 10px 25px -5px rgba(255, 122, 0, 0.4);
+}
+
+
+/* HIGHLY OPTIMIZED & PROMINENTLY VISIBLE "EXPLORE CURRICULUM" BUTTON */
+.course-theme-cloud-devops .hero-secondary-btn, .course-theme-cloud-devops .course-hero-section .hero-secondary-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.55rem !important;
+  padding: 0.95rem 1.85rem !important;
+  font-weight: 700 !important;
+  font-size: 0.98rem !important;
+  color: #0F172A !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
+  text-decoration: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+
+.course-theme-cloud-devops .hero-secondary-btn span, .course-theme-cloud-devops .course-hero-section .hero-secondary-btn span {
+  color: #0F172A !important;
+  font-weight: 700 !important;
+}
+
+
+.course-theme-cloud-devops .hero-secondary-btn svg, .course-theme-cloud-devops .course-hero-section .hero-secondary-btn svg {
+  stroke: #2563EB !important;
+  transition: transform 0.25s ease !important;
+}
+
+
+.course-theme-cloud-devops .hero-secondary-btn:hover, .course-theme-cloud-devops .course-hero-section .hero-secondary-btn:hover {
+  background: #F8FAFC !important;
+  border-color: #2563EB !important;
+  color: #2563EB !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16) !important;
+}
+
+
+.course-theme-cloud-devops .hero-secondary-btn:hover span, .course-theme-cloud-devops .course-hero-section .hero-secondary-btn:hover span {
+  color: #2563EB !important;
+}
+
+
+.course-theme-cloud-devops .hero-secondary-btn:hover svg, .course-theme-cloud-devops .course-hero-section .hero-secondary-btn:hover svg {
+  transform: translateY(2px) !important;
+}
+
+
+.course-theme-cloud-devops .hero-stats-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2.5vw, 2.5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid #E2E8F0;
+}
+
+
+.course-theme-cloud-devops .hero-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.course-theme-cloud-devops .hero-stat-val {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.1;
+}
+
+
+.course-theme-cloud-devops .hero-stat-val .accent {
+  color: #FF7A00;
+}
+
+
+.course-theme-cloud-devops .hero-stat-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.35rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   RIGHT COLUMN: 5 FLOATING & SWAPPING TECHNOLOGY CARDS STAGE
+   -------------------------------------------------------------------------- */
+.course-theme-cloud-devops .course-hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+
+.course-theme-cloud-devops .hero-floating-stage {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.course-theme-cloud-devops .floating-ambient-auras {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+.course-theme-cloud-devops .stage-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.22;
+}
+
+
+.course-theme-cloud-devops .stage-orb.orb-primary {
+  width: 240px;
+  height: 240px;
+  background: #FF9900;
+  top: 15%;
+  left: 10%;
+}
+
+
+.course-theme-cloud-devops .stage-orb.orb-secondary {
+  width: 220px;
+  height: 220px;
+  background: #2563EB;
+  bottom: 10%;
+  right: 10%;
+}
+
+
+.course-theme-cloud-devops .stage-header-badge {
+  position: absolute;
+  top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  background: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #E2E8F0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  z-index: 25;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+.course-theme-cloud-devops .stage-header-badge .badge-sparkle {
+  color: #F59E0B;
+}
+
+
+.course-theme-cloud-devops .stage-header-badge .badge-sub-dot {
+  font-size: 0.5rem;
+  color: #64748B;
+}
+
+
+.course-theme-cloud-devops .stage-header-badge .badge-sub-label {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+
+/* Cards Stage Track */
+.course-theme-cloud-devops .floating-cards-track {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  margin-top: 24px;
+}
+
+
+/* Base Floating Card Styling */
+.course-theme-cloud-devops .floating-card {
+  position: absolute;
+  width: 200px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+  outline: none;
+}
+
+
+.course-theme-cloud-devops .card-float-wrapper {
+  background: #0B1120;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 1.15rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+
+.course-theme-cloud-devops .card-glow-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.85;
+}
+
+
+.course-theme-cloud-devops .floating-card.pos-0 .card-glow-edge {
+  opacity: 1;
+  height: 3.5px;
+}
+
+
+.course-theme-cloud-devops .card-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 0.55rem;
+}
+
+
+.course-theme-cloud-devops .pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+
+.course-theme-cloud-devops .pill-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #E2E8F0;
+}
+
+
+.course-theme-cloud-devops .card-logo-box {
+  width: 66px;
+  height: 66px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+
+.course-theme-cloud-devops .card-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  transition: transform 0.4s ease;
+}
+
+
+.course-theme-cloud-devops .floating-card:hover .card-logo-box img, .course-theme-cloud-devops .floating-card.pos-0 .card-logo-box img {
+  transform: scale(1.08);
+}
+
+
+.course-theme-cloud-devops .card-body-meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+
+.course-theme-cloud-devops .card-tech-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+
+.course-theme-cloud-devops .card-tech-role {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 1px;
+}
+
+
+.course-theme-cloud-devops .card-tech-frameworks {
+  font-size: 0.68rem;
+  color: #94A3B8;
+  margin-top: 5px;
+  line-height: 1.35;
+}
+
+
+/* 5 Positions in 3D Space */
+.course-theme-cloud-devops .floating-card.pos-0 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.12);
+  z-index: 10;
+  opacity: 1;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+}
+
+
+.course-theme-cloud-devops .floating-card.pos-1 {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + 155px), calc(-50% - 75px)) scale(0.88);
+  z-index: 4;
+  opacity: 0.85;
+}
+
+
+.course-theme-cloud-devops .floating-card.pos-2 {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% - 155px), calc(-50% - 75px)) scale(0.88);
+  z-index: 4;
+  opacity: 0.85;
+}
+
+
+.course-theme-cloud-devops .floating-card.pos-3 {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + 135px), calc(-50% + 88px)) scale(0.86);
+  z-index: 3;
+  opacity: 0.82;
+}
+
+
+.course-theme-cloud-devops .floating-card.pos-4 {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% - 135px), calc(-50% + 88px)) scale(0.86);
+  z-index: 3;
+  opacity: 0.82;
+}
+
+
+.course-theme-cloud-devops .floating-card:hover {
+  opacity: 1 !important;
+  z-index: 20 !important;
+}
+
+
+/* Floating Bobbing Keyframes */
+.course-theme-cloud-devops .floating-card:nth-child(1) .card-float-wrapper { animation: floatLevitate0 4.6s ease-in-out infinite alternate; }
+
+.course-theme-cloud-devops .floating-card:nth-child(2) .card-float-wrapper { animation: floatLevitate1 5.2s ease-in-out infinite alternate 0.6s; }
+
+.course-theme-cloud-devops .floating-card:nth-child(3) .card-float-wrapper { animation: floatLevitate2 4.8s ease-in-out infinite alternate 1.2s; }
+
+.course-theme-cloud-devops .floating-card:nth-child(4) .card-float-wrapper { animation: floatLevitate3 5.4s ease-in-out infinite alternate 1.8s; }
+
+.course-theme-cloud-devops .floating-card:nth-child(5) .card-float-wrapper { animation: floatLevitate4 5.0s ease-in-out infinite alternate 2.4s; }
+
+
+@keyframes floatLevitate0 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-9px) rotate(1deg); } }
+@keyframes floatLevitate1 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-8px) rotate(-1.2deg); } }
+@keyframes floatLevitate2 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-10px) rotate(0.8deg); } }
+@keyframes floatLevitate3 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-8px) rotate(1.2deg); } }
+@keyframes floatLevitate4 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-9px) rotate(-1deg); } }
+
+/* Theme Color Accents for Cloud & DevOps */
+/* AWS Cloud */
+.course-theme-cloud-devops .card-theme-aws { color: #FF9900; }
+
+.course-theme-cloud-devops .card-theme-aws .card-glow-edge { background: #FF9900; }
+
+.course-theme-cloud-devops .card-theme-aws .card-tech-role { color: #FF9900; }
+
+.course-theme-cloud-devops .card-theme-aws .floating-card.pos-0 .card-float-wrapper, .course-theme-cloud-devops .card-theme-aws:hover .card-float-wrapper {
+  border-color: #FF9900;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 20px rgba(255, 153, 0, 0.25);
+}
+
+
+/* Docker */
+.course-theme-cloud-devops .card-theme-docker { color: #2496ED; }
+
+.course-theme-cloud-devops .card-theme-docker .card-glow-edge { background: #2496ED; }
+
+.course-theme-cloud-devops .card-theme-docker .card-tech-role { color: #38BDF8; }
+
+.course-theme-cloud-devops .card-theme-docker .floating-card.pos-0 .card-float-wrapper, .course-theme-cloud-devops .card-theme-docker:hover .card-float-wrapper {
+  border-color: #2496ED;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 20px rgba(36, 150, 237, 0.25);
+}
+
+
+/* Kubernetes */
+.course-theme-cloud-devops .card-theme-kubernetes { color: #326CE5; }
+
+.course-theme-cloud-devops .card-theme-kubernetes .card-glow-edge { background: #326CE5; }
+
+.course-theme-cloud-devops .card-theme-kubernetes .card-tech-role { color: #60A5FA; }
+
+.course-theme-cloud-devops .card-theme-kubernetes .floating-card.pos-0 .card-float-wrapper, .course-theme-cloud-devops .card-theme-kubernetes:hover .card-float-wrapper {
+  border-color: #326CE5;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 20px rgba(50, 108, 229, 0.25);
+}
+
+
+/* Terraform */
+.course-theme-cloud-devops .card-theme-terraform { color: #844FBA; }
+
+.course-theme-cloud-devops .card-theme-terraform .card-glow-edge { background: #844FBA; }
+
+.course-theme-cloud-devops .card-theme-terraform .card-tech-role { color: #C084FC; }
+
+.course-theme-cloud-devops .card-theme-terraform .floating-card.pos-0 .card-float-wrapper, .course-theme-cloud-devops .card-theme-terraform:hover .card-float-wrapper {
+  border-color: #844FBA;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 20px rgba(132, 79, 186, 0.25);
+}
+
+
+/* Linux & CI/CD */
+.course-theme-cloud-devops .card-theme-linux { color: #FCC624; }
+
+.course-theme-cloud-devops .card-theme-linux .card-glow-edge { background: #FCC624; }
+
+.course-theme-cloud-devops .card-theme-linux .card-tech-role { color: #FBBF24; }
+
+.course-theme-cloud-devops .card-theme-linux .floating-card.pos-0 .card-float-wrapper, .course-theme-cloud-devops .card-theme-linux:hover .card-float-wrapper {
+  border-color: #FCC624;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 20px rgba(252, 198, 36, 0.25);
+}
+
+
+/* Swapper Controls */
+.course-theme-cloud-devops .stage-swap-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #0F172A;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 25;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin-top: 10px;
+}
+
+
+.course-theme-cloud-devops .swap-arrow-btn {
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: color 0.2s, background 0.2s;
+}
+
+
+.course-theme-cloud-devops .swap-arrow-btn:hover {
+  color: #F8FAFC;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+.course-theme-cloud-devops .swap-indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+.course-theme-cloud-devops .swap-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #334155;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.course-theme-cloud-devops .swap-dot.active {
+  width: 22px;
+  border-radius: 9999px;
+  background: #FF7A00;
+  box-shadow: 0 0 8px rgba(255, 122, 0, 0.6);
+}
+
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .course-theme-cloud-devops .course-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+
+  .course-theme-cloud-devops .course-hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+  .course-theme-cloud-devops .course-hero-cta-group {
+    justify-content: center;
+  }
+
+
+  .course-theme-cloud-devops .hero-stats-row {
+    justify-content: center;
+    width: 100%;
+  }
+
+
+  .course-theme-cloud-devops .hero-floating-stage {
+    max-width: 420px;
+    height: 390px;
+  }
+
+
+  .course-theme-cloud-devops .floating-card {
+    width: 180px;
+  }
+
+
+  .course-theme-cloud-devops .floating-card.pos-1 { transform: translate(calc(-50% + 125px), calc(-50% - 60px)) scale(0.85); }
+
+  .course-theme-cloud-devops .floating-card.pos-2 { transform: translate(calc(-50% - 125px), calc(-50% - 60px)) scale(0.85); }
+
+  .course-theme-cloud-devops .floating-card.pos-3 { transform: translate(calc(-50% + 110px), calc(-50% + 70px)) scale(0.83); }
+
+  .course-theme-cloud-devops .floating-card.pos-4 { transform: translate(calc(-50% - 110px), calc(-50% + 70px)) scale(0.83); }
+
+}
+
+@media (max-width: 640px) {
+  .course-theme-cloud-devops .hero-stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+
+  .course-theme-cloud-devops .hero-floating-stage {
+    max-width: 320px;
+    height: 340px;
+  }
+
+
+  .course-theme-cloud-devops .floating-card {
+    width: 160px;
+  }
+
+
+  .course-theme-cloud-devops .card-float-wrapper {
+    padding: 0.9rem 0.75rem 0.75rem;
+  }
+
+
+  .course-theme-cloud-devops .card-logo-box {
+    width: 52px;
+    height: 52px;
+  }
+
+
+  .course-theme-cloud-devops .card-tech-title {
+    font-size: 0.92rem;
+  }
+
+
+  .course-theme-cloud-devops .floating-card.pos-1 { transform: translate(calc(-50% + 80px), calc(-50% - 50px)) scale(0.8); }
+
+  .course-theme-cloud-devops .floating-card.pos-2 { transform: translate(calc(-50% - 80px), calc(-50% - 50px)) scale(0.8); }
+
+  .course-theme-cloud-devops .floating-card.pos-3 { transform: translate(calc(-50% + 70px), calc(-50% + 55px)) scale(0.78); }
+
+  .course-theme-cloud-devops .floating-card.pos-4 { transform: translate(calc(-50% - 70px), calc(-50% + 55px)) scale(0.78); }
+
+}
+
+
+/* === cloud-devops-course-bhopal/audience.css === */
+/* ==========================================================================
+   MIRACLE IT — AUDIENCE COMPONENT STYLESHEET (BRIGHT THEME)
+   Full Stack Web Development Course Landing Page — "Who Is This Course For?"
+   Modular Component CSS: components/audience/audience.css
+   ========================================================================== */
+
+.course-theme-cloud-devops .audience-section {
+  padding: clamp(4.5rem, 7vw, 7rem) 0;
+  background-color: #FFFFFF;
+  position: relative;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  color: #0F172A;
+}
+
+
+/* Section Header Typography */
+.course-theme-cloud-devops .audience-section .section-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+}
+
+
+.course-theme-cloud-devops .audience-section .section-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #FFF7ED;
+  color: #EA580C;
+  border: 1px solid #FED7AA;
+  box-shadow: 0 1px 3px rgba(234, 88, 12, 0.08);
+  margin-bottom: 0.85rem;
+}
+
+
+.course-theme-cloud-devops .audience-section .section-head h2 {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+
+.course-theme-cloud-devops .audience-section .section-head p {
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  color: #475569;
+  line-height: 1.65;
+  margin: 0 auto;
+}
+
+
+/* 5-Column Responsive Card Grid */
+.course-theme-cloud-devops .audience-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 3rem;
+}
+
+
+/* Individual Audience Profile Card */
+.course-theme-cloud-devops .audience-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 1.75rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+}
+
+
+.course-theme-cloud-devops .audience-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #FF7A00;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+
+.course-theme-cloud-devops .audience-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 122, 0, 0.45);
+  box-shadow: 0 20px 35px -8px rgba(15, 23, 42, 0.12), 0 0 24px rgba(255, 122, 0, 0.08);
+}
+
+
+.course-theme-cloud-devops .audience-card:hover::before {
+  opacity: 1;
+}
+
+
+/* Profile Icon Wrap */
+.course-theme-cloud-devops .audience-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #FF7A00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+
+.course-theme-cloud-devops .audience-card:hover .audience-icon-wrap {
+  transform: scale(1.08) rotate(3deg);
+  background: #FFEDD5;
+}
+
+
+.course-theme-cloud-devops .audience-icon-wrap svg {
+  width: 22px;
+  height: 22px;
+}
+
+
+/* Profile Category Badge */
+.course-theme-cloud-devops .audience-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0284C7;
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  width: fit-content;
+  margin-bottom: 0.65rem;
+}
+
+
+/* Card Heading & Description */
+.course-theme-cloud-devops .audience-card h3 {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 0.65rem;
+  line-height: 1.3;
+}
+
+
+.course-theme-cloud-devops .audience-card p {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+
+/* Benefits / Perks Checklist */
+.course-theme-cloud-devops .audience-perks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 1.1rem;
+}
+
+
+.course-theme-cloud-devops .audience-perks-list li {
+  font-size: 0.79rem;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+
+.course-theme-cloud-devops .audience-perks-list li svg {
+  color: #2563EB;
+  flex-shrink: 0;
+}
+
+
+/* Audience Bottom CTA */
+.course-theme-cloud-devops .audience-cta-box {
+  text-align: center;
+}
+
+
+.course-theme-cloud-devops .audience-cta-box .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 2rem;
+  background: #FF7A00;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -4px rgba(255, 122, 0, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.course-theme-cloud-devops .audience-cta-box .btn-primary:hover {
+  background: #E05D00;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -4px rgba(255, 122, 0, 0.45);
+}
+
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .course-theme-cloud-devops .audience-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+@media (max-width: 768px) {
+  .course-theme-cloud-devops .audience-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .course-theme-cloud-devops .audience-card {
+    padding: 1.4rem 1.15rem;
+  }
+
+}
+
+
+/* === cloud-devops-course-bhopal/curriculum.css === */
+/* ==========================================================================
+   MIRACLE IT — CURRICULUM COMPONENT STYLESHEET (CLEAN BRIGHT THEME)
+   Full Stack Web Development Course Landing Page — "What You'll Learn"
+   Modular Component CSS: components/curriculum/curriculum.css
+   Clean, Clear, Reduced Glow, Scannable Cards & Real Visual Pictures
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Section Container — Clean Technical Editorial Canvas
+   -------------------------------------------------------------------------- */
+.course-theme-cloud-devops .curriculum-section {
+  padding: clamp(4.5rem, 7vw, 6.5rem) 0 clamp(3.5rem, 5vw, 5rem);
+  background-color: #FAFAFD;
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.65) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.65) 1px, transparent 1px);
+  background-size: 36px 36px;
+  position: relative;
+  overflow: visible;
+  border-bottom: none;
+  color: #0F172A;
+}
+
+
+.course-theme-cloud-devops .curriculum-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   Section Header (Clean & Scannable)
+   -------------------------------------------------------------------------- */
+.course-theme-cloud-devops .curriculum-section-head {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto clamp(2.8rem, 5vw, 4.2rem);
+}
+
+
+.course-theme-cloud-devops .curriculum-section-head .section-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #FFF7ED;
+  color: #EA580C;
+  border: 1px solid #FED7AA;
+  box-shadow: 0 1px 2px rgba(234, 88, 12, 0.06);
+  margin-bottom: 0.75rem;
+}
+
+
+.course-theme-cloud-devops .curriculum-section-head .pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF7A00;
+}
+
+
+.course-theme-cloud-devops .curriculum-main-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  color: #0F172A !important;
+  line-height: 1.18;
+  margin: 0.6rem 0 0.85rem;
+  letter-spacing: -0.025em;
+}
+
+
+.course-theme-cloud-devops .curriculum-main-subtitle {
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  color: #475569 !important;
+  line-height: 1.6;
+  margin: 0 auto 1.25rem;
+}
+
+
+.course-theme-cloud-devops .curriculum-interaction-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0284C7;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+
+.course-theme-cloud-devops .hint-mouse-icon {
+  width: 13px;
+  height: 20px;
+  border: 1.8px solid #0284C7;
+  border-radius: 10px;
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+}
+
+
+.course-theme-cloud-devops .hint-mouse-wheel {
+  width: 2px;
+  height: 4px;
+  background: #0284C7;
+  border-radius: 2px;
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: mouseScrollWheel 1.6s infinite ease-in-out;
+}
+
+
+@keyframes mouseScrollWheel {
+  0% { top: 3px; opacity: 1; }
+  60% { top: 10px; opacity: 0.2; }
+  100% { top: 3px; opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Vertical Progression Timeline & Spine (Crisp, Perfectly Aligned)
+   -------------------------------------------------------------------------- */
+.course-theme-cloud-devops .curriculum-timeline {
+  position: relative;
+  margin: 0 auto;
+  padding: 0.5rem 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Central Line Spine (Centered Vertical Timeline) */
+.course-theme-cloud-devops .timeline-spine {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 5rem;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+
+/* Inactive Dashed Guide Track (matches reference screenshot) */
+.course-theme-cloud-devops .timeline-track-inactive {
+  position: absolute;
+  inset: 0;
+  width: 2px;
+  background-image: linear-gradient(to bottom, #EA580C 35%, transparent 35%);
+  background-size: 2px 14px;
+  background-repeat: repeat-y;
+  opacity: 0.35;
+}
+
+
+/* Scroll-Driven Active Progress Line */
+.course-theme-cloud-devops .timeline-track-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0%;
+  background: #FF4D00;
+  box-shadow: 0 0 8px rgba(255, 77, 0, 0.5);
+  will-change: height;
+  z-index: 12;
+}
+
+
+/* Active Concentric Ring Beacon (matches reference screenshot) */
+.course-theme-cloud-devops .timeline-head-beacon {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  margin-left: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 4px solid #FF4D00;
+  box-shadow: 0 0 0 8px rgba(255, 77, 0, 0.16), 0 2px 10px rgba(255, 77, 0, 0.3);
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: beaconPulse 2s infinite ease-in-out;
+}
+
+
+.course-theme-cloud-devops .timeline-head-beacon::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF4D00;
+}
+
+
+@keyframes beaconPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 6px rgba(255, 77, 0, 0.16), 0 2px 10px rgba(255, 77, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 77, 0, 0.22), 0 2px 14px rgba(255, 77, 0, 0.45);
+  }
+}
+
+/* Central Node Checkpoint Marker on the Line */
+.course-theme-cloud-devops .timeline-node-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.course-theme-cloud-devops .timeline-node-checkpoint {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #CBD5E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0;
+}
+
+
+.course-theme-cloud-devops .checkpoint-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94A3B8;
+  transition: all 0.3s ease;
+}
+
+
+.course-theme-cloud-devops .checkpoint-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(255, 77, 0, 0.14);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+
+.course-theme-cloud-devops .timeline-node-checkpoint:hover, .course-theme-cloud-devops .timeline-node-checkpoint.is-active, .course-theme-cloud-devops .timeline-stage-zone.is-active .timeline-node-checkpoint {
+  border-color: #FF4D00;
+  box-shadow: 0 0 0 5px rgba(255, 77, 0, 0.15), 0 2px 8px rgba(255, 77, 0, 0.25);
+  transform: scale(1.15);
+}
+
+
+.course-theme-cloud-devops .timeline-node-checkpoint.is-active .checkpoint-core, .course-theme-cloud-devops .timeline-stage-zone.is-active .timeline-node-checkpoint .checkpoint-core {
+  background: #FF4D00;
+  transform: scale(1.1);
+}
+
+
+.course-theme-cloud-devops .timeline-node-checkpoint.is-active .checkpoint-halo, .course-theme-cloud-devops .timeline-stage-zone.is-active .timeline-node-checkpoint .checkpoint-halo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+.course-theme-cloud-devops .timeline-node-checkpoint.is-completed {
+  border-color: #EA580C;
+  background: #FF4D00;
+}
+
+
+.course-theme-cloud-devops .timeline-node-checkpoint.is-completed .checkpoint-core {
+  background: #FFFFFF;
+}
+
+
+/* Stage Zone & Alternating Grid Rows */
+.course-theme-cloud-devops .timeline-stage-zone {
+  position: relative;
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+
+.course-theme-cloud-devops .stage-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(4.5rem, 7.5vw, 6.5rem);
+  align-items: center;
+}
+
+
+.course-theme-cloud-devops .stage-col {
+  min-width: 0;
+  width: 100%;
+}
+
+
+/* --------------------------------------------------------------------------
+   Stage Text Cards (Clean Typography & Scannable Editorial Content)
+   -------------------------------------------------------------------------- */
+.course-theme-cloud-devops .stage-text-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: clamp(1.6rem, 2.8vw, 2.25rem);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+}
+
+
+.course-theme-cloud-devops .stage-text-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF4D00, #FF7A00 45%, transparent 85%);
+  opacity: 0.9;
+}
+
+
+.course-theme-cloud-devops .timeline-stage-zone.is-active .stage-text-card {
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+.course-theme-cloud-devops .stage-big-number {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(3.2rem, 5.5vw, 4.6rem);
+  font-weight: 900;
+  color: #FF4D00;
+  line-height: 1;
+  margin-bottom: 0.55rem;
+  letter-spacing: -0.04em;
+  display: block;
+}
+
+
+.course-theme-cloud-devops .panel-stage-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+
+.course-theme-cloud-devops .panel-milestone-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #EA580C;
+  margin-bottom: 0.95rem;
+}
+
+
+.course-theme-cloud-devops .panel-stage-description {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 1.15rem;
+}
+
+
+/* Scannable Skills List */
+.course-theme-cloud-devops .stage-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+
+.course-theme-cloud-devops .skill-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #334155;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  line-height: 1.3;
+}
+
+
+/* Core Tech Logos Strip */
+.course-theme-cloud-devops .panel-tech-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #F1F5F9;
+}
+
+
+.course-theme-cloud-devops .tech-strip-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+
+.course-theme-cloud-devops .tech-badges-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+
+.course-theme-cloud-devops .tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+
+.course-theme-cloud-devops .tech-badge img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+
+/* --------------------------------------------------------------------------
+   Stage Picture Cards (Real Visual Deliverables)
+   -------------------------------------------------------------------------- */
+.course-theme-cloud-devops .stage-picture-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+
+.course-theme-cloud-devops .stage-picture-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF4D00, #FF7A00 45%, transparent 85%);
+  opacity: 0.9;
+  z-index: 5;
+}
+
+
+.course-theme-cloud-devops .stage-picture-card:hover {
+  transform: translateY(-3px);
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+.course-theme-cloud-devops .card-chrome-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  gap: 0.6rem;
+}
+
+
+.course-theme-cloud-devops .window-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+
+.course-theme-cloud-devops .ctrl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+
+.course-theme-cloud-devops .dot-close { background: #EF4444; }
+
+.course-theme-cloud-devops .dot-min { background: #F59E0B; }
+
+.course-theme-cloud-devops .dot-max { background: #10B981; }
+
+
+.course-theme-cloud-devops .card-chrome-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  font-family: var(--font-mono, monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.course-theme-cloud-devops .card-status-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+.course-theme-cloud-devops .card-status-pill.green, .course-theme-cloud-devops .card-status-pill.cyan, .course-theme-cloud-devops .card-status-pill.blue { background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; }
+
+.course-theme-cloud-devops .card-status-pill.purple, .course-theme-cloud-devops .card-status-pill.orange { background: #FFF7ED; color: #FF7A00; border: 1px solid #FED7AA; }
+
+
+.course-theme-cloud-devops .card-media-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  background: #F1F5F9;
+}
+
+
+.course-theme-cloud-devops .stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+
+.course-theme-cloud-devops .stage-picture-card:hover .stage-img {
+  transform: scale(1.02);
+}
+
+
+/* End of Journey Marker (Centered End Node) */
+.course-theme-cloud-devops .timeline-end-node-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 3.5rem auto 0;
+  gap: 0.65rem;
+  position: relative;
+  z-index: 15;
+  text-align: center;
+}
+
+
+.course-theme-cloud-devops .timeline-end-node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #FF7A00;
+  color: #FF7A00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(255, 122, 0, 0.2), 0 0 0 4px rgba(255, 122, 0, 0.08);
+  transition: all 0.25s ease;
+}
+
+
+.course-theme-cloud-devops .timeline-end-node svg {
+  stroke: #FF7A00;
+}
+
+
+.course-theme-cloud-devops .timeline-end-node:hover {
+  transform: scale(1.08);
+  background: #FFF7ED;
+}
+
+
+.course-theme-cloud-devops .end-node-label {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #64748B;
+  text-transform: uppercase;
+}
+
+
+/* --------------------------------------------------------------------------
+   Bottom Milestone Card (Clean Light Aesthetic)
+   -------------------------------------------------------------------------- */
+.course-theme-cloud-devops .curriculum-bottom-milestone-card {
+  margin-top: 3rem;
+  background: #FFFFFF;
+  border: 1px solid #FED7AA;
+  border-radius: 18px;
+  padding: clamp(1.8rem, 3.5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 4px 20px rgba(255, 122, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+
+.course-theme-cloud-devops .curriculum-bottom-milestone-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: #FF7A00;
+}
+
+
+.course-theme-cloud-devops .milestone-content {
+  max-width: 620px;
+}
+
+
+.course-theme-cloud-devops .milestone-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #EA580C;
+  margin-bottom: 0.45rem;
+}
+
+
+.course-theme-cloud-devops .milestone-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 0.55rem;
+}
+
+
+.course-theme-cloud-devops .milestone-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+
+.course-theme-cloud-devops .milestone-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+
+.course-theme-cloud-devops .milestone-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+
+.course-theme-cloud-devops .milestone-actions .btn-primary {
+  background: #FF7A00;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(255, 122, 0, 0.25);
+}
+
+
+.course-theme-cloud-devops .milestone-actions .btn-primary:hover {
+  background: #E05D00;
+}
+
+
+.course-theme-cloud-devops .milestone-actions .btn-outline {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+}
+
+
+.course-theme-cloud-devops .milestone-actions .btn-outline:hover {
+  border-color: #FF7A00;
+  color: #FF7A00;
+}
+
+
+/* ==========================================================================
+   ARCHITECTURAL HORIZON TRANSITION SEAM (BRIGHT -> DARK)
+   ========================================================================== */
+.course-theme-cloud-devops .seam-horizon-divider.seam-bright-to-dark {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  background-color: #F8FAFC;
+  margin-bottom: -1px;
+}
+
+
+.course-theme-cloud-devops .seam-horizon-divider .seam-horizon-svg {
+  display: block;
+  width: 100%;
+  height: clamp(50px, 5.5vw, 85px);
+  vertical-align: bottom;
+}
+
+
+.course-theme-cloud-devops .seam-conduit-hub {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+  pointer-events: auto;
+}
+
+
+.course-theme-cloud-devops .conduit-spine-stem {
+  width: 2px;
+  height: 16px;
+  background: #FF7A00;
+  margin-bottom: 5px;
+}
+
+
+.course-theme-cloud-devops .conduit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.4rem 1.05rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(255, 122, 0, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #F8FAFC;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+.course-theme-cloud-devops .conduit-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF7A00;
+}
+
+
+.course-theme-cloud-devops .conduit-dot.pulse {
+  animation: conduitPulse 1.8s infinite;
+}
+
+
+@keyframes conduitPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.8; }
+}
+
+.course-theme-cloud-devops .conduit-tag {
+  color: #FFA843;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+
+.course-theme-cloud-devops .conduit-sep {
+  color: #64748B;
+  opacity: 0.6;
+}
+
+
+.course-theme-cloud-devops .conduit-title {
+  color: #E2E8F0;
+}
+
+
+.course-theme-cloud-devops .conduit-chevron {
+  color: #FF7A00;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+  .course-theme-cloud-devops .stage-row {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-left: 56px;
+  }
+
+  .course-theme-cloud-devops .stage-row-even .stage-text-col {
+    order: 1;
+  }
+
+  .course-theme-cloud-devops .stage-row-even .stage-visual-col {
+    order: 2;
+  }
+
+  .course-theme-cloud-devops .curriculum-timeline {
+    padding-left: 0;
+  }
+
+  .course-theme-cloud-devops .timeline-spine {
+    left: 24px;
+    transform: translateX(-50%);
+  }
+
+  .course-theme-cloud-devops .timeline-node-wrapper {
+    left: 24px;
+    top: 2rem;
+    transform: translate(-50%, 0);
+  }
+
+  .course-theme-cloud-devops .timeline-node-checkpoint {
+    width: 18px;
+    height: 18px;
+  }
+
+  .course-theme-cloud-devops .timeline-end-node-wrapper {
+    align-items: flex-start;
+    padding-left: 3px;
+    margin-top: 2rem;
+  }
+
+  .course-theme-cloud-devops .curriculum-bottom-milestone-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .course-theme-cloud-devops .milestone-actions {
+    width: 100%;
+  }
+
+  .course-theme-cloud-devops .milestone-actions .btn {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .course-theme-cloud-devops .curriculum-section {
+    padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(4rem, 8vw, 6rem);
+  }
+
+  .course-theme-cloud-devops .stage-row {
+    padding-left: 48px;
+    gap: 1.25rem;
+  }
+
+  .course-theme-cloud-devops .timeline-spine {
+    left: 20px;
+    transform: translateX(-50%);
+  }
+
+  .course-theme-cloud-devops .timeline-node-wrapper {
+    left: 20px;
+    top: 1.8rem;
+    transform: translate(-50%, 0);
+  }
+
+  .course-theme-cloud-devops .stage-text-card {
+    padding: 1.35rem 1.15rem;
+    border-radius: 16px;
+  }
+
+  .course-theme-cloud-devops .stage-big-number {
+    font-size: 2.75rem;
+  }
+
+  .course-theme-cloud-devops .panel-stage-title {
+    font-size: 1.22rem;
+  }
+
+  .course-theme-cloud-devops .panel-stage-description {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin-bottom: 0.85rem;
+  }
+
+  .course-theme-cloud-devops .stage-skills-list {
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .course-theme-cloud-devops .skill-chip {
+    font-size: 0.72rem;
+    padding: 0.26rem 0.55rem;
+  }
+
+  .course-theme-cloud-devops .tech-strip-label {
+    font-size: 0.65rem;
+  }
+
+  .course-theme-cloud-devops .tech-badge {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.7rem;
+  }
+
+  .course-theme-cloud-devops .stage-picture-card {
+    border-radius: 16px;
+  }
+
+  .course-theme-cloud-devops .card-chrome-header {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .course-theme-cloud-devops .card-chrome-title {
+    font-size: 0.68rem;
+  }
+
+  .course-theme-cloud-devops .card-status-pill {
+    font-size: 0.62rem;
+    padding: 0.12rem 0.45rem;
+  }
+
+  .course-theme-cloud-devops .conduit-chip {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.7rem;
+  }
+
+  .course-theme-cloud-devops .conduit-title {
+    display: none;
+  }
+
+  .course-theme-cloud-devops .conduit-sep {
+    display: none;
+  }
+
+}
+

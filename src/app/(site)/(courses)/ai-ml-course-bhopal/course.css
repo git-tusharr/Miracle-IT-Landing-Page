@@ -1,0 +1,1955 @@
+/* === ai-ml-course-bhopal/hero.css === */
+/* ==========================================================================
+   MIRACLE IT — HERO COMPONENT STYLESHEET
+   AI & Machine Learning Course Landing Page Hero
+   Modular Component CSS: components/hero/hero.css
+   5 Separate Floating & Swapping Technology Cards
+   ========================================================================== */
+
+.course-theme-aiml .course-hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 5.5vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem);
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  color: #0F172A;
+}
+
+
+.course-theme-aiml .hero-ambient-grid {
+  display: none;
+}
+
+
+.course-theme-aiml .course-hero-section .hero-ambient-orb {
+  display: none;
+}
+
+
+.course-theme-aiml .course-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  align-items: center;
+  gap: clamp(1.75rem, 3.2vw, 3.25rem);
+  position: relative;
+  z-index: 1;
+}
+
+
+.course-theme-aiml .hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 1.05rem;
+  border-radius: 9999px;
+  background: rgba(255, 122, 0, 0.08);
+  border: 1px solid rgba(255, 122, 0, 0.28);
+  margin-bottom: 1.35rem;
+  box-shadow: 0 2px 12px rgba(255, 122, 0, 0.1);
+}
+
+
+.course-theme-aiml .pulsing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF7A00;
+  box-shadow: 0 0 10px #FF7A00;
+  animation: beaconPulse 2s infinite ease-in-out;
+}
+
+
+@keyframes beaconPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.course-theme-aiml .hero-tag-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #C2410C;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+.course-theme-aiml .course-hero-title {
+  font-size: clamp(2.4rem, 4.5vw, 3.85rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: #0F172A;
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+
+.course-theme-aiml .hero-title-lead {
+  color: #0F172A;
+}
+
+
+.course-theme-aiml .hero-title-highlight {
+  background: linear-gradient(135deg, #FF7A00 0%, #EA580C 50%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+.course-theme-aiml .course-hero-subtitle {
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 1rem;
+  line-height: 1.35;
+}
+
+
+.course-theme-aiml .course-hero-desc {
+  font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+  max-width: 580px;
+}
+
+
+.course-theme-aiml .course-hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+  align-items: center;
+}
+
+
+.course-theme-aiml .hero-main-btn {
+  position: relative;
+  overflow: hidden;
+  background: #FF7A00;
+  color: #FFFFFF;
+  border: 1px solid #FF7A00;
+  box-shadow: 0 10px 25px -5px rgba(255, 122, 0, 0.4);
+  font-weight: 700;
+  padding: 0.95rem 1.65rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.course-theme-aiml .hero-main-btn:hover {
+  background: #EA580C;
+  border-color: #EA580C;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -6px rgba(255, 122, 0, 0.5);
+}
+
+
+.course-theme-aiml .hero-secondary-btn {
+  background: #F8FAFC;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  font-weight: 600;
+  padding: 0.95rem 1.45rem;
+  transition: all 0.25s ease;
+}
+
+
+.course-theme-aiml .hero-secondary-btn:hover {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+  color: #FF7A00;
+  transform: translateY(-2px);
+}
+
+
+.course-theme-aiml .hero-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #E2E8F0;
+}
+
+
+.course-theme-aiml .hero-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+
+.course-theme-aiml .hero-stat-val {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+
+
+.course-theme-aiml .hero-stat-val .accent {
+  color: #FF7A00;
+  font-weight: 800;
+}
+
+
+.course-theme-aiml .hero-stat-label {
+  font-size: 0.76rem;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   RIGHT COLUMN: 5 SEPARATE FLOATING & SWAPPING TECHNOLOGY CARDS
+   ========================================================================== */
+.course-theme-aiml .hero-floating-stage {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+
+.course-theme-aiml .stage-header-badge {
+  position: absolute;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+
+.course-theme-aiml .badge-sparkle {
+  color: #FF7A00;
+}
+
+
+.course-theme-aiml .badge-sub-dot {
+  color: #94A3B8;
+  font-size: 0.6rem;
+}
+
+
+.course-theme-aiml .badge-sub-label {
+  color: #64748B;
+  font-weight: 500;
+}
+
+
+.course-theme-aiml .floating-cards-track {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.course-theme-aiml .floating-card {
+  position: absolute;
+  width: 190px;
+  cursor: pointer;
+  transition: all 0.65s cubic-bezier(0.2, 0.9, 0.3, 1);
+  user-select: none;
+}
+
+
+.course-theme-aiml .card-float-wrapper {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 1.25rem 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: all 0.35s ease;
+  overflow: hidden;
+}
+
+
+.course-theme-aiml .card-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+}
+
+
+.course-theme-aiml .pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+
+.course-theme-aiml .pill-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.04em;
+}
+
+
+.course-theme-aiml .card-logo-box {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 10px;
+}
+
+
+.course-theme-aiml .card-logo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.06));
+}
+
+
+.course-theme-aiml .card-body-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+}
+
+
+.course-theme-aiml .card-tech-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+
+.course-theme-aiml .card-tech-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+
+.course-theme-aiml .card-tech-frameworks {
+  font-size: 0.68rem;
+  color: #64748B;
+  line-height: 1.35;
+  margin: 0;
+}
+
+
+/* Card 3D Spatial Positions */
+.course-theme-aiml .floating-card.pos-0 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.1);
+  z-index: 10;
+  opacity: 1;
+}
+
+
+.course-theme-aiml .floating-card.pos-0 .card-float-wrapper {
+  border-width: 2px;
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 122, 0, 0.25);
+}
+
+
+.course-theme-aiml .floating-card.pos-1 {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + 155px), calc(-50% - 75px)) scale(0.88);
+  z-index: 4;
+  opacity: 0.85;
+}
+
+
+.course-theme-aiml .floating-card.pos-2 {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% - 155px), calc(-50% - 75px)) scale(0.88);
+  z-index: 4;
+  opacity: 0.85;
+}
+
+
+.course-theme-aiml .floating-card.pos-3 {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + 135px), calc(-50% + 88px)) scale(0.86);
+  z-index: 3;
+  opacity: 0.82;
+}
+
+
+.course-theme-aiml .floating-card.pos-4 {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% - 135px), calc(-50% + 88px)) scale(0.86);
+  z-index: 3;
+  opacity: 0.82;
+}
+
+
+.course-theme-aiml .floating-card:hover {
+  opacity: 1 !important;
+  z-index: 20 !important;
+}
+
+
+/* Floating Bobbing Keyframes */
+.course-theme-aiml .floating-card:nth-child(1) .card-float-wrapper { animation: floatLevitate0 4.6s ease-in-out infinite alternate; }
+
+.course-theme-aiml .floating-card:nth-child(2) .card-float-wrapper { animation: floatLevitate1 5.2s ease-in-out infinite alternate 0.6s; }
+
+.course-theme-aiml .floating-card:nth-child(3) .card-float-wrapper { animation: floatLevitate2 4.8s ease-in-out infinite alternate 1.2s; }
+
+.course-theme-aiml .floating-card:nth-child(4) .card-float-wrapper { animation: floatLevitate3 5.4s ease-in-out infinite alternate 1.8s; }
+
+.course-theme-aiml .floating-card:nth-child(5) .card-float-wrapper { animation: floatLevitate4 5.0s ease-in-out infinite alternate 2.4s; }
+
+
+@keyframes floatLevitate0 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-9px) rotate(1deg); } }
+@keyframes floatLevitate1 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-8px) rotate(-1.2deg); } }
+@keyframes floatLevitate2 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-10px) rotate(0.8deg); } }
+@keyframes floatLevitate3 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-8px) rotate(1.2deg); } }
+@keyframes floatLevitate4 { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-9px) rotate(-1deg); } }
+
+/* Theme Color Accents for AI & Machine Learning */
+/* Python & NumPy */
+.course-theme-aiml .card-theme-numpy { color: #4D77CF; }
+
+.course-theme-aiml .card-theme-numpy .card-glow-edge { background: #4D77CF; }
+
+.course-theme-aiml .card-theme-numpy .card-tech-role { color: #2563EB; }
+
+.course-theme-aiml .card-theme-numpy .floating-card.pos-0 .card-float-wrapper, .course-theme-aiml .card-theme-numpy:hover .card-float-wrapper {
+  border-color: #4D77CF;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.12), 0 0 20px rgba(77, 119, 207, 0.25);
+}
+
+
+/* Scikit-Learn */
+.course-theme-aiml .card-theme-scikit { color: #F7931E; }
+
+.course-theme-aiml .card-theme-scikit .card-glow-edge { background: #F7931E; }
+
+.course-theme-aiml .card-theme-scikit .card-tech-role { color: #D97706; }
+
+.course-theme-aiml .card-theme-scikit .floating-card.pos-0 .card-float-wrapper, .course-theme-aiml .card-theme-scikit:hover .card-float-wrapper {
+  border-color: #F7931E;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.12), 0 0 20px rgba(247, 147, 30, 0.25);
+}
+
+
+/* PyTorch */
+.course-theme-aiml .card-theme-pytorch { color: #EE4C2C; }
+
+.course-theme-aiml .card-theme-pytorch .card-glow-edge { background: #EE4C2C; }
+
+.course-theme-aiml .card-theme-pytorch .card-tech-role { color: #DC2626; }
+
+.course-theme-aiml .card-theme-pytorch .floating-card.pos-0 .card-float-wrapper, .course-theme-aiml .card-theme-pytorch:hover .card-float-wrapper {
+  border-color: #EE4C2C;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.12), 0 0 20px rgba(238, 76, 44, 0.25);
+}
+
+
+/* TensorFlow */
+.course-theme-aiml .card-theme-tensorflow { color: #FF6F00; }
+
+.course-theme-aiml .card-theme-tensorflow .card-glow-edge { background: #FF6F00; }
+
+.course-theme-aiml .card-theme-tensorflow .card-tech-role { color: #EA580C; }
+
+.course-theme-aiml .card-theme-tensorflow .floating-card.pos-0 .card-float-wrapper, .course-theme-aiml .card-theme-tensorflow:hover .card-float-wrapper {
+  border-color: #FF6F00;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.12), 0 0 20px rgba(255, 111, 0, 0.25);
+}
+
+
+/* OpenCV & GenAI */
+.course-theme-aiml .card-theme-opencv { color: #5C3EE8; }
+
+.course-theme-aiml .card-theme-opencv .card-glow-edge { background: #5C3EE8; }
+
+.course-theme-aiml .card-theme-opencv .card-tech-role { color: #7C3AED; }
+
+.course-theme-aiml .card-theme-opencv .floating-card.pos-0 .card-float-wrapper, .course-theme-aiml .card-theme-opencv:hover .card-float-wrapper {
+  border-color: #5C3EE8;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.12), 0 0 20px rgba(92, 62, 232, 0.25);
+}
+
+
+/* Swapper Controls */
+.course-theme-aiml .stage-swap-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+  z-index: 5;
+}
+
+
+.course-theme-aiml .swap-arrow-btn {
+  background: transparent;
+  border: none;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+
+.course-theme-aiml .swap-arrow-btn:hover {
+  color: #0F172A;
+  background: #F1F5F9;
+}
+
+
+.course-theme-aiml .swap-indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+.course-theme-aiml .swap-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #CBD5E1;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+
+.course-theme-aiml .swap-dot.active {
+  background: #FF7A00;
+  width: 18px;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px rgba(255, 122, 0, 0.6);
+}
+
+
+@media (max-width: 991px) {
+  .course-theme-aiml .course-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .course-theme-aiml .hero-floating-stage {
+    height: 420px;
+  }
+
+  .course-theme-aiml .floating-cards-track {
+    height: 330px;
+  }
+
+  .course-theme-aiml .floating-card {
+    width: 165px;
+  }
+
+}
+
+
+/* === ai-ml-course-bhopal/audience.css === */
+/* ==========================================================================
+   MIRACLE IT — AUDIENCE COMPONENT STYLESHEET (BRIGHT THEME)
+   AI & Machine Learning Course Landing Page — "Who Is This Course For?"
+   Modular Component CSS: components/audience/audience.css
+   ========================================================================== */
+
+.course-theme-aiml .audience-section {
+  padding: clamp(4.5rem, 7vw, 7rem) 0;
+  background-color: #FFFFFF;
+  position: relative;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  color: #0F172A;
+}
+
+
+/* Section Header Typography */
+.course-theme-aiml .audience-section .section-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+}
+
+
+.course-theme-aiml .audience-section .section-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #FFF7ED;
+  color: #EA580C;
+  border: 1px solid #FED7AA;
+  box-shadow: 0 1px 3px rgba(234, 88, 12, 0.08);
+  margin-bottom: 0.85rem;
+}
+
+
+.course-theme-aiml .audience-section .section-head h2 {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+
+.course-theme-aiml .audience-section .section-head p {
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  color: #475569;
+  line-height: 1.65;
+  margin: 0 auto;
+}
+
+
+/* 5-Column Responsive Card Grid */
+.course-theme-aiml .audience-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 3rem;
+}
+
+
+/* Individual Audience Profile Card */
+.course-theme-aiml .audience-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 1.75rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+}
+
+
+.course-theme-aiml .audience-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #FF7A00;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+
+.course-theme-aiml .audience-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 122, 0, 0.45);
+  box-shadow: 0 20px 35px -8px rgba(15, 23, 42, 0.12), 0 0 24px rgba(255, 122, 0, 0.08);
+}
+
+
+.course-theme-aiml .audience-card:hover::before {
+  opacity: 1;
+}
+
+
+/* Profile Icon Wrap */
+.course-theme-aiml .audience-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #FF7A00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+
+.course-theme-aiml .audience-card:hover .audience-icon-wrap {
+  transform: scale(1.08) rotate(3deg);
+  background: #FFEDD5;
+}
+
+
+.course-theme-aiml .audience-icon-wrap svg {
+  width: 22px;
+  height: 22px;
+}
+
+
+/* Profile Category Badge */
+.course-theme-aiml .audience-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0284C7;
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  width: fit-content;
+  margin-bottom: 0.65rem;
+}
+
+
+/* Card Heading & Description */
+.course-theme-aiml .audience-card h3 {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 0.65rem;
+  line-height: 1.3;
+}
+
+
+.course-theme-aiml .audience-card p {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+
+/* Benefits / Perks Checklist */
+.course-theme-aiml .audience-perks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 1.1rem;
+}
+
+
+.course-theme-aiml .audience-perks-list li {
+  font-size: 0.79rem;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+
+.course-theme-aiml .audience-perks-list li svg {
+  color: #2563EB;
+  flex-shrink: 0;
+}
+
+
+/* Audience Bottom CTA */
+.course-theme-aiml .audience-cta-box {
+  text-align: center;
+}
+
+
+.course-theme-aiml .audience-cta-box .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 2rem;
+  background: #FF7A00;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -4px rgba(255, 122, 0, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.course-theme-aiml .audience-cta-box .btn-primary:hover {
+  background: #E05D00;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -4px rgba(255, 122, 0, 0.45);
+}
+
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .course-theme-aiml .audience-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+@media (max-width: 768px) {
+  .course-theme-aiml .audience-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .course-theme-aiml .audience-card {
+    padding: 1.4rem 1.15rem;
+  }
+
+}
+
+
+/* === ai-ml-course-bhopal/curriculum.css === */
+/* ==========================================================================
+   MIRACLE IT — CURRICULUM COMPONENT STYLESHEET (CLEAN BRIGHT THEME)
+   AI & Machine Learning Course Landing Page — "What You'll Learn"
+   Modular Component CSS: components/curriculum/curriculum.css
+   Clean, Clear, Reduced Glow, Scannable Cards & Real Visual Pictures
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Section Container — Clean Technical Editorial Canvas
+   -------------------------------------------------------------------------- */
+.course-theme-aiml .curriculum-section {
+  padding: clamp(4.5rem, 7vw, 6.5rem) 0 clamp(3.5rem, 5vw, 5rem);
+  background-color: #FAFAFD;
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.65) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.65) 1px, transparent 1px);
+  background-size: 36px 36px;
+  position: relative;
+  overflow: visible;
+  border-bottom: none;
+  color: #0F172A;
+}
+
+
+.course-theme-aiml .curriculum-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   Section Header (Clean & Scannable)
+   -------------------------------------------------------------------------- */
+.course-theme-aiml .curriculum-section-head {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto clamp(2.8rem, 5vw, 4.2rem);
+}
+
+
+.course-theme-aiml .curriculum-section-head .section-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #FFF7ED;
+  color: #EA580C;
+  border: 1px solid #FED7AA;
+  box-shadow: 0 1px 2px rgba(234, 88, 12, 0.06);
+  margin-bottom: 0.75rem;
+}
+
+
+.course-theme-aiml .curriculum-section-head .pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF7A00;
+}
+
+
+.course-theme-aiml .curriculum-main-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  color: #0F172A !important;
+  line-height: 1.18;
+  margin: 0.6rem 0 0.85rem;
+  letter-spacing: -0.025em;
+}
+
+
+.course-theme-aiml .curriculum-main-subtitle {
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  color: #475569 !important;
+  line-height: 1.6;
+  margin: 0 auto 1.25rem;
+}
+
+
+.course-theme-aiml .curriculum-interaction-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0284C7;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+
+.course-theme-aiml .hint-mouse-icon {
+  width: 13px;
+  height: 20px;
+  border: 1.8px solid #0284C7;
+  border-radius: 10px;
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+}
+
+
+.course-theme-aiml .hint-mouse-wheel {
+  width: 2px;
+  height: 4px;
+  background: #0284C7;
+  border-radius: 2px;
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: mouseScrollWheel 1.6s infinite ease-in-out;
+}
+
+
+@keyframes mouseScrollWheel {
+  0% { top: 3px; opacity: 1; }
+  60% { top: 10px; opacity: 0.2; }
+  100% { top: 3px; opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Vertical Progression Timeline & Spine (Crisp, Perfectly Aligned)
+   -------------------------------------------------------------------------- */
+.course-theme-aiml .curriculum-timeline {
+  position: relative;
+  margin: 0 auto;
+  padding: 0.5rem 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Central Line Spine (Centered Vertical Timeline) */
+.course-theme-aiml .timeline-spine {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 5rem;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+
+/* Inactive Dashed Guide Track (matches reference screenshot) */
+.course-theme-aiml .timeline-track-inactive {
+  position: absolute;
+  inset: 0;
+  width: 2px;
+  background-image: linear-gradient(to bottom, #EA580C 35%, transparent 35%);
+  background-size: 2px 14px;
+  background-repeat: repeat-y;
+  opacity: 0.35;
+}
+
+
+/* Scroll-Driven Active Progress Line */
+.course-theme-aiml .timeline-track-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0%;
+  background: #FF4D00;
+  box-shadow: 0 0 8px rgba(255, 77, 0, 0.5);
+  will-change: height;
+  z-index: 12;
+}
+
+
+/* Active Concentric Ring Beacon (matches reference screenshot) */
+.course-theme-aiml .timeline-head-beacon {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  margin-left: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 4px solid #FF4D00;
+  box-shadow: 0 0 0 8px rgba(255, 77, 0, 0.16), 0 2px 10px rgba(255, 77, 0, 0.3);
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: beaconPulse 2s infinite ease-in-out;
+}
+
+
+.course-theme-aiml .timeline-head-beacon::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF4D00;
+}
+
+
+@keyframes beaconPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 6px rgba(255, 77, 0, 0.16), 0 2px 10px rgba(255, 77, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 77, 0, 0.22), 0 2px 14px rgba(255, 77, 0, 0.45);
+  }
+}
+
+/* Central Node Checkpoint Marker on the Line */
+.course-theme-aiml .timeline-node-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.course-theme-aiml .timeline-node-checkpoint {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #CBD5E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0;
+}
+
+
+.course-theme-aiml .checkpoint-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94A3B8;
+  transition: all 0.3s ease;
+}
+
+
+.course-theme-aiml .checkpoint-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(255, 77, 0, 0.14);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+
+.course-theme-aiml .timeline-node-checkpoint:hover, .course-theme-aiml .timeline-node-checkpoint.is-active, .course-theme-aiml .timeline-stage-zone.is-active .timeline-node-checkpoint {
+  border-color: #FF4D00;
+  box-shadow: 0 0 0 5px rgba(255, 77, 0, 0.15), 0 2px 8px rgba(255, 77, 0, 0.25);
+  transform: scale(1.15);
+}
+
+
+.course-theme-aiml .timeline-node-checkpoint.is-active .checkpoint-core, .course-theme-aiml .timeline-stage-zone.is-active .timeline-node-checkpoint .checkpoint-core {
+  background: #FF4D00;
+  transform: scale(1.1);
+}
+
+
+.course-theme-aiml .timeline-node-checkpoint.is-active .checkpoint-halo, .course-theme-aiml .timeline-stage-zone.is-active .timeline-node-checkpoint .checkpoint-halo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+.course-theme-aiml .timeline-node-checkpoint.is-completed {
+  border-color: #EA580C;
+  background: #FF4D00;
+}
+
+
+.course-theme-aiml .timeline-node-checkpoint.is-completed .checkpoint-core {
+  background: #FFFFFF;
+}
+
+
+/* Stage Zone & Alternating Grid Rows */
+.course-theme-aiml .timeline-stage-zone {
+  position: relative;
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+
+.course-theme-aiml .stage-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(4.5rem, 7.5vw, 6.5rem);
+  align-items: center;
+}
+
+
+.course-theme-aiml .stage-col {
+  min-width: 0;
+  width: 100%;
+}
+
+
+/* --------------------------------------------------------------------------
+   Stage Text Cards (Clean Typography & Scannable Editorial Content)
+   -------------------------------------------------------------------------- */
+.course-theme-aiml .stage-text-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: clamp(1.6rem, 2.8vw, 2.25rem);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+}
+
+
+.course-theme-aiml .stage-text-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF4D00, #FF7A00 45%, transparent 85%);
+  opacity: 0.9;
+}
+
+
+.course-theme-aiml .timeline-stage-zone.is-active .stage-text-card {
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+.course-theme-aiml .stage-big-number {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(3.2rem, 5.5vw, 4.6rem);
+  font-weight: 900;
+  color: #FF4D00;
+  line-height: 1;
+  margin-bottom: 0.55rem;
+  letter-spacing: -0.04em;
+  display: block;
+}
+
+
+.course-theme-aiml .panel-stage-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+
+.course-theme-aiml .panel-milestone-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #EA580C;
+  margin-bottom: 0.95rem;
+}
+
+
+.course-theme-aiml .panel-stage-description {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 1.15rem;
+}
+
+
+/* Scannable Skills List */
+.course-theme-aiml .stage-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+
+.course-theme-aiml .skill-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #334155;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  line-height: 1.3;
+}
+
+
+/* Core Tech Logos Strip */
+.course-theme-aiml .panel-tech-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #F1F5F9;
+}
+
+
+.course-theme-aiml .tech-strip-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+
+.course-theme-aiml .tech-badges-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+
+.course-theme-aiml .tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+
+.course-theme-aiml .tech-badge img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+
+/* --------------------------------------------------------------------------
+   Stage Picture Cards (Real Visual Deliverables)
+   -------------------------------------------------------------------------- */
+.course-theme-aiml .stage-picture-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+
+.course-theme-aiml .stage-picture-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF4D00, #FF7A00 45%, transparent 85%);
+  opacity: 0.9;
+  z-index: 5;
+}
+
+
+.course-theme-aiml .stage-picture-card:hover {
+  transform: translateY(-3px);
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+.course-theme-aiml .card-chrome-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  gap: 0.6rem;
+}
+
+
+.course-theme-aiml .window-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+
+.course-theme-aiml .ctrl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+
+.course-theme-aiml .dot-close { background: #EF4444; }
+
+.course-theme-aiml .dot-min { background: #F59E0B; }
+
+.course-theme-aiml .dot-max { background: #10B981; }
+
+
+.course-theme-aiml .card-chrome-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  font-family: var(--font-mono, monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.course-theme-aiml .card-status-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+.course-theme-aiml .card-status-pill.green, .course-theme-aiml .card-status-pill.cyan, .course-theme-aiml .card-status-pill.blue { background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; }
+
+.course-theme-aiml .card-status-pill.purple, .course-theme-aiml .card-status-pill.orange { background: #FFF7ED; color: #FF7A00; border: 1px solid #FED7AA; }
+
+
+.course-theme-aiml .card-media-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  background: #F1F5F9;
+}
+
+
+.course-theme-aiml .stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+
+.course-theme-aiml .stage-picture-card:hover .stage-img {
+  transform: scale(1.02);
+}
+
+
+/* End of Journey Marker (Centered End Node) */
+.course-theme-aiml .timeline-end-node-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 3.5rem auto 0;
+  gap: 0.65rem;
+  position: relative;
+  z-index: 15;
+  text-align: center;
+}
+
+
+.course-theme-aiml .timeline-end-node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #FF7A00;
+  color: #FF7A00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(255, 122, 0, 0.2), 0 0 0 4px rgba(255, 122, 0, 0.08);
+  transition: all 0.25s ease;
+}
+
+
+.course-theme-aiml .timeline-end-node svg {
+  stroke: #FF7A00;
+}
+
+
+.course-theme-aiml .timeline-end-node:hover {
+  transform: scale(1.08);
+  background: #FFF7ED;
+}
+
+
+.course-theme-aiml .end-node-label {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #64748B;
+  text-transform: uppercase;
+}
+
+
+/* --------------------------------------------------------------------------
+   Bottom Milestone Card (Clean Light Aesthetic)
+   -------------------------------------------------------------------------- */
+.course-theme-aiml .curriculum-bottom-milestone-card {
+  margin-top: 3rem;
+  background: #FFFFFF;
+  border: 1px solid #FED7AA;
+  border-radius: 18px;
+  padding: clamp(1.8rem, 3.5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 4px 20px rgba(255, 122, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+
+.course-theme-aiml .curriculum-bottom-milestone-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: #FF7A00;
+}
+
+
+.course-theme-aiml .milestone-content {
+  max-width: 620px;
+}
+
+
+.course-theme-aiml .milestone-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #EA580C;
+  margin-bottom: 0.45rem;
+}
+
+
+.course-theme-aiml .milestone-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 0.55rem;
+}
+
+
+.course-theme-aiml .milestone-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+
+.course-theme-aiml .milestone-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+
+.course-theme-aiml .milestone-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+
+.course-theme-aiml .milestone-actions .btn-primary {
+  background: #FF7A00;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(255, 122, 0, 0.25);
+}
+
+
+.course-theme-aiml .milestone-actions .btn-primary:hover {
+  background: #E05D00;
+}
+
+
+.course-theme-aiml .milestone-actions .btn-outline {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+}
+
+
+.course-theme-aiml .milestone-actions .btn-outline:hover {
+  border-color: #FF7A00;
+  color: #FF7A00;
+}
+
+
+/* ==========================================================================
+   ARCHITECTURAL HORIZON TRANSITION SEAM (BRIGHT -> DARK)
+   ========================================================================== */
+.course-theme-aiml .seam-horizon-divider.seam-bright-to-dark {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  background-color: #F8FAFC;
+  margin-bottom: -1px;
+}
+
+
+.course-theme-aiml .seam-horizon-divider .seam-horizon-svg {
+  display: block;
+  width: 100%;
+  height: clamp(50px, 5.5vw, 85px);
+  vertical-align: bottom;
+}
+
+
+.course-theme-aiml .seam-conduit-hub {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+  pointer-events: auto;
+}
+
+
+.course-theme-aiml .conduit-spine-stem {
+  width: 2px;
+  height: 16px;
+  background: #FF7A00;
+  margin-bottom: 5px;
+}
+
+
+.course-theme-aiml .conduit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.4rem 1.05rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(255, 122, 0, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #F8FAFC;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+.course-theme-aiml .conduit-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF7A00;
+}
+
+
+.course-theme-aiml .conduit-dot.pulse {
+  animation: conduitPulse 1.8s infinite;
+}
+
+
+@keyframes conduitPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.8; }
+}
+
+.course-theme-aiml .conduit-tag {
+  color: #FFA843;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+
+.course-theme-aiml .conduit-sep {
+  color: #64748B;
+  opacity: 0.6;
+}
+
+
+.course-theme-aiml .conduit-title {
+  color: #E2E8F0;
+}
+
+
+.course-theme-aiml .conduit-chevron {
+  color: #FF7A00;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+  .course-theme-aiml .stage-row {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-left: 56px;
+  }
+
+  .course-theme-aiml .stage-row-even .stage-text-col {
+    order: 1;
+  }
+
+  .course-theme-aiml .stage-row-even .stage-visual-col {
+    order: 2;
+  }
+
+  .course-theme-aiml .curriculum-timeline {
+    padding-left: 0;
+  }
+
+  .course-theme-aiml .timeline-spine {
+    left: 24px;
+    transform: translateX(-50%);
+  }
+
+  .course-theme-aiml .timeline-node-wrapper {
+    left: 24px;
+    top: 2rem;
+    transform: translate(-50%, 0);
+  }
+
+  .course-theme-aiml .timeline-node-checkpoint {
+    width: 18px;
+    height: 18px;
+  }
+
+  .course-theme-aiml .timeline-end-node-wrapper {
+    align-items: flex-start;
+    padding-left: 3px;
+    margin-top: 2rem;
+  }
+
+  .course-theme-aiml .curriculum-bottom-milestone-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .course-theme-aiml .milestone-actions {
+    width: 100%;
+  }
+
+  .course-theme-aiml .milestone-actions .btn {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .course-theme-aiml .curriculum-section {
+    padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(4rem, 8vw, 6rem);
+  }
+
+  .course-theme-aiml .stage-row {
+    padding-left: 48px;
+    gap: 1.25rem;
+  }
+
+  .course-theme-aiml .timeline-spine {
+    left: 20px;
+    transform: translateX(-50%);
+  }
+
+  .course-theme-aiml .timeline-node-wrapper {
+    left: 20px;
+    top: 1.8rem;
+    transform: translate(-50%, 0);
+  }
+
+  .course-theme-aiml .stage-text-card {
+    padding: 1.35rem 1.15rem;
+    border-radius: 16px;
+  }
+
+  .course-theme-aiml .stage-big-number {
+    font-size: 2.75rem;
+  }
+
+  .course-theme-aiml .panel-stage-title {
+    font-size: 1.22rem;
+  }
+
+  .course-theme-aiml .panel-stage-description {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin-bottom: 0.85rem;
+  }
+
+  .course-theme-aiml .stage-skills-list {
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .course-theme-aiml .skill-chip {
+    font-size: 0.72rem;
+    padding: 0.26rem 0.55rem;
+  }
+
+  .course-theme-aiml .tech-strip-label {
+    font-size: 0.65rem;
+  }
+
+  .course-theme-aiml .tech-badge {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.7rem;
+  }
+
+  .course-theme-aiml .stage-picture-card {
+    border-radius: 16px;
+  }
+
+  .course-theme-aiml .card-chrome-header {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .course-theme-aiml .card-chrome-title {
+    font-size: 0.68rem;
+  }
+
+  .course-theme-aiml .card-status-pill {
+    font-size: 0.62rem;
+    padding: 0.12rem 0.45rem;
+  }
+
+  .course-theme-aiml .conduit-chip {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.7rem;
+  }
+
+  .course-theme-aiml .conduit-title {
+    display: none;
+  }
+
+  .course-theme-aiml .conduit-sep {
+    display: none;
+  }
+
+}
+
+
+/* --------------------------------------------------------------------------
+   AI/ML Terminal Previews & Metrics Cards
+   -------------------------------------------------------------------------- */
+.course-theme-aiml .card-visual-content {
+  padding: 1.25rem;
+  background: #0F172A;
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+
+.course-theme-aiml .terminal-preview {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow-x: auto;
+}
+
+
+.course-theme-aiml .terminal-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+
+.course-theme-aiml .cmd-prompt {
+  color: #38BDF8;
+  font-weight: 700;
+  user-select: none;
+}
+
+
+.course-theme-aiml .cmd-text {
+  color: #E2E8F0;
+}
+
+
+.course-theme-aiml .terminal-line.success {
+  color: #34D399;
+}
+
+
+.course-theme-aiml .term-tag {
+  color: #F59E0B;
+  font-weight: 700;
+}
+
+
+.course-theme-aiml .metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+
+.course-theme-aiml .metric-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+
+.course-theme-aiml .metric-num {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FF7A00;
+}
+
+
+.course-theme-aiml .metric-sub {
+  font-size: 0.72rem;
+  color: #94A3B8;
+  font-weight: 500;
+}
+

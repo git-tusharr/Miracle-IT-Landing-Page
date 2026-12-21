@@ -1,0 +1,520 @@
+/* Scoped Thank You Page Stylesheet */
+
+    /* ==========================================================================
+       MIRACLE IT CAREER ACADEMY — BRIGHT & CLEAN THEME
+       Simple, Professional, High-Contrast & Ultra-Responsive (320px to 4K)
+       ========================================================================== */
+    .thankyou-page-shell {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #E2E8F0;
+      --border-subtle: #F1F5F9;
+
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+
+      --brand-orange: #FF7A00;
+      --brand-orange-hover: #EA580C;
+      --brand-orange-soft: #FFF7ED;
+      --brand-orange-border: #FDBA74;
+
+      --emerald: #10B981;
+      --emerald-hover: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --font-heading: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-card: 0 16px 36px -10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-btn-wa: 0 4px 14px rgba(16, 185, 129, 0.28);
+      --shadow-btn-call: 0 4px 14px rgba(255, 122, 0, 0.28);
+    }
+
+
+    .thankyou-page-shell *, .thankyou-page-shell *::before, .thankyou-page-shell *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    .thankyou-page-shell, .thankyou-page-shell {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    /* Ambient Subtle Warmth */
+    .thankyou-page-shell .bg-accent {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255, 122, 0, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 90%, rgba(16, 185, 129, 0.04) 0%, transparent 45%);
+    }
+
+
+    /* ==========================================================================
+       SITE HEADER — CLEAN WHITE NAVBAR
+       ========================================================================== */
+    .thankyou-page-shell .site-header {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+
+    .thankyou-page-shell .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+
+    .thankyou-page-shell .brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+
+    .thankyou-page-shell .brand-logo-img {
+      height: 42px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block;
+    }
+
+
+    .thankyou-page-shell .header-helpline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+
+    .thankyou-page-shell .header-helpline:hover {
+      border-color: var(--brand-orange);
+      color: var(--brand-orange);
+      background: var(--brand-orange-soft);
+      transform: translateY(-1px);
+    }
+
+
+    .thankyou-page-shell .header-helpline svg {
+      color: var(--brand-orange);
+    }
+
+
+    /* ==========================================================================
+       MAIN CARD CONTENT (SIMPLE, FOCUSED & IMPACTFUL)
+       ========================================================================== */
+    .thankyou-page-shell .main-wrap {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(2rem, 5vw, 3.5rem) 1.25rem;
+    }
+
+
+    .thankyou-page-shell .thankyou-card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+      text-align: center;
+      position: relative;
+    }
+
+
+    /* Top Orange Gradient Strip */
+    .thankyou-page-shell .card-top-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #10B981 0%, #FF7A00 50%, #EA580C 100%);
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+    }
+
+
+    /* Success Icon Badge */
+    .thankyou-page-shell .success-icon-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0.5rem auto 1.25rem;
+      border-radius: var(--radius-full);
+      background: var(--emerald-soft);
+      border: 2px solid var(--emerald-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.18);
+    }
+
+
+    .thankyou-page-shell .success-icon-wrap svg {
+      width: 36px;
+      height: 36px;
+    }
+
+
+    /* Status Pill */
+    .thankyou-page-shell .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-hover);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.15rem;
+    }
+
+
+    .thankyou-page-shell .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 6px var(--emerald);
+    }
+
+
+    /* Headings */
+    .thankyou-page-shell .thankyou-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.65rem, 4.5vw, 2.25rem);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+
+
+    .thankyou-page-shell .thankyou-desc {
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+
+    .thankyou-page-shell .thankyou-desc strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+
+    .thankyou-page-shell .highlight-course {
+      color: var(--brand-orange-hover);
+      font-weight: 700;
+    }
+
+
+    /* Simple Summary Details Box */
+    .thankyou-page-shell .details-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 2rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+
+    .thankyou-page-shell .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+
+
+    .thankyou-page-shell .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+
+    .thankyou-page-shell .detail-label {
+      color: var(--text-subtle);
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+
+
+    .thankyou-page-shell .detail-val {
+      color: var(--text-main);
+      font-weight: 600;
+      text-align: right;
+    }
+
+
+    .thankyou-page-shell .detail-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--emerald-hover);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+
+    /* Action Buttons (Clean & Prominent) */
+    .thankyou-page-shell .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+
+    .thankyou-page-shell .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.95rem 1.5rem;
+      min-height: 52px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border: none;
+      width: 100%;
+    }
+
+
+    .thankyou-page-shell .btn svg {
+      flex-shrink: 0;
+    }
+
+
+    /* 1. WhatsApp Button */
+    .thankyou-page-shell .btn-whatsapp {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF !important;
+      box-shadow: var(--shadow-btn-wa);
+    }
+
+
+    .thankyou-page-shell .btn-whatsapp:hover {
+      background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.38);
+    }
+
+
+    /* 2. Call Button */
+    .thankyou-page-shell .btn-call {
+      background: linear-gradient(135deg, #FF7A00 0%, #EA580C 100%);
+      color: #FFFFFF !important;
+      box-shadow: var(--shadow-btn-call);
+    }
+
+
+    .thankyou-page-shell .btn-call:hover {
+      background: linear-gradient(135deg, #FF9433 0%, #FF6B00 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.38);
+    }
+
+
+    /* 3. Return Button */
+    .thankyou-page-shell .btn-return {
+      background: #FFFFFF;
+      color: var(--text-muted) !important;
+      border: 1.5px solid var(--border);
+    }
+
+
+    .thankyou-page-shell .btn-return:hover {
+      background: var(--bg-page);
+      border-color: #CBD5E1;
+      color: var(--text-main) !important;
+      transform: translateY(-1px);
+    }
+
+
+    /* Center Location Note */
+    .thankyou-page-shell .campus-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      line-height: 1.4;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+
+    .thankyou-page-shell .campus-note svg {
+      color: var(--brand-orange);
+      flex-shrink: 0;
+    }
+
+
+    /* ==========================================================================
+       SITE FOOTER — SIMPLE & CLEAN BRIGHT FOOTER
+       ========================================================================== */
+    .thankyou-page-shell .site-footer {
+      position: relative;
+      z-index: 10;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+    }
+
+
+    .thankyou-page-shell .site-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+
+    .thankyou-page-shell .site-footer a:hover {
+      color: var(--brand-orange);
+    }
+
+
+    /* ==========================================================================
+       RESPONSIVE ADJUSTMENTS (320px to 480px)
+       ========================================================================== */
+    @media (max-width: 480px) {
+      .thankyou-page-shell .header-inner {
+        padding: 0.75rem 1rem;
+      }
+
+      .thankyou-page-shell .brand-logo-img {
+        max-width: 140px;
+        height: 34px;
+      }
+
+      .thankyou-page-shell .header-helpline span {
+        display: none;
+      }
+
+      .thankyou-page-shell .header-helpline {
+        padding: 0.45rem 0.65rem;
+      }
+
+      .thankyou-page-shell .main-wrap {
+        padding: 1.5rem 0.85rem 2.5rem;
+      }
+
+      .thankyou-page-shell .thankyou-card {
+        padding: 1.5rem 1rem;
+        border-radius: var(--radius-md);
+      }
+
+      .thankyou-page-shell .thankyou-title {
+        font-size: 1.5rem;
+      }
+
+      .thankyou-page-shell .thankyou-desc {
+        font-size: 0.92rem;
+      }
+
+      .thankyou-page-shell .btn {
+        font-size: 0.92rem;
+        padding: 0.85rem 1.2rem;
+        min-height: 48px;
+      }
+
+      .thankyou-page-shell .campus-note {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.25rem;
+      }
+
+    }
+
+    @media (max-width: 340px) {
+      .thankyou-page-shell .brand-logo-img {
+        max-width: 120px;
+        height: 30px;
+      }
+
+      .thankyou-page-shell .thankyou-title {
+        font-size: 1.35rem;
+      }
+
+      .thankyou-page-shell .btn {
+        font-size: 0.86rem;
+      }
+
+    }
+  
+.thankyou-page-shell { min-height: 100vh; width: 100%; display: flex; flex-direction: column; }
