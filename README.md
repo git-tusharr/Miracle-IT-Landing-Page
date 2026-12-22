@@ -69,7 +69,7 @@ miracle-it-career-academy/
 │   │   ├── home/                            # Homepage Major Section Components
 │   │   │   ├── HeroSection.jsx              # 3D Folder Card & Code Sandbox Tabs
 │   │   │   ├── PlacedStudentsSection.jsx    # Infinite Placed Students Marquee
-│   │   │   ├── ProblemSection.jsx           # 3 Career Dilemma Cards & Trap vs Fix
+│   │   │   ├── AccreditationsSection.jsx    # Official Accreditations & Recognitions Grid
 │   │   │   ├── CoursesSection.jsx           # Editorial Course Selector & Preview Card
 │   │   │   ├── WhyMiracleSection.jsx        # 5-Chapter Horizontal Tablet Story
 │   │   │   ├── LearningExperienceSection.jsx # 3D Coverflow Facility Showcase

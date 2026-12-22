@@ -31,6 +31,91 @@ export default function WhyMiracleSection() {
     { num: '05', name: 'Transparency Pledge', short: 'Pledge' }
   ];
 
+  const impactStats = [
+    {
+      value: '155%',
+      label: 'Highest Hike',
+      accent: 'orange',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 20V14" />
+          <path d="M10 20V10" />
+          <path d="M16 20V6" />
+          <path d="M3 10l6-4 5 2 7-5" />
+          <path d="M17 3h4v4" />
+        </svg>
+      )
+    },
+    {
+      value: '₹16 Lakhs',
+      label: 'Highest Salary',
+      accent: 'emerald',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="2" />
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M6 12h.01M18 12h.01" />
+        </svg>
+      )
+    },
+    {
+      value: '40% Hike',
+      label: 'In Demand',
+      accent: 'cyan',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="3.5" />
+          <path d="M19 8v6" />
+          <path d="M16 11l3-3 3 3" />
+        </svg>
+      )
+    },
+    {
+      value: '738+',
+      label: 'Hiring Partners',
+      accent: 'indigo',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M11 17l-2 2a2.12 2.12 0 0 1-3-3l2-2" />
+          <path d="M13 7l2-2a2.12 2.12 0 0 1 3 3l-2 2" />
+          <path d="M8.5 11.5l3 3" />
+          <path d="M3 10l4-4 4 4" />
+          <path d="M21 14l-4 4-4-4" />
+          <path d="M11 10l2 2" />
+        </svg>
+      )
+    },
+    {
+      value: '315+',
+      label: 'Best Industry Experts',
+      accent: 'amber',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="11" r="3.5" />
+          <path d="M6 21a6 6 0 0 1 12 0" />
+          <path d="M12 2l.7 1.4 1.5.2-1.1 1.1.3 1.5L12 5.5l-1.4.7.3-1.5-1.1-1.1 1.5-.2L12 2z" />
+          <path d="M5.5 5l.5 1 1.1.2-.8.8.2 1.1-1-.5-1 .5.2-1.1-.8-.8 1.1-.2.5-1z" />
+          <path d="M18.5 5l.5 1 1.1.2-.8.8.2 1.1-1-.5-1 .5.2-1.1-.8-.8 1.1-.2.5-1z" />
+        </svg>
+      )
+    },
+    {
+      value: '100%',
+      label: 'Placement Assistance',
+      accent: 'teal',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7" />
+          <path d="M14 2v6h6" />
+          <path d="M9 12l2 2 4-4" />
+          <circle cx="18" cy="17" r="3" />
+          <path d="M16.5 19.6L16 23l2-1 2 1-.5-3.4" />
+        </svg>
+      )
+    }
+  ];
+
   const nextSlide = () => {
     setCurrentSlide((prev) => Math.min(prev + 1, totalSlides - 1));
   };
@@ -57,6 +142,24 @@ export default function WhyMiracleSection() {
           <p className="text-lead why-subheading">
             We replaced traditional slide lecturing with hands-on system building, small cohorts, and daily 1-on-1 code reviews in M.P. Nagar, Bhopal.
           </p>
+        </div>
+
+        {/* Career Impact Metrics Showcase */}
+        <div className="why-impact-grid" aria-label="Career Outcomes and Industry Reach">
+          {impactStats.map((stat) => (
+            <div
+              key={stat.label}
+              className={`why-impact-card why-impact-${stat.accent}`}
+            >
+              <div className="why-impact-icon">
+                {stat.icon}
+              </div>
+              <div className="why-impact-copy">
+                <strong className="why-impact-value">{stat.value}</strong>
+                <span className="why-impact-label">{stat.label}</span>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Realistic Physical Tablet Frame Stage */}

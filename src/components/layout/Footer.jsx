@@ -120,7 +120,7 @@ export default function Footer() {
                 <li><Link href="/#location">Campus Location</Link></li>
                 <li><Link href="/#faq">FAQs</Link></li>
                 <li className="footer-link-desktop-only"><Link href="/#hero">Back to Top</Link></li>
-                <li className="footer-link-desktop-only"><Link href="/#problem">Career Dilemma</Link></li>
+                <li className="footer-link-desktop-only"><Link href="/#accreditations">Accreditations</Link></li>
                 <li className="footer-link-desktop-only"><Link href="/#who-can-join">Who Can Join</Link></li>
                 <li className="footer-link-desktop-only"><Link href="/#counselling-process">5-Step Process</Link></li>
               </ul>

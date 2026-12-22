@@ -84,8 +84,8 @@ export default function MotionEffects() {
       badge.classList.remove('is-visible');
     };
 
-    const cardSelector = '.card, .course-card, .who-card, .proof-card, .problem-card, .dev-terminal-window, .location-card';
-    const actionSelector = 'a, button, input, select, textarea, [role="button"], [data-track-cta], .filter-tab, .dilemma-pill, .term-tab, .faq-trigger, .progress-pill, .matcher-chip, .stack-tab, .folder-card';
+    const cardSelector = '.card, .course-card, .who-card, .proof-card, .dev-terminal-window, .location-card';
+    const actionSelector = 'a, button, input, select, textarea, [role="button"], [data-track-cta], .filter-tab, .term-tab, .faq-trigger, .progress-pill, .matcher-chip, .stack-tab, .folder-card';
 
     const onMouseOver = (e) => {
       const target = e.target;
@@ -139,7 +139,7 @@ export default function MotionEffects() {
 
     // Bento spotlight mouse glow on cards
     const cards = document.querySelectorAll(
-      '.card, .course-card, .who-card, .proof-card, .pillar-card, .problem-card, .location-card, .form-wrapper-card, .faq-item, .routine-phase'
+      '.card, .course-card, .who-card, .proof-card, .pillar-card, .location-card, .form-wrapper-card, .faq-item, .routine-phase'
     );
     cards.forEach((card) => {
       card.classList.add('bento-spotlight');

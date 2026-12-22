@@ -4,7 +4,7 @@ import MobileStickyCTA from '@/components/layout/MobileStickyCTA';
 
 import HeroSection from '@/components/home/HeroSection';
 import PlacedStudentsSection from '@/components/home/PlacedStudentsSection';
-import ProblemSection from '@/components/home/ProblemSection';
+import AccreditationsSection from '@/components/home/AccreditationsSection';
 import CoursesSection from '@/components/home/CoursesSection';
 import WhyMiracleSection from '@/components/home/WhyMiracleSection';
 import LearningExperienceSection from '@/components/home/LearningExperienceSection';
@@ -22,7 +22,7 @@ export default function HomePage() {
       <main id="main-content">
         <HeroSection />
         <PlacedStudentsSection />
-        <ProblemSection />
+        <AccreditationsSection />
         <CoursesSection />
         <WhyMiracleSection />
         <LearningExperienceSection />
