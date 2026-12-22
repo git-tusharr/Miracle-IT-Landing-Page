@@ -13172,7 +13172,7 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
    ========================================================================== */
 
 .proof-testimonials-slider-wrap {
-  margin: 3.5rem 0 3rem 0;
+  margin: 3rem 0 2rem 0;
   position: relative;
 }
 
@@ -13181,7 +13181,7 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.75rem;
   gap: 0.75rem;
 }
 
@@ -13269,7 +13269,7 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 1.25rem 0 2rem;
+  padding: 1rem 0 1.6rem;
   mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%) !important;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%) !important;
 }
@@ -13317,15 +13317,15 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
 
 .proof-review-card {
   flex-shrink: 0;
-  width: clamp(320px, 30vw, 410px);
+  width: clamp(520px, 46vw, 620px);
   background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-2xl, 22px);
-  padding: 1.4rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.1rem;
+  padding: 1.6rem 1.8rem;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.5rem;
   box-shadow: 
     0 14px 40px -10px rgba(0, 0, 0, 0.8),
     0 0 25px rgba(255, 122, 0, 0.08),
@@ -13341,7 +13341,7 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
 }
 
 .proof-review-card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-6px) scale(1.015);
   border-color: rgba(255, 122, 0, 0.45);
   box-shadow: 
     0 24px 50px -10px rgba(0, 0, 0, 0.95),
@@ -13349,12 +13349,22 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
+/* Right Column: Stars, Verified Badge & Review Quote */
+.proof-review-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
 /* Card Header: Rating Stars & Verified Badge */
 .proof-review-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
 }
 
 .proof-stars-wrap {
@@ -13362,18 +13372,19 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
   align-items: center;
   gap: 3px;
   color: #F59E0B;
+  flex-shrink: 0;
 }
 
 .proof-star-svg {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
   fill: #FBBF24;
   filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.5));
 }
 
 .proof-review-badge {
   font-family: var(--font-sans);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -13381,20 +13392,21 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.3);
   border-radius: var(--radius-full, 9999px);
-  padding: 0.2rem 0.55rem;
+  padding: 0.28rem 0.68rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.32rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Card Body: Review Quote */
 .proof-review-body {
   position: relative;
-  flex-grow: 1;
 }
 
 .proof-review-text {
-  font-size: 0.95rem;
+  font-size: 1.12rem;
   line-height: 1.6;
   color: #E2E8F0;
   margin: 0;
@@ -13403,19 +13415,23 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
   z-index: 1;
 }
 
-/* Card Footer: Student Profile */
+/* Left Column: Student Profile */
 .proof-review-author {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding-right: 1.5rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 0;
 }
 
 .proof-author-avatar-wrap {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   padding: 2.5px;
   background: #E2E8F0;
@@ -13480,37 +13496,57 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
 .proof-author-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  align-items: center;
+  gap: 0.18rem;
+  width: 100%;
   min-width: 0;
 }
 
 .proof-author-name {
-  font-size: 1rem;
+  font-size: 1.18rem;
   font-weight: 800;
+  line-height: 1.2;
   color: #FFFFFF;
   margin: 0;
   letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .proof-author-role {
-  font-size: 0.78rem;
+  font-size: 0.86rem;
+  line-height: 1.32;
   color: #38BDF8;
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 768px) {
   .proof-review-card {
-    width: min(290px, calc(100vw - 36px));
-    padding: 1.15rem;
+    width: min(460px, calc(100vw - 28px));
+    grid-template-columns: 126px minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1.2rem 1.3rem;
+  }
+  .proof-review-author {
+    padding-right: 1.1rem;
+  }
+  .proof-author-avatar-wrap {
+    width: 78px;
+    height: 78px;
+  }
+  .proof-author-name {
+    font-size: 1.02rem;
+  }
+  .proof-author-role {
+    font-size: 0.76rem;
   }
   .proof-review-text {
-    font-size: 0.88rem;
+    font-size: 0.96rem;
+    line-height: 1.55;
   }
 }
 
@@ -13519,18 +13555,43 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
    ========================================================================== */
 @media (max-width: 380px) {
   .proof-review-card {
-    width: min(265px, calc(100vw - 44px));
-    padding: 0.95rem 0.85rem;
+    width: min(336px, calc(100vw - 20px));
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 1rem 0.95rem;
+  }
+
+  .proof-review-author {
+    padding-right: 0.8rem;
+    gap: 0.45rem;
   }
 
   .proof-author-avatar-wrap {
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .proof-author-name {
+    font-size: 0.92rem;
+  }
+
+  .proof-author-role {
+    font-size: 0.7rem;
+  }
+
+  .proof-star-svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .proof-review-badge {
+    font-size: 0.58rem;
+    padding: 0.18rem 0.46rem;
   }
 
   .proof-review-text {
-    font-size: 0.84rem;
-    line-height: 1.5;
+    font-size: 0.86rem;
+    line-height: 1.48;
   }
 
   .proof-student-card {
@@ -13620,7 +13681,7 @@ body[data-theme="light"] .placed-students-section .proof-students-mask::after {
 }
 
 .section-light .proof-review-author {
-  border-top-color: #E2E8F0 !important;
+  border-right-color: #E2E8F0 !important;
 }
 
 .section-light .proof-stat-item {
