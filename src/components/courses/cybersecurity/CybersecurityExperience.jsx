@@ -154,7 +154,7 @@ export default function CybersecurityExperience() {
 
       </div>
 
-      <div style="text-align: center; margin-top: 2rem;">
+      <div style={{ textAlign: 'center', marginTop: '2rem' }}>
         <a href="#counselling-form" className="btn btn-primary btn-lg btn-magnetic" data-track-cta="experience_see_more">
           <span>Book Free Counselling Session</span>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
