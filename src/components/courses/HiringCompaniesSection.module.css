@@ -1,0 +1,389 @@
+/* ==========================================================================
+   HIRING COMPANIES SECTION — SHARED ACROSS ALL COURSE PAGES
+   Clean, restrained editorial light aesthetic matching official brand logos.
+   ========================================================================== */
+
+.section {
+  position: relative;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+  background-color: #f8fafc;
+  color: #0f172a;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  scroll-margin-top: calc(var(--header-height, 74px) + 20px);
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 2rem;
+}
+
+.section .eyebrow {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ea580c;
+}
+
+.section .title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+.section .subtitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.25vw, 1.02rem);
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* Clean Underline Filter Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  margin: 0 auto 2rem;
+  max-width: 620px;
+}
+
+.section .tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.2rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.section .tab:hover {
+  color: #0f172a;
+}
+
+.section .tabActive {
+  color: #0f172a;
+}
+
+.section .tabActive::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: #ff7a00;
+  border-radius: 2px 2px 0 0;
+}
+
+.section .tabCount {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.section .tabActive .tabCount {
+  color: #ea580c;
+}
+
+/* Logo Grid */
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.logoCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92px;
+  padding: 1.15rem 1.25rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logoCard:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.18);
+}
+
+.logoCardActive {
+  border-color: #0f172a;
+  box-shadow: 0 0 0 1px #0f172a, 0 10px 24px -14px rgba(15, 23, 42, 0.22);
+}
+
+.logoCardActive::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  background: #ff7a00;
+}
+
+.logoImg {
+  max-width: 100%;
+  max-height: 36px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Clean Detail Panel */
+.detailPanel {
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: clamp(1.35rem, 2.5vw, 1.9rem);
+  box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.08);
+}
+
+.detailInner {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) auto;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: center;
+  animation: fadeIn 0.24s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.companyIdentity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.detailLogoWrap {
+  width: 132px;
+  height: 48px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detailLogoWrap img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.section .companyName {
+  margin: 0;
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.section .companySector {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.detailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.section .detailDesc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #334155;
+}
+
+.metaRows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.section .metaLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  min-width: 58px;
+  margin-right: 0.15rem;
+}
+
+.section .tag {
+  padding: 0.24rem 0.62rem;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.section .tagSkill {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
+.ctaWrap {
+  display: flex;
+  align-items: center;
+}
+
+.section .ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.section .ctaLink:hover {
+  background: #ff7a00;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Footnote */
+.section .note {
+  margin: 1.25rem auto 0;
+  max-width: 720px;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .logoGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detailInner {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .companyIdentity {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .ctaLink {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 3rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .tabs {
+    gap: 0.15rem 1rem;
+  }
+
+  .tab {
+    font-size: 0.84rem;
+  }
+
+  .logoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .logoCard {
+    height: 78px;
+    padding: 0.9rem 1rem;
+  }
+
+  .logoImg {
+    max-height: 30px;
+  }
+
+  .companyIdentity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailInner {
+    animation: none;
+  }
+}

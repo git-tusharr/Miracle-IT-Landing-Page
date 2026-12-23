@@ -9,6 +9,7 @@ import FullStackAudience from '@/components/courses/fullstack/FullStackAudience'
 import FullStackCurriculum from '@/components/courses/fullstack/FullStackCurriculum';
 import FullStackLearningMethod from '@/components/courses/fullstack/FullStackLearningMethod';
 import FullStackProjects from '@/components/courses/fullstack/FullStackProjects';
+import HiringCompaniesSection from '@/components/courses/HiringCompaniesSection';
 import FullStackCareerSupport from '@/components/courses/fullstack/FullStackCareerSupport';
 import FullStackSpecs from '@/components/courses/fullstack/FullStackSpecs';
 import FullStackExperience from '@/components/courses/fullstack/FullStackExperience';
@@ -29,6 +30,7 @@ export default function FullStackPage() {
       <Header />
       <main id="mainContent">
         <FullStackHero />
+        <HiringCompaniesSection course="fullstack" />
         <FullStackAudience />
         <FullStackCurriculum />
         <FullStackLearningMethod />
