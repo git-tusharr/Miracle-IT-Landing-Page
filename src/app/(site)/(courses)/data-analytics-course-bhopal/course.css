@@ -1858,3 +1858,1518 @@
 
 }
 
+/* ==========================================================================
+   DATA ANALYTICS: INTERACTIVE 3-TRACK CURRICULUM + LIVE CAREER PATH LADDER
+   ========================================================================== */
+
+/* Top Reading Progress Bar */
+.da-page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.08);
+  pointer-events: none;
+}
+
+.da-page-progress-bar {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #2563EB 0%, #7C3AED 50%, #FF7A00 100%);
+  box-shadow: 0 0 12px rgba(255, 122, 0, 0.55);
+  border-radius: 0 9999px 9999px 0;
+  will-change: width;
+}
+
+/* Safe Progressive Scroll Reveals */
+.course-theme-data-analytics.da-motion-ready [data-da-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--da-delay, 0ms);
+}
+
+.course-theme-data-analytics.da-motion-ready [data-da-reveal].is-da-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Interactive 5 / 7 / 9 Month Track Switcher */
+.course-theme-data-analytics .da-track-switcher-wrap {
+  max-width: 1080px;
+  margin: 0 auto clamp(2rem, 4vw, 3.25rem);
+  display: grid;
+  gap: 0.9rem;
+  position: relative;
+  z-index: 4;
+}
+
+.course-theme-data-analytics .da-track-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0.45rem;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
+}
+
+.course-theme-data-analytics .da-track-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  padding: 0.95rem 1rem;
+  border-radius: 13px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-theme-data-analytics .da-track-tab:hover {
+  background: rgba(255, 255, 255, 0.85);
+  color: #0F172A;
+}
+
+.course-theme-data-analytics .da-track-tab.is-active {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #FFFFFF;
+  border-color: #0F172A;
+  box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.5);
+  transform: translateY(-1px);
+}
+
+.course-theme-data-analytics .da-track-badge {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  padding: 0.18rem 0.6rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF7A00, #EA580C);
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(255, 122, 0, 0.4);
+}
+
+.course-theme-data-analytics .da-track-tab-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  font-weight: 800;
+  color: inherit;
+  line-height: 1.25;
+}
+
+.course-theme-data-analytics .da-track-tab-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #64748B;
+}
+
+.course-theme-data-analytics .da-track-tab.is-active .da-track-tab-sub {
+  color: #CBD5E1;
+}
+
+.course-theme-data-analytics .da-track-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 0.95rem 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.08);
+}
+
+.course-theme-data-analytics .da-track-summary-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  flex: 1;
+  min-width: 240px;
+}
+
+.course-theme-data-analytics .da-track-pill {
+  padding: 0.28rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  color: #1D4ED8;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.course-theme-data-analytics .da-track-summary-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.course-theme-data-analytics .da-track-meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.course-theme-data-analytics .da-meter-pill {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #94A3B8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.course-theme-data-analytics .da-meter-pill:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.course-theme-data-analytics .da-meter-pill.is-included {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.32);
+  color: #1D4ED8;
+}
+
+.course-theme-data-analytics .da-meter-pill.is-included.is-ai {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.35);
+  color: #6D28D9;
+}
+
+.course-theme-data-analytics .da-meter-pill.is-included.is-finale {
+  background: rgba(255, 122, 0, 0.12);
+  border-color: rgba(255, 122, 0, 0.4);
+  color: #C2410C;
+}
+
+.course-theme-data-analytics .da-meter-pill.is-current {
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+  transform: scale(1.1);
+  box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.45);
+}
+
+/* Month Header & Scope Badges — High Contrast & Balanced Sizing */
+.course-theme-data-analytics .curriculum-section .panel-stage-title {
+  color: #0F172A !important;
+  font-size: clamp(1.22rem, 1.85vw, 1.55rem) !important;
+  line-height: 1.28 !important;
+  margin: 0 0 0.45rem !important;
+}
+
+.course-theme-data-analytics .curriculum-section .panel-milestone-kicker {
+  color: #C2410C !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.course-theme-data-analytics .curriculum-section .panel-stage-description {
+  color: #334155 !important;
+  font-size: 0.93rem !important;
+  line-height: 1.62 !important;
+  margin-bottom: 1rem !important;
+}
+
+.course-theme-data-analytics .curriculum-section .skill-chip {
+  color: #0F172A !important;
+  background: #F1F5F9 !important;
+  border: 1px solid #CBD5E1 !important;
+  font-weight: 600 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .tech-strip-label {
+  color: #475569 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .tech-badge {
+  color: #0F172A !important;
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .card-chrome-title {
+  color: #1E293B !important;
+  white-space: normal !important;
+  line-height: 1.25 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .end-node-label {
+  color: #334155 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .milestone-title {
+  color: #0F172A !important;
+}
+
+.course-theme-data-analytics .curriculum-section .milestone-desc {
+  color: #334155 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-tab {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E2E8F0 !important;
+  color: #0F172A !important;
+  padding-top: 1.05rem !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-tab-title {
+  color: #0F172A !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-tab-sub {
+  color: #475569 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-tab.is-active {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-tab.is-active .da-track-tab-title {
+  color: #FFFFFF !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-tab.is-active .da-track-tab-sub {
+  color: #E2E8F0 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-badge {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  top: -11px;
+  white-space: nowrap;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-pill {
+  color: #1E40AF !important;
+  background: #DBEAFE !important;
+  border-color: #93C5FD !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-track-summary-text {
+  color: #334155 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-meter-pill.is-included {
+  background: #DBEAFE !important;
+  border-color: #93C5FD !important;
+  color: #1E40AF !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-meter-pill.is-included.is-ai {
+  background: #EDE9FE !important;
+  border-color: #C4B5FD !important;
+  color: #5B21B6 !important;
+}
+
+.course-theme-data-analytics .curriculum-section .da-meter-pill.is-included.is-finale {
+  background: #FFEDD5 !important;
+  border-color: #FDBA74 !important;
+  color: #C2410C !important;
+}
+
+.course-theme-data-analytics .curriculum-section .timeline-stage-zone {
+  margin-bottom: clamp(2.25rem, 4vw, 3.35rem) !important;
+}
+
+.course-theme-data-analytics .da-month-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.course-theme-data-analytics .da-month-header-row .stage-big-number {
+  margin-bottom: 0;
+  font-size: clamp(2.2rem, 3.4vw, 2.85rem) !important;
+  line-height: 1;
+}
+
+.course-theme-data-analytics .da-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   BESPOKE DATA ANALYTICS VISUAL MOCKUPS (CRISP, MATCHING, ZERO BLUR)
+   ========================================================================== */
+.course-theme-data-analytics .da-mock-wrap {
+  aspect-ratio: 16 / 10;
+  background: #F8FAFC;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.course-theme-data-analytics .da-mock {
+  width: 100%;
+  height: 100%;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  color: #0F172A;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Excel Mockup */
+.course-theme-data-analytics .da-mock-excel {
+  background: linear-gradient(160deg, #F0FDF4 0%, #FFFFFF 55%, #F8FAFC 100%);
+}
+.course-theme-data-analytics .da-fx-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid #BBF7D0;
+  font-size: 0.72rem;
+}
+.course-theme-data-analytics .da-fx-label {
+  font-weight: 800;
+  font-style: italic;
+  color: #15803D;
+}
+.course-theme-data-analytics .da-fx-code {
+  color: #0F172A;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.69rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.course-theme-data-analytics .da-mock-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.course-theme-data-analytics .da-kpi {
+  padding: 0.45rem 0.55rem;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+}
+.course-theme-data-analytics .da-kpi-lbl {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.course-theme-data-analytics .da-kpi strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.15;
+}
+.course-theme-data-analytics .da-kpi-up {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #059669;
+}
+.course-theme-data-analytics .da-mock-split {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 0.6rem;
+  flex: 1;
+  min-height: 0;
+}
+.course-theme-data-analytics .da-mini-table {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 0.35rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.65rem;
+}
+.course-theme-data-analytics .da-tr {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 0.9fr;
+  gap: 0.25rem;
+  padding: 0.18rem 0.2rem;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+  font-weight: 600;
+}
+.course-theme-data-analytics .da-tr:last-child { border-bottom: none; }
+.course-theme-data-analytics .da-th {
+  color: #0F172A;
+  font-weight: 800;
+  border-bottom: 1px solid #CBD5E1;
+}
+.course-theme-data-analytics .t-green { color: #059669 !important; font-weight: 700; }
+.course-theme-data-analytics .t-amber { color: #F59E0B !important; font-weight: 700; }
+.course-theme-data-analytics .t-cyan { color: #38BDF8 !important; font-weight: 700; }
+.course-theme-data-analytics .da-mini-bars {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 0.5rem 0.55rem 0.95rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 0.35rem;
+}
+.course-theme-data-analytics .da-mini-bars span {
+  position: relative;
+  flex: 1;
+  max-width: 24px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  display: block;
+}
+.course-theme-data-analytics .da-mini-bars i {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 0.54rem;
+  font-weight: 700;
+  color: #64748B;
+}
+
+/* SQL Mockup */
+.course-theme-data-analytics .da-mock-sql {
+  background: linear-gradient(155deg, #0B1221 0%, #111D35 100%);
+  color: #E2E8F0;
+}
+.course-theme-data-analytics .da-code-pane {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.64rem;
+  line-height: 1.55;
+  color: #E2E8F0;
+}
+.course-theme-data-analytics .kw { color: #38BDF8; font-weight: 700; }
+.course-theme-data-analytics .fn { color: #FBBF24; font-weight: 700; }
+.course-theme-data-analytics .num { color: #34D399; }
+.course-theme-data-analytics .da-sql-result {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.course-theme-data-analytics .da-sql-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #94A3B8;
+}
+.course-theme-data-analytics .da-dot-ok {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.course-theme-data-analytics .da-dark-table {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.68rem;
+}
+.course-theme-data-analytics .da-dtr {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 0.6fr;
+  padding: 0.22rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
+  font-weight: 600;
+}
+.course-theme-data-analytics .da-dtr:last-child { border-bottom: none; }
+.course-theme-data-analytics .da-dth { color: #94A3B8; font-weight: 700; text-transform: uppercase; font-size: 0.58rem; }
+
+/* Python Jupyter Mockup */
+.course-theme-data-analytics .da-mock-python {
+  background: linear-gradient(155deg, #EFF6FF 0%, #FFFFFF 60%, #FEFCE8 100%);
+  justify-content: center;
+  gap: 0.55rem;
+}
+.course-theme-data-analytics .da-nb-cell {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-left: 3.5px solid #2563EB;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.63rem;
+  line-height: 1.5;
+}
+.course-theme-data-analytics .da-nb-in {
+  color: #1D4ED8;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.course-theme-data-analytics .py-kw { color: #7C3AED; font-weight: 700; }
+.course-theme-data-analytics .py-fn { color: #1D4ED8; font-weight: 700; }
+.course-theme-data-analytics .py-str { color: #059669; }
+.course-theme-data-analytics .py-num { color: #EA580C; font-weight: 700; }
+.course-theme-data-analytics .da-nb-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+}
+.course-theme-data-analytics .da-nb-out-lbl { color: #F59E0B; font-weight: 800; }
+.course-theme-data-analytics .da-nb-out-val { color: #34D399; font-weight: 800; }
+.course-theme-data-analytics .da-nb-tag { margin-left: auto; color: #94A3B8; font-size: 0.58rem; }
+
+/* Pandas & Heatmap Mockup */
+.course-theme-data-analytics .da-mock-pandas {
+  background: linear-gradient(155deg, #F8FAFC 0%, #EEF2FF 100%);
+}
+.course-theme-data-analytics .pandas-split { grid-template-columns: 1.25fr 1fr; }
+.course-theme-data-analytics .da-heatmap-box {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.course-theme-data-analytics .da-hm-title {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #334155;
+  text-transform: uppercase;
+  text-align: center;
+}
+.course-theme-data-analytics .da-heatmap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.course-theme-data-analytics .da-heatmap span {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-size: 0.56rem;
+  font-weight: 800;
+}
+.course-theme-data-analytics .hm-4 { background: #1D4ED8; color: #FFFFFF; }
+.course-theme-data-analytics .hm-3 { background: #60A5FA; color: #0F172A; }
+.course-theme-data-analytics .hm-2 { background: #DBEAFE; color: #1E3A8A; }
+.course-theme-data-analytics .hm-1 { background: #FED7AA; color: #9A3412; }
+.course-theme-data-analytics .da-pandas-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  font-size: 0.63rem;
+  color: #475569;
+  font-family: var(--font-mono, monospace);
+}
+.course-theme-data-analytics .da-pandas-foot strong { color: #0F172A; }
+
+/* Matplotlib & Seaborn Mockup */
+.course-theme-data-analytics .da-mock-viz {
+  background: #FFFFFF;
+}
+.course-theme-data-analytics .da-viz-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.course-theme-data-analytics .da-viz-panel {
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 0.55rem;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+.course-theme-data-analytics .da-viz-lbl {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #1E293B;
+}
+.course-theme-data-analytics .da-viz-svg { width: 100%; height: auto; }
+.course-theme-data-analytics .da-dist-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding-top: 0.5rem;
+}
+.course-theme-data-analytics .da-dist-bars span {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #7C3AED 0%, #2563EB 100%);
+}
+.course-theme-data-analytics .da-viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #475569;
+}
+.course-theme-data-analytics .da-viz-legend i,
+.course-theme-data-analytics .da-donut-meta i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.course-theme-data-analytics .leg-blue { background: #2563EB; }
+.course-theme-data-analytics .leg-orange { background: #FF7A00; }
+.course-theme-data-analytics .leg-violet { background: #7C3AED; }
+
+/* Power BI & Tableau Mockup */
+.course-theme-data-analytics .da-mock-bi {
+  background: linear-gradient(160deg, #FFFBEB 0%, #FFFFFF 45%, #EFF6FF 100%);
+}
+.course-theme-data-analytics .da-bi-slicers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.course-theme-data-analytics .da-bi-slicers span {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+}
+.course-theme-data-analytics .da-bi-slicers span.is-sel {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+.course-theme-data-analytics .da-bi-live {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #C2410C !important;
+  border-color: #FED7AA !important;
+  background: #FFF7ED !important;
+}
+.course-theme-data-analytics .da-bi-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF7A00;
+}
+.course-theme-data-analytics .da-bi-bottom {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.6rem;
+  min-height: 0;
+}
+.course-theme-data-analytics .da-bi-chart {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 0.6rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 6px;
+}
+.course-theme-data-analytics .da-bi-chart span {
+  flex: 1;
+  max-width: 24px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #F59E0B 0%, #2563EB 100%);
+}
+.course-theme-data-analytics .da-donut-wrap {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.course-theme-data-analytics .da-donut {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: conic-gradient(#2563EB 0% 68%, #FF7A00 68% 100%);
+  display: grid;
+  place-items: center;
+}
+.course-theme-data-analytics .da-donut span {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+.course-theme-data-analytics .da-donut-meta {
+  display: flex;
+  gap: 0.55rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* ETL Airflow DAG Mockup */
+.course-theme-data-analytics .da-mock-etl {
+  background: linear-gradient(155deg, #071226 0%, #0F172A 100%);
+  color: #E2E8F0;
+  justify-content: space-between;
+}
+.course-theme-data-analytics .da-etl-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.62rem;
+  font-family: var(--font-mono, monospace);
+}
+.course-theme-data-analytics .da-dag-pill {
+  color: #38BDF8;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+.course-theme-data-analytics .da-dag-sched { color: #94A3B8; align-self: center; }
+.course-theme-data-analytics .da-dag-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0;
+}
+.course-theme-data-analytics .da-dag-node {
+  flex: 1;
+  padding: 0.6rem 0.45rem;
+  border-radius: 10px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.course-theme-data-analytics .da-dag-node.node-run {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(56, 189, 248, 0.12);
+}
+.course-theme-data-analytics .da-dag-node strong { font-size: 0.72rem; color: #FFFFFF; }
+.course-theme-data-analytics .da-dag-node span { font-size: 0.58rem; color: #CBD5E1; }
+.course-theme-data-analytics .da-dag-arrow {
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, #38BDF8, #10B981);
+  flex-shrink: 0;
+  position: relative;
+}
+.course-theme-data-analytics .da-dag-arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid #10B981;
+  border-right: 2px solid #10B981;
+  transform: rotate(45deg);
+}
+.course-theme-data-analytics .da-etl-logs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.58rem;
+  color: #CBD5E1;
+}
+.course-theme-data-analytics .da-etl-logs span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Gen AI Copilot Mockup */
+.course-theme-data-analytics .da-mock-genai {
+  background: linear-gradient(155deg, #1E1038 0%, #0F172A 100%);
+  color: #E2E8F0;
+  justify-content: center;
+  gap: 0.65rem;
+}
+.course-theme-data-analytics .da-ai-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #F5F3FF;
+}
+.course-theme-data-analytics .da-ai-role {
+  font-size: 0.55rem;
+  font-weight: 800;
+  padding: 0.18rem 0.45rem;
+  border-radius: 6px;
+  background: #7C3AED;
+  color: #FFFFFF;
+}
+.course-theme-data-analytics .da-ai-reply {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.course-theme-data-analytics .da-ai-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: #CBD5E1;
+}
+.course-theme-data-analytics .da-ai-badge {
+  color: #C4B5FD;
+  font-weight: 800;
+}
+.course-theme-data-analytics .da-ai-split {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 0.6rem;
+  align-items: end;
+}
+.course-theme-data-analytics .da-ai-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.66rem;
+  color: #E2E8F0;
+}
+.course-theme-data-analytics .da-ai-bullets strong { color: #34D399; }
+.course-theme-data-analytics .ai-bars {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  height: 62px;
+  padding: 0.4rem;
+}
+.course-theme-data-analytics .ai-bars span {
+  background: linear-gradient(180deg, #A78BFA 0%, #38BDF8 100%);
+}
+
+/* Agentic AI Orchestrator Mockup */
+.course-theme-data-analytics .da-mock-agentic {
+  background: linear-gradient(155deg, #090D16 0%, #171230 60%, #1F100B 100%);
+  color: #FFFFFF;
+  justify-content: space-between;
+}
+.course-theme-data-analytics .da-agent-hub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.course-theme-data-analytics .da-agent-core {
+  padding: 0.48rem 1rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF7A00, #7C3AED);
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  box-shadow: 0 0 24px rgba(255, 122, 0, 0.4);
+}
+.course-theme-data-analytics .da-agent-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.course-theme-data-analytics .da-agent-pill {
+  padding: 0.48rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.course-theme-data-analytics .da-agent-pill span { font-size: 0.7rem; font-weight: 800; color: #FFFFFF; }
+.course-theme-data-analytics .da-agent-pill i { font-style: normal; font-size: 0.58rem; color: #CBD5E1; }
+.course-theme-data-analytics .p-blue { border-color: rgba(56, 189, 248, 0.5); }
+.course-theme-data-analytics .p-violet { border-color: rgba(167, 139, 250, 0.5); }
+.course-theme-data-analytics .p-cyan { border-color: rgba(45, 212, 191, 0.5); }
+.course-theme-data-analytics .p-orange { border-color: rgba(255, 138, 30, 0.55); }
+.course-theme-data-analytics .da-agent-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #E2E8F0;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Home-Matched Student Reviews Spacing inside #experience */
+.course-theme-data-analytics .proof-course-section .proof-testimonials-slider-wrap {
+  margin: 2.5rem 0 0;
+}
+
+@media (max-width: 640px) {
+  .course-theme-data-analytics .da-mock {
+    padding: 0.7rem;
+    gap: 0.45rem;
+  }
+  .course-theme-data-analytics .da-mock-split,
+  .course-theme-data-analytics .da-bi-bottom,
+  .course-theme-data-analytics .da-ai-split {
+    grid-template-columns: 1fr;
+  }
+  .course-theme-data-analytics .da-mini-bars,
+  .course-theme-data-analytics .da-donut-wrap,
+  .course-theme-data-analytics .da-heatmap-box {
+    display: none;
+  }
+}
+
+.course-theme-data-analytics .da-scope-badge.tone-shared {
+  background: #ECFDF5;
+  color: #047857;
+  border-color: #A7F3D0;
+}
+
+.course-theme-data-analytics .da-scope-badge.tone-branch {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #BFDBFE;
+}
+
+.course-theme-data-analytics .da-scope-badge.tone-ai {
+  background: #F5F3FF;
+  color: #6D28D9;
+  border-color: #DDD6FE;
+}
+
+.course-theme-data-analytics .da-scope-badge.tone-track,
+.course-theme-data-analytics .da-scope-badge.tone-peak {
+  background: #FFF7ED;
+  color: #C2410C;
+  border-color: #FED7AA;
+}
+
+.course-theme-data-analytics .da-month-zone {
+  animation: daMonthFade 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes daMonthFade {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.course-theme-data-analytics .timeline-node-checkpoint {
+  padding: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .course-theme-data-analytics .da-track-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .course-theme-data-analytics .da-track-tab {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 0.85rem 1rem;
+  }
+
+  .course-theme-data-analytics .da-track-badge {
+    top: -8px;
+    right: 10px;
+  }
+
+  .course-theme-data-analytics .da-month-header-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================================
+   ADVERTISED CAREER PATH & SALARY RANGES — LIVE SCROLL-DRIVEN LADDER
+   ========================================================================== */
+
+.course-theme-data-analytics .da-career-path-section {
+  position: relative;
+  padding: clamp(3.5rem, 6vw, 5.25rem) 0 clamp(2.5rem, 4.5vw, 3.75rem);
+  background: #07090E;
+  overflow: hidden;
+}
+
+.course-theme-data-analytics .da-career-shell {
+  position: relative;
+  padding: clamp(1.6rem, 3.5vw, 2.75rem);
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.96) 0%, rgba(17, 29, 53, 0.94) 55%, rgba(10, 15, 29, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 26px 64px -20px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.course-theme-data-analytics .da-career-shell::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.18) 0%, rgba(37, 99, 235, 0.09) 45%, transparent 72%);
+  pointer-events: none;
+  animation: daOrbDrift 10s ease-in-out infinite alternate;
+}
+
+@keyframes daOrbDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-40px, 32px, 0) scale(1.12); }
+}
+
+.course-theme-data-analytics .da-career-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.15rem;
+  margin-bottom: clamp(1.85rem, 3.8vw, 2.75rem);
+}
+
+.course-theme-data-analytics .da-career-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.85rem;
+  margin-bottom: 0.8rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34D399;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.course-theme-data-analytics .da-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 10px #10B981;
+  animation: beaconPulse 1.8s infinite ease-in-out;
+}
+
+.course-theme-data-analytics .da-career-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  margin: 0 0 0.45rem;
+}
+
+.course-theme-data-analytics .da-career-sub {
+  margin: 0;
+  color: #94A3B8;
+  font-size: clamp(0.92rem, 1.25vw, 1.02rem);
+  max-width: 600px;
+  line-height: 1.55;
+}
+
+.course-theme-data-analytics .da-career-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.9rem;
+  color: #CBD5E1;
+  white-space: nowrap;
+}
+
+.course-theme-data-analytics .da-career-readout strong {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.course-theme-data-analytics .da-readout-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.course-theme-data-analytics .da-readout-sal {
+  color: #FDBA74 !important;
+}
+
+/* Mobile-first Vertical Ascending Rail */
+.course-theme-data-analytics .da-career-ladder {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  padding-left: 52px;
+}
+
+.course-theme-data-analytics .da-career-rail {
+  position: absolute;
+  left: 19px;
+  top: 22px;
+  bottom: 22px;
+  width: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.course-theme-data-analytics .da-career-rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #38BDF8 0%, #2563EB 38%, #8B5CF6 70%, #FF7A00 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  will-change: height, width;
+}
+
+.course-theme-data-analytics .da-career-rail-beacon {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #FF7A00;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 18px 4px rgba(255, 122, 0, 0.7);
+  will-change: left, top;
+}
+
+.course-theme-data-analytics .da-career-step {
+  position: relative;
+  cursor: pointer;
+}
+
+.course-theme-data-analytics .da-career-node {
+  position: absolute;
+  left: -52px;
+  top: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #1E293B;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #94A3B8;
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 800;
+  z-index: 2;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-theme-data-analytics .da-career-step.is-lit .da-career-node {
+  background: linear-gradient(135deg, #2563EB, #38BDF8);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.2), 0 0 22px rgba(37, 99, 235, 0.6);
+}
+
+.course-theme-data-analytics .da-career-step.is-peak.is-lit .da-career-node {
+  background: linear-gradient(135deg, #FF7A00, #F59E0B);
+  box-shadow: 0 0 0 7px rgba(255, 122, 0, 0.22), 0 0 26px rgba(255, 122, 0, 0.68);
+}
+
+.course-theme-data-analytics .da-career-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0.6;
+  transform: translateY(5px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-theme-data-analytics .da-career-step.is-lit .da-career-card {
+  opacity: 1;
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.6), 0 0 24px -10px rgba(56, 189, 248, 0.38);
+}
+
+.course-theme-data-analytics .da-career-step.is-current .da-career-card {
+  transform: translateY(-4px);
+}
+
+.course-theme-data-analytics .da-career-step.is-peak.is-lit .da-career-card {
+  background: linear-gradient(150deg, rgba(255, 122, 0, 0.22) 0%, rgba(255, 255, 255, 0.08) 72%);
+  border-color: rgba(255, 148, 51, 0.65);
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.65), 0 0 32px -8px rgba(255, 122, 0, 0.5);
+}
+
+.course-theme-data-analytics .da-career-tag {
+  width: fit-content;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #CBD5E1;
+}
+
+.course-theme-data-analytics .da-career-tag.is-peak {
+  background: rgba(255, 122, 0, 0.26);
+  color: #FED7AA;
+  border: 1px solid rgba(255, 148, 51, 0.45);
+}
+
+.course-theme-data-analytics .da-career-role {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.28;
+  margin: 0;
+}
+
+.course-theme-data-analytics .da-career-salary {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(1.22rem, 1.55vw, 1.48rem);
+  font-weight: 800;
+  color: #38BDF8;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.course-theme-data-analytics .da-career-step.is-lit .da-career-salary {
+  color: #FFFFFF;
+  transform: scale(1.03);
+  transform-origin: left center;
+}
+
+.course-theme-data-analytics .da-career-salary.is-peak {
+  color: #FDBA74;
+}
+
+.course-theme-data-analytics .da-career-step.is-peak.is-lit .da-career-salary.is-peak {
+  color: #FFEDD5;
+}
+
+.course-theme-data-analytics .da-salary-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin: 0.15rem 0;
+}
+
+.course-theme-data-analytics .da-salary-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38BDF8 0%, #2563EB 100%);
+  transition: width 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-theme-data-analytics .da-salary-track.is-peak .da-salary-fill {
+  background: linear-gradient(90deg, #F59E0B 0%, #FF7A00 100%);
+}
+
+.course-theme-data-analytics .da-career-step.is-lit .da-salary-fill {
+  width: var(--da-bar-w, 50%);
+}
+
+.course-theme-data-analytics .da-career-skills {
+  font-size: 0.8rem;
+  color: #94A3B8;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.course-theme-data-analytics .da-career-disclaimer {
+  position: relative;
+  z-index: 1;
+  margin: 1.25rem 0 0;
+  font-size: 0.78rem;
+  color: #94A3B8;
+}
+
+@media (min-width: 1024px) {
+  .course-theme-data-analytics .da-career-ladder {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    padding-left: 0;
+    padding-top: 64px;
+    align-items: stretch;
+  }
+
+  .course-theme-data-analytics .da-career-rail {
+    left: 10%;
+    right: 10%;
+    top: 21px;
+    bottom: auto;
+    width: auto;
+    height: 6px;
+  }
+
+  .course-theme-data-analytics .da-career-rail-fill {
+    background: linear-gradient(90deg, #38BDF8 0%, #2563EB 38%, #8B5CF6 70%, #FF7A00 100%);
+  }
+
+  .course-theme-data-analytics .da-career-rail-beacon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .course-theme-data-analytics .da-career-step {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .course-theme-data-analytics .da-career-node {
+    left: 50%;
+    top: -62px;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+  }
+
+  .course-theme-data-analytics .da-career-step.is-lit .da-career-node {
+    transform: translateX(-50%) scale(1.1);
+  }
+
+  .course-theme-data-analytics .da-career-card {
+    flex: 1;
+    padding: 1.15rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-theme-data-analytics.da-motion-ready [data-da-reveal],
+  .course-theme-data-analytics .da-career-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .course-theme-data-analytics .da-salary-fill {
+    width: var(--da-bar-w, 50%) !important;
+  }
+  .course-theme-data-analytics .da-career-shell::before {
+    animation: none !important;
+  }
+}
+

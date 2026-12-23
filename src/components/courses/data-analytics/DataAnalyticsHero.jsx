@@ -81,8 +81,8 @@ export default function DataAnalyticsHero() {
           
           <div className="hero-stats-row">
             <div className="hero-stat-item">
-              <span className="hero-stat-val">3 - 5 <span className="accent">Mo</span></span>
-              <span className="hero-stat-label">Verified Duration</span>
+              <span className="hero-stat-val">5/7/9 <span className="accent">Mo</span></span>
+              <span className="hero-stat-label">Flexible Tracks</span>
             </div>
             <div className="hero-stat-item">
               <span className="hero-stat-val">100<span className="accent">%</span></span>

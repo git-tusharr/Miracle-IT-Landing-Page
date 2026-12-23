@@ -344,4 +344,223 @@
     });
   }
 
+  /* ==========================================================================
+     ALIVE INTERACTIONS: Scroll Progress, Track Switcher, Career Path Ladder
+     ========================================================================== */
+  const htmlEl = document.documentElement;
+  if (!reduceMotion) {
+    htmlEl.classList.add('motion-ready');
+  }
+
+  const scrollProgressBar = $('#scrollProgressBar');
+  const monthTimeline = $('#monthTimeline');
+  const monthRailFill = $('#monthRailFill');
+  const careerLadderWrap = $('#careerPathSection');
+  const careerRailFill = $('#careerRailFill');
+  const careerRailHead = $('#careerRailHead');
+  const careerStageCounter = $('#careerStageCounter');
+  const careerSteps = $$('.career-step', careerLadderWrap || document);
+  const roadmapPath = $('#roadmapPath');
+  const roadmapSteps = roadmapPath ? $$('.path-step', roadmapPath) : [];
+  const classBar = $('#classBar');
+
+  /* ---------- Interactive 3-Track Curriculum Switcher ---------- */
+  const trackMeta = {
+    '5': {
+      pill: '5 Months Total',
+      text: 'Includes Months 1\u20134 shared core + Power BI & Tableau business dashboards.'
+    },
+    '7': {
+      pill: '7 Months Total',
+      text: 'Includes Months 1\u20134 shared core, Python visualization, Power BI & Tableau + ETL, Gen AI & Capstone.'
+    },
+    '9': {
+      pill: '9 Months Total',
+      text: 'Includes Months 1\u20134 shared core, Python visualization, Power BI & Tableau, ETL pipelines, Gen AI & Agentic AI capstone.'
+    }
+  };
+
+  const trackBtns = $$('[data-track-btn]');
+  const trackDurationPill = $('#trackDurationPill');
+  const trackSummaryText = $('#trackSummaryText');
+  const trackDots = $$('.tm-dot');
+  const monthCards = monthTimeline ? $$('.month-card', monthTimeline) : [];
+
+  function selectTrack(trackId) {
+    const id = String(trackId);
+    const maxMonths = Number(id);
+
+    trackBtns.forEach(btn => {
+      const isMatch = btn.dataset.trackBtn === id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    if (trackMeta[id]) {
+      if (trackDurationPill) trackDurationPill.textContent = trackMeta[id].pill;
+      if (trackSummaryText) trackSummaryText.textContent = trackMeta[id].text;
+    }
+
+    trackDots.forEach(dot => {
+      dot.classList.toggle('is-on', Number(dot.dataset.m) <= maxMonths);
+    });
+
+    let visibleIdx = 0;
+    monthCards.forEach(cardEl => {
+      const tracks = (cardEl.dataset.tracks || '').split(',').map(s => s.trim());
+      const show = tracks.includes(id);
+      cardEl.hidden = !show;
+      if (show) {
+        cardEl.style.animation = 'none';
+        void cardEl.offsetWidth; // replay smooth pop-in
+        cardEl.style.animation = '';
+        cardEl.style.animationDelay = (visibleIdx * 55) + 'ms';
+        visibleIdx++;
+      }
+    });
+
+    updateScrollAnimations();
+  }
+
+  trackBtns.forEach(btn => {
+    btn.addEventListener('click', () => selectTrack(btn.dataset.trackBtn));
+  });
+
+  /* ---------- Progressive Scroll Reveal Observer ---------- */
+  const revealTargets = $$(
+    '.path-step, .project, .step3, .tool-group, .role, .faq-item, .visit'
+  );
+  revealTargets.forEach((el, idx) => {
+    el.setAttribute('data-reveal', '');
+    const siblingIdx = el.parentElement
+      ? Array.from(el.parentElement.children).indexOf(el)
+      : idx;
+    el.style.setProperty('--reveal-delay', Math.min(siblingIdx * 70, 350) + 'ms');
+  });
+
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+    revealTargets.forEach(el => revealObs.observe(el));
+
+    if (classBar) {
+      const barObs = new IntersectionObserver(([entry], obs) => {
+        if (!entry.isIntersecting) return;
+        classBar.classList.add('is-grown');
+        obs.unobserve(classBar);
+      }, { threshold: 0.35 });
+      barObs.observe(classBar);
+    }
+  } else {
+    revealTargets.forEach(el => el.classList.add('is-revealed'));
+    if (classBar) classBar.classList.add('is-grown');
+  }
+
+  /* ---------- Scroll-Driven Progress Tracks (Live!) ---------- */
+  let rafPending = false;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  function updateScrollAnimations() {
+    rafPending = false;
+    const vh = window.innerHeight || 800;
+
+    // 1. Top reading progress bar
+    if (scrollProgressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const pct = clamp((window.scrollY / maxScroll) * 100, 0, 100);
+      scrollProgressBar.style.width = pct.toFixed(2) + '%';
+    }
+
+    // 2. Roadmap step illumination on scroll
+    if (roadmapSteps.length) {
+      roadmapSteps.forEach(step => {
+        const r = step.getBoundingClientRect();
+        step.classList.toggle('is-lit', r.top < vh * 0.82);
+      });
+    }
+
+    // 3. Month-by-month vertical rail fill + active node glow
+    if (monthTimeline && monthRailFill) {
+      const rect = monthTimeline.getBoundingClientRect();
+      const triggerY = vh * 0.72;
+      const progress = clamp((triggerY - rect.top) / Math.max(1, rect.height), 0, 1);
+      monthRailFill.style.height = (progress * 100).toFixed(1) + '%';
+
+      const visibleCards = monthCards.filter(c => !c.hidden);
+      visibleCards.forEach(cardEl => {
+        const cr = cardEl.getBoundingClientRect();
+        cardEl.classList.toggle('is-active', cr.top < vh * 0.74);
+      });
+    }
+
+    // 4. Career Path & Salary Ranges scroll-driven horizontal/vertical rail
+    if (careerLadderWrap && careerRailFill && careerSteps.length) {
+      const rect = careerLadderWrap.getBoundingClientRect();
+      const isDesktop = window.innerWidth >= 1024;
+      const start = vh * 0.88;
+      const end = vh * 0.22;
+      const rawProgress = clamp((start - rect.top) / Math.max(1, start - end + rect.height * 0.15), 0, 1);
+      const pct = (rawProgress * 100).toFixed(1) + '%';
+
+      if (isDesktop) {
+        careerRailFill.style.width = pct;
+        careerRailFill.style.height = '100%';
+        if (careerRailHead) {
+          careerRailHead.style.left = pct;
+          careerRailHead.style.top = '50%';
+        }
+      } else {
+        careerRailFill.style.height = pct;
+        careerRailFill.style.width = '100%';
+        if (careerRailHead) {
+          careerRailHead.style.top = pct;
+          careerRailHead.style.left = '50%';
+        }
+      }
+
+      const thresholds = [0.02, 0.24, 0.46, 0.68, 0.88];
+      let activeStage = 1;
+      careerSteps.forEach((step, idx) => {
+        const isLit = rawProgress >= thresholds[idx];
+        step.classList.toggle('is-active', isLit);
+        if (isLit) activeStage = idx + 1;
+      });
+
+      if (careerStageCounter) {
+        const activeEl = careerSteps[activeStage - 1];
+        const sal = activeEl ? activeEl.dataset.salLabel : '\u20B93 \u2013 5 LPA';
+        careerStageCounter.innerHTML = 'Stage <strong>' + activeStage + '</strong> / 5 &middot; <span>' + sal + '</span>';
+      }
+    }
+  }
+
+  function requestScrollUpdate() {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(updateScrollAnimations);
+  }
+
+  if (!reduceMotion) {
+    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', requestScrollUpdate, { passive: true });
+    updateScrollAnimations();
+  } else {
+    careerSteps.forEach(s => s.classList.add('is-active'));
+    monthCards.forEach(c => c.classList.add('is-active'));
+    if (careerRailFill) {
+      careerRailFill.style.width = window.innerWidth >= 1024 ? '100%' : '100%';
+      careerRailFill.style.height = '100%';
+    }
+    if (monthRailFill) monthRailFill.style.height = '100%';
+    if (careerStageCounter) {
+      careerStageCounter.innerHTML = 'Stage <strong>5</strong> / 5 &middot; <span>\u20B925+ LPA</span>';
+    }
+  }
+
 })();

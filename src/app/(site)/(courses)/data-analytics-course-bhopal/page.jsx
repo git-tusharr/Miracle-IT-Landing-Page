@@ -9,6 +9,8 @@ import DataAnalyticsAudience from '@/components/courses/data-analytics/DataAnaly
 import DataAnalyticsCurriculum from '@/components/courses/data-analytics/DataAnalyticsCurriculum';
 import DataAnalyticsLearningMethod from '@/components/courses/data-analytics/DataAnalyticsLearningMethod';
 import DataAnalyticsProjects from '@/components/courses/data-analytics/DataAnalyticsProjects';
+import DataAnalyticsCareerPath from '@/components/courses/data-analytics/DataAnalyticsCareerPath';
+import DataAnalyticsHiringCompanies from '@/components/courses/data-analytics/DataAnalyticsHiringCompanies';
 import DataAnalyticsCareerSupport from '@/components/courses/data-analytics/DataAnalyticsCareerSupport';
 import DataAnalyticsSpecs from '@/components/courses/data-analytics/DataAnalyticsSpecs';
 import DataAnalyticsExperience from '@/components/courses/data-analytics/DataAnalyticsExperience';
@@ -33,6 +35,8 @@ export default function DataAnalyticsPage() {
         <DataAnalyticsCurriculum />
         <DataAnalyticsLearningMethod />
         <DataAnalyticsProjects />
+        <DataAnalyticsCareerPath />
+        <DataAnalyticsHiringCompanies />
         <DataAnalyticsCareerSupport />
         <DataAnalyticsSpecs />
         <DataAnalyticsExperience />
