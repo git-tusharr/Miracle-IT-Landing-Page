@@ -176,6 +176,33 @@ export default function Footer() {
             </div>
           </div>
 
+          {/* Our Subsidies */}
+          <div className="footer-subsidies">
+            <h4 className="footer-subsidies-heading">Our Subsidies</h4>
+            <ul className="footer-subsidies-list" aria-label="Our Subsidies">
+              <li>
+                <a href="https://miracleitindia.com/" target="_blank" rel="noopener noreferrer">
+                  Miracle IT Career Academy
+                </a>
+              </li>
+              <li>
+                <a href="http://www.miracleitskills.com/" target="_blank" rel="noopener noreferrer">
+                  Miracle IT Skills
+                </a>
+              </li>
+              <li>
+                <a href="https://miracleinfoserv.com/" target="_blank" rel="noopener noreferrer">
+                  Miracle Infosoft
+                </a>
+              </li>
+              <li>
+                <a href="https://miracleinfoserv.com/" target="_blank" rel="noopener noreferrer">
+                  Miracle IT Foundation
+                </a>
+              </li>
+            </ul>
+          </div>
+
           {/* Bottom Footer: Ethical Disclaimer & Copyright */}
           <div className="footer-bottom">
             <div className="footer-disclaimer">
