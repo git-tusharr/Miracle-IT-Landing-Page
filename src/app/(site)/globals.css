@@ -16983,6 +16983,7 @@ html.motion-ready .final-cta-section.is-revealed .final-hero-btn:hover {
   opacity: 0.75;
 }
 
+.footer-social-btn.social-linkedin:hover,
 .footer-social-btn.is-unlinked.social-linkedin:hover {
   background: rgba(10, 102, 194, 0.15);
   border-color: rgba(10, 102, 194, 0.5);

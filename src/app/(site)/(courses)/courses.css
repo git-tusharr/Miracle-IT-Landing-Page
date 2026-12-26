@@ -1897,6 +1897,26 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.course-landing-page .proof-course-section .proof-testimonials-slider-wrap {
+  margin: 2.5rem 0 0;
+}
+
+.course-landing-page .proof-course-section .proof-feedback-btn {
+  background-color: #FF7A00 !important;
+  background-image: linear-gradient(135deg, #FF6B00 0%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.course-landing-page .proof-course-section .proof-feedback-btn:hover {
+  background-color: #E05D00 !important;
+  background-image: linear-gradient(135deg, #FF7A00 0%, #F97316 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.course-landing-page .proof-course-section .proof-review-card::before {
+  background-image: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent) !important;
+}
+
 
 .course-landing-page .placements-strip {
   display: grid;

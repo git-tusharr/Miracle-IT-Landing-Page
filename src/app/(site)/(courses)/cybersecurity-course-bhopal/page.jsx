@@ -10,6 +10,7 @@ import CybersecurityCurriculum from '@/components/courses/cybersecurity/Cybersec
 import CybersecurityLearningMethod from '@/components/courses/cybersecurity/CybersecurityLearningMethod';
 import CybersecurityProjects from '@/components/courses/cybersecurity/CybersecurityProjects';
 import HiringCompaniesSection from '@/components/courses/HiringCompaniesSection';
+import CareerPathSection from '@/components/courses/CareerPathSection';
 import CybersecurityCareerSupport from '@/components/courses/cybersecurity/CybersecurityCareerSupport';
 import CybersecuritySpecs from '@/components/courses/cybersecurity/CybersecuritySpecs';
 import CybersecurityExperience from '@/components/courses/cybersecurity/CybersecurityExperience';
@@ -35,6 +36,7 @@ export default function CybersecurityPage() {
         <CybersecurityCurriculum />
         <CybersecurityLearningMethod />
         <CybersecurityProjects />
+        <CareerPathSection course="cybersecurity" />
         <CybersecurityCareerSupport />
         <CybersecuritySpecs />
         <CybersecurityExperience />

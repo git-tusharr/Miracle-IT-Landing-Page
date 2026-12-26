@@ -77,7 +77,7 @@ export default function DataAnalyticsHero() {
     <CourseHeroSection
       tag="DATA ANALYTICS & BUSINESS INTELLIGENCE"
       titleLead="Data Analytics & Data Science"
-      titleHighlight="Course in Bhopal"
+      titleHighlight="Course in Central India"
       subtitle="Turn Raw Business Data into High-Impact Decisions"
       description="Master advanced Excel & Power Query, SQL databases, Python exploratory data analysis, Power BI business intelligence, and Tableau dashboards with hands-on workstation practice in M.P. Nagar."
       stats={DATA_ANALYTICS_STATS}

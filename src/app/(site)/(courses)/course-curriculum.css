@@ -1,0 +1,325 @@
+/* ==========================================================================
+   MIRACLE IT — SHARED MONTH-BY-MONTH CURRICULUM STYLES
+   Matches Data Analytics' Month-by-Month Curriculum Breakdown across all
+   course pages with clean global selectors (immune to CSS Module ID hashing).
+   ========================================================================== */
+
+/* Interactive Duration Track Switcher (matches Data Analytics tabs) */
+.course-landing-page .curriculum-section .cm-switcher-wrap {
+  max-width: 1080px;
+  margin: 0 auto clamp(2rem, 4vw, 3.25rem);
+  display: grid;
+  gap: 0.9rem;
+  position: relative;
+  z-index: 4;
+}
+
+.course-landing-page .curriculum-section .cm-track-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0.45rem;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
+}
+
+.course-landing-page .curriculum-section .cm-track-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 1.05rem 1rem 0.95rem;
+  border-radius: 13px;
+  border: 1.5px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #0f172a !important;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.course-landing-page .curriculum-section .cm-track-tab:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.16);
+}
+
+.course-landing-page .curriculum-section .cm-track-tab.is-active {
+  background-color: #0f172a !important;
+  background-image: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.5);
+  transform: translateY(-1px);
+}
+
+.course-landing-page .curriculum-section .cm-track-badge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  background-color: #ff7a00;
+  background-image: linear-gradient(135deg, #ff7a00 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px -2px rgba(234, 88, 12, 0.45);
+}
+
+.course-landing-page .curriculum-section .cm-track-tab-title {
+  font-family: var(--font-heading, 'Sora', sans-serif);
+  font-size: clamp(0.94rem, 1.3vw, 1.08rem);
+  font-weight: 800;
+  color: #0f172a !important;
+  line-height: 1.25;
+}
+
+.course-landing-page .curriculum-section .cm-track-tab.is-active .cm-track-tab-title {
+  color: #ffffff !important;
+}
+
+.course-landing-page .curriculum-section .cm-track-tab-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #475569 !important;
+  line-height: 1.3;
+}
+
+.course-landing-page .curriculum-section .cm-track-tab.is-active .cm-track-tab-sub {
+  color: #e2e8f0 !important;
+}
+
+.course-landing-page .curriculum-section .cm-summary-bar {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 0.95rem 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.1);
+  position: relative;
+  z-index: 4;
+}
+
+.course-landing-page .curriculum-section .cm-summary-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.course-landing-page .curriculum-section .cm-track-pill {
+  padding: 0.3rem 0.78rem;
+  border-radius: 9999px;
+  background-color: #dbeafe;
+  border: 1px solid #93c5fd;
+  color: #1e40af !important;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.course-landing-page .curriculum-section .cm-summary-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: #334155 !important;
+}
+
+.course-landing-page .curriculum-section .cm-meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.course-landing-page .curriculum-section .cm-meter-pill {
+  width: 34px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid #93c5fd;
+  background-color: #dbeafe;
+  color: #1e40af !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-landing-page .curriculum-section .cm-meter-pill:disabled {
+  opacity: 0.42;
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  color: #94a3b8 !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.course-landing-page .curriculum-section .cm-meter-pill:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px -6px rgba(30, 64, 175, 0.35);
+}
+
+.course-landing-page .curriculum-section .cm-meter-pill.is-advanced {
+  background-color: #ede9fe;
+  border-color: #c4b5fd;
+  color: #5b21b6 !important;
+}
+
+.course-landing-page .curriculum-section .cm-meter-pill.is-finale {
+  background-color: #ffedd5;
+  border-color: #fdba74;
+  color: #c2410c !important;
+}
+
+.course-landing-page .curriculum-section .cm-meter-pill.is-current {
+  background-color: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+  transform: scale(1.08);
+  box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.45);
+}
+
+/* Month header row & scope pill inside each card */
+.course-landing-page .curriculum-section .cm-month-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.course-landing-page .curriculum-section .cm-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.72rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.course-landing-page .curriculum-section .cm-scope-badge.tone-core {
+  background-color: #ecfdf5;
+  color: #047857 !important;
+  border-color: #a7f3d0;
+}
+
+.course-landing-page .curriculum-section .cm-scope-badge.tone-build {
+  background-color: #eff6ff;
+  color: #1d4ed8 !important;
+  border-color: #bfdbfe;
+}
+
+.course-landing-page .curriculum-section .cm-scope-badge.tone-cloud {
+  background-color: #f5f3ff;
+  color: #6d28d9 !important;
+  border-color: #ddd6fe;
+}
+
+.course-landing-page .curriculum-section .cm-scope-badge.tone-peak {
+  background-color: #fff7ed;
+  color: #c2410c !important;
+  border-color: #fed7aa;
+}
+
+/* High-contrast balanced typography matching Data Analytics */
+.course-landing-page .curriculum-section .timeline-stage-zone.cm-month-zone {
+  margin-bottom: clamp(2.25rem, 4vw, 3.35rem);
+}
+
+.course-landing-page .curriculum-section .stage-text-card.cm-month-text-card .panel-stage-title {
+  color: #0f172a !important;
+  font-size: clamp(1.22rem, 1.85vw, 1.52rem) !important;
+  line-height: 1.28 !important;
+  margin: 0 0 0.45rem !important;
+}
+
+.course-landing-page .curriculum-section .stage-text-card.cm-month-text-card .panel-milestone-kicker {
+  color: #c2410c !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.course-landing-page .curriculum-section .stage-text-card.cm-month-text-card .panel-stage-description {
+  color: #334155 !important;
+  font-size: 0.93rem !important;
+  line-height: 1.62 !important;
+  margin-bottom: 1rem !important;
+}
+
+.course-landing-page .curriculum-section .stage-text-card.cm-month-text-card .skill-chip {
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 600 !important;
+}
+
+.course-landing-page .curriculum-section .stage-text-card.cm-month-text-card .tech-strip-label {
+  color: #475569 !important;
+}
+
+.course-landing-page .curriculum-section .stage-text-card.cm-month-text-card .tech-badge {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.course-landing-page .curriculum-section .cm-month-zone .card-chrome-title {
+  color: #1e293b !important;
+  white-space: normal !important;
+  line-height: 1.25 !important;
+}
+
+.course-landing-page .curriculum-section .end-node-label {
+  color: #334155 !important;
+}
+
+.course-landing-page .curriculum-section .milestone-title {
+  color: #0f172a !important;
+}
+
+.course-landing-page .curriculum-section .milestone-desc {
+  color: #334155 !important;
+}
+
+@media (max-width: 640px) {
+  .course-landing-page .curriculum-section .cm-track-tabs {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .course-landing-page .curriculum-section .cm-summary-bar {
+    padding: 0.85rem 1rem;
+  }
+
+  .course-landing-page .curriculum-section .cm-meter {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

@@ -77,7 +77,7 @@ export default function CybersecurityHero() {
     <CourseHeroSection
       tag="CYBER SECURITY & ETHICAL HACKING"
       titleLead="Cyber Security & Ethical Hacking"
-      titleHighlight="Course in Bhopal"
+      titleHighlight="Course in Central India"
       subtitle="Defend Networks & Master Penetration Testing"
       description="Master Linux system hardening, network packet analysis with Wireshark, vulnerability assessments with Kali Linux & Metasploit, web app security (OWASP Top 10), and SOC incident monitoring in our dedicated M.P. Nagar security lab."
       stats={CYBERSECURITY_STATS}

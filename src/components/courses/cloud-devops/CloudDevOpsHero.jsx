@@ -77,7 +77,7 @@ export default function CloudDevOpsHero() {
     <CourseHeroSection
       tag="CLOUD & DEVOPS ENGINEERING"
       titleLead="Cloud Computing & DevOps"
-      titleHighlight="Course in Bhopal"
+      titleHighlight="Course in Central India"
       description="Hands-on training in AWS Cloud architecture, Docker containers, Kubernetes clusters, and automated CI/CD pipelines in our dedicated M.P. Nagar lab."
       stats={CLOUD_DEVOPS_STATS}
       stageAriaLabel="Interactive Cloud and DevOps Technology Stacks"

@@ -77,7 +77,7 @@ export default function AimlHero() {
     <CourseHeroSection
       tag="ARTIFICIAL INTELLIGENCE & MACHINE LEARNING"
       titleLead="AI & Machine Learning"
-      titleHighlight="Course in Bhopal"
+      titleHighlight="Course in Central India"
       subtitle="Build, Train & Deploy Intelligent AI Systems"
       description="Master vectorized Python programming, supervised and unsupervised machine learning with Scikit-Learn, deep neural networks with PyTorch and TensorFlow, computer vision with OpenCV, and GenAI LLM APIs with production FastAPI endpoints."
       stats={AIML_STATS}

@@ -10,6 +10,7 @@ import AimlCurriculum from '@/components/courses/aiml/AimlCurriculum';
 import AimlLearningMethod from '@/components/courses/aiml/AimlLearningMethod';
 import AimlProjects from '@/components/courses/aiml/AimlProjects';
 import HiringCompaniesSection from '@/components/courses/HiringCompaniesSection';
+import CareerPathSection from '@/components/courses/CareerPathSection';
 import AimlCareerSupport from '@/components/courses/aiml/AimlCareerSupport';
 import AimlSpecs from '@/components/courses/aiml/AimlSpecs';
 import AimlExperience from '@/components/courses/aiml/AimlExperience';
@@ -35,6 +36,7 @@ export default function AimlPage() {
         <AimlCurriculum />
         <AimlLearningMethod />
         <AimlProjects />
+        <CareerPathSection course="ai-ml" />
         <AimlCareerSupport />
         <AimlSpecs />
         <AimlExperience />

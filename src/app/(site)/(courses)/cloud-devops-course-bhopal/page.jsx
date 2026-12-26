@@ -10,6 +10,7 @@ import CloudDevOpsCurriculum from '@/components/courses/cloud-devops/CloudDevOps
 import CloudDevOpsLearningMethod from '@/components/courses/cloud-devops/CloudDevOpsLearningMethod';
 import CloudDevOpsProjects from '@/components/courses/cloud-devops/CloudDevOpsProjects';
 import HiringCompaniesSection from '@/components/courses/HiringCompaniesSection';
+import CareerPathSection from '@/components/courses/CareerPathSection';
 import CloudDevOpsCareerSupport from '@/components/courses/cloud-devops/CloudDevOpsCareerSupport';
 import CloudDevOpsSpecs from '@/components/courses/cloud-devops/CloudDevOpsSpecs';
 import CloudDevOpsExperience from '@/components/courses/cloud-devops/CloudDevOpsExperience';
@@ -35,6 +36,7 @@ export default function CloudDevOpsPage() {
         <CloudDevOpsCurriculum />
         <CloudDevOpsLearningMethod />
         <CloudDevOpsProjects />
+        <CareerPathSection course="cloud-devops" />
         <CloudDevOpsCareerSupport />
         <CloudDevOpsSpecs />
         <CloudDevOpsExperience />

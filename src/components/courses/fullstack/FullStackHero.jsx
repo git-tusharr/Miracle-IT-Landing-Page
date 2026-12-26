@@ -77,7 +77,7 @@ export default function FullStackHero() {
     <CourseHeroSection
       tag="FULL STACK WEB DEVELOPMENT"
       titleLead="Full Stack Web Development"
-      titleHighlight="Course in Bhopal"
+      titleHighlight="Course in Central India"
       subtitle="Build Frontend + Backend Skills With Practical Learning"
       description="Explore the right learning path based on your current level and career goal. Master client-side interfaces, server runtimes, databases, REST APIs, and live project deployments with daily mentor support."
       stats={FULLSTACK_STATS}
