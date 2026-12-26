@@ -1,20 +1,83 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/config/siteConfig';
 import { trackEvent } from '@/utils/analytics';
 
+const COURSE_ROUTES = [
+  '/full-stack-course-bhopal/',
+  '/data-analytics-course-bhopal/',
+  '/ai-ml-course-bhopal/',
+  '/cybersecurity-course-bhopal/',
+  '/cloud-devops-course-bhopal/'
+];
+
+function normalizePath(p) {
+  if (!p) return '/';
+  return p.endsWith('/') ? p : `${p}/`;
+}
+
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const hasCounsellingForm = pathname !== '/visit-bhopal' && pathname !== '/visit-bhopal/';
   const counsellingHref = hasCounsellingForm ? '#counselling-form' : '/#counselling-form';
   const coursesHref = pathname === '/' ? '#courses' : '/#courses';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
   const dropdownRef = useRef(null);
+  const prefetchedRef = useRef(false);
+  const navTimerRef = useRef(null);
+
+  const prefetchCourses = useCallback(() => {
+    if (prefetchedRef.current) return;
+    prefetchedRef.current = true;
+    COURSE_ROUTES.forEach((route) => {
+      try {
+        router.prefetch(route);
+      } catch {
+        // Ignore prefetch failures in unsupported environments
+      }
+    });
+    try {
+      router.prefetch('/');
+    } catch {
+      // Ignore
+    }
+  }, [router]);
+
+  // Clear top loading bar whenever navigation finishes
+  useEffect(() => {
+    setIsNavigating(false);
+    if (navTimerRef.current) {
+      clearTimeout(navTimerRef.current);
+      navTimerRef.current = null;
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    return () => {
+      if (navTimerRef.current) clearTimeout(navTimerRef.current);
+    };
+  }, []);
+
+  const handleRouteNavigate = useCallback((targetHref) => {
+    setIsMobileMenuOpen(false);
+    setIsDropdownOpen(false);
+    if (!targetHref || targetHref.startsWith('#')) return;
+    const targetPath = normalizePath(targetHref.split('#')[0] || '/');
+    const currentPath = normalizePath(pathname);
+    if (targetPath !== currentPath) {
+      setIsNavigating(true);
+      if (navTimerRef.current) clearTimeout(navTimerRef.current);
+      // Safety fallback in case navigation is aborted
+      navTimerRef.current = setTimeout(() => setIsNavigating(false), 12000);
+    }
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,6 +123,35 @@ export default function Header() {
 
   return (
     <div data-component="header">
+      {isNavigating && (
+        <div
+          role="progressbar"
+          aria-label="Loading page"
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '3px',
+            zIndex: 99999,
+            background: 'rgba(255, 122, 0, 0.16)',
+            overflow: 'hidden',
+            pointerEvents: 'none'
+          }}
+        >
+          <div
+            style={{
+              width: '45%',
+              height: '100%',
+              background: 'linear-gradient(90deg, #ff7a00 0%, #ffb066 50%, #0284c7 100%)',
+              borderRadius: '999px',
+              boxShadow: '0 0 12px rgba(255, 122, 0, 0.7)',
+              animation: 'miracleNavProgress 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite'
+            }}
+          />
+          <style>{`@keyframes miracleNavProgress { 0% { transform: translateX(-110%); } 100% { transform: translateX(330%); } }`}</style>
+        </div>
+      )}
       <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`} id="siteHeader">
         <div className="container header-container">
           {/* BRAND */}
@@ -90,6 +182,7 @@ export default function Header() {
                 ref={dropdownRef}
                 className={`nav-item-dropdown ${isDropdownOpen ? 'is-open is-mobile-expanded' : ''}`}
                 id="coursesDropdownItem"
+                onMouseEnter={prefetchCourses}
               >
                 <button
                   type="button"
@@ -97,8 +190,10 @@ export default function Header() {
                   id="coursesDropdownToggle"
                   aria-expanded={isDropdownOpen}
                   aria-haspopup="true"
+                  onFocus={prefetchCourses}
                   onClick={(e) => {
                     e.preventDefault();
+                    prefetchCourses();
                     setIsDropdownOpen(!isDropdownOpen);
                   }}
                   style={{ background: 'none', border: 'none', cursor: 'pointer', font: 'inherit', display: 'flex', alignItems: 'center', gap: '4px' }}
@@ -156,9 +251,11 @@ export default function Header() {
                     {/* Course 1: Full Stack Web Development */}
                     <Link
                       href="/full-stack-course-bhopal/"
+                      prefetch={true}
                       className="dropdown-course-card card-fullstack"
                       role="menuitem"
-                      onClick={closeMenu}
+                      onMouseEnter={() => router.prefetch('/full-stack-course-bhopal/')}
+                      onClick={() => handleRouteNavigate('/full-stack-course-bhopal/')}
                     >
                       <div className="dropdown-course-icon-wrap icon-fullstack">
                         <svg
@@ -198,9 +295,11 @@ export default function Header() {
                     {/* Course 2: Data Analytics & Data Science */}
                     <Link
                       href="/data-analytics-course-bhopal/"
+                      prefetch={true}
                       className="dropdown-course-card card-data"
                       role="menuitem"
-                      onClick={closeMenu}
+                      onMouseEnter={() => router.prefetch('/data-analytics-course-bhopal/')}
+                      onClick={() => handleRouteNavigate('/data-analytics-course-bhopal/')}
                     >
                       <div className="dropdown-course-icon-wrap icon-data">
                         <svg
@@ -241,9 +340,11 @@ export default function Header() {
                     {/* Course 3: AI & Machine Learning */}
                     <Link
                       href="/ai-ml-course-bhopal/"
+                      prefetch={true}
                       className="dropdown-course-card card-aiml"
                       role="menuitem"
-                      onClick={closeMenu}
+                      onMouseEnter={() => router.prefetch('/ai-ml-course-bhopal/')}
+                      onClick={() => handleRouteNavigate('/ai-ml-course-bhopal/')}
                     >
                       <div className="dropdown-course-icon-wrap icon-aiml">
                         <svg
@@ -283,9 +384,11 @@ export default function Header() {
                     {/* Course 4: Cyber Security & Ethical Hacking */}
                     <Link
                       href="/cybersecurity-course-bhopal/"
+                      prefetch={true}
                       className="dropdown-course-card card-cyber"
                       role="menuitem"
-                      onClick={closeMenu}
+                      onMouseEnter={() => router.prefetch('/cybersecurity-course-bhopal/')}
+                      onClick={() => handleRouteNavigate('/cybersecurity-course-bhopal/')}
                     >
                       <div className="dropdown-course-icon-wrap icon-cyber">
                         <svg
@@ -324,9 +427,11 @@ export default function Header() {
                     {/* Course 5: Cloud Computing & DevOps */}
                     <Link
                       href="/cloud-devops-course-bhopal/"
+                      prefetch={true}
                       className="dropdown-course-card card-cloud"
                       role="menuitem"
-                      onClick={closeMenu}
+                      onMouseEnter={() => router.prefetch('/cloud-devops-course-bhopal/')}
+                      onClick={() => handleRouteNavigate('/cloud-devops-course-bhopal/')}
                     >
                       <div className="dropdown-course-icon-wrap icon-cloud">
                         <svg
@@ -367,16 +472,41 @@ export default function Header() {
                   <div className="dropdown-menu-footer">
                     <div className="dropdown-counsel-hint">
                       <span>Confused which track?</span>
-                      <Link href={counsellingHref} className="dropdown-counsel-link" onClick={closeMenu}>
-                        Free 1-on-1 Counselling &rarr;
-                      </Link>
+                      {counsellingHref.startsWith('#') ? (
+                        <a href={counsellingHref} className="dropdown-counsel-link" onClick={closeMenu}>
+                          Free 1-on-1 Counselling &rarr;
+                        </a>
+                      ) : (
+                        <Link
+                          href={counsellingHref}
+                          prefetch={true}
+                          className="dropdown-counsel-link"
+                          onClick={() => handleRouteNavigate(counsellingHref)}
+                        >
+                          Free 1-on-1 Counselling &rarr;
+                        </Link>
+                      )}
                     </div>
-                    <Link href={coursesHref} className="dropdown-all-link" onClick={closeMenu}>
-                      <span>View All 8+ Programs</span>
-                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </Link>
+                    {coursesHref.startsWith('#') ? (
+                      <a href={coursesHref} className="dropdown-all-link" onClick={closeMenu}>
+                        <span>View All 8+ Programs</span>
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </a>
+                    ) : (
+                      <Link
+                        href={coursesHref}
+                        prefetch={true}
+                        className="dropdown-all-link"
+                        onClick={() => handleRouteNavigate(coursesHref)}
+                      >
+                        <span>View All 8+ Programs</span>
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </Link>
+                    )}
                   </div>
                 </div>
               </li>
