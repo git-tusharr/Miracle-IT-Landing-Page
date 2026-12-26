@@ -150,11 +150,11 @@ export default function ThankYouPage() {
         <div className="header-inner">
           <Link href="/" className="brand-link" aria-label="Miracle IT Career Academy Homepage">
             <Image
-              src="/assets/images/miracle-it-logo.png"
-              alt="Miracle IT Career Academy"
+              src="/assets/images/miracle-it-logo-header.png"
+              alt="Miracle IT Career Academy - Powered By Miracle Infoserv"
               className="brand-logo-img"
-              width={175}
-              height={42}
+              width={126}
+              height={52}
               priority
             />
           </Link>

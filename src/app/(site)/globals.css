@@ -3275,7 +3275,7 @@ body[data-theme="light"]::before {
 /* Exact Rectangular Company Logo in Header */
 .header-brand-logo-img {
   display: block;
-  height: 48px;
+  height: 58px;
   width: auto;
   max-width: 230px;
   object-fit: contain;
@@ -3293,7 +3293,7 @@ body[data-theme="light"]::before {
     padding: 0;
   }
   .header-brand-logo-img {
-    height: 38px;
+    height: 46px;
     max-width: 185px;
   }
 }
@@ -3303,7 +3303,7 @@ body[data-theme="light"]::before {
     padding: 0;
   }
   .header-brand-logo-img {
-    height: 32px;
+    height: 38px;
     max-width: 155px;
   }
 }

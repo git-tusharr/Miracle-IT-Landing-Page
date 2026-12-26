@@ -162,11 +162,11 @@ export default function Header() {
             onClick={closeMenu}
           >
             <img
-              src="/assets/images/miracle-it-logo.png"
-              alt="Miracle IT Career Academy"
+              src="/assets/images/miracle-it-logo-header.png"
+              alt="Miracle IT Career Academy - Powered By Miracle Infoserv"
               className="header-brand-logo-img"
-              width={180}
-              height={45}
+              width={141}
+              height={58}
             />
           </Link>
 
