@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/utils/analytics';
 import { loadGsap } from '@/utils/loadGsap';
+import TechIconsBackground from './TechIconsBackground';
 
 const STEPS = [
   {
@@ -266,12 +267,8 @@ export default function CounsellingProcessSection() {
 
   return (
     <section ref={sectionRef} className="section counselling-process-section" id="counselling-process" data-theme="cyan">
-      {/* Space Stars Background */}
-      <div className="stars-bg-container" aria-hidden="true">
-        <div id="stars"></div>
-        <div id="stars2"></div>
-        <div id="stars3"></div>
-      </div>
+      {/* Floating Technology Icons Background */}
+      <TechIconsBackground />
 
       <div className="counselling-pin-wrapper" id="counsellingPinWrapper">
         <div className="counselling-sticky-viewport" id="counsellingStickyViewport">

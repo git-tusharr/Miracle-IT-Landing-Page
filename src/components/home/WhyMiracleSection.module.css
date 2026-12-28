@@ -1,0 +1,445 @@
+/* ==========================================================================
+   WhyMiracleSection Enhancements — Aurora Backdrop, 3D Tilt, Spotlight Cards,
+   Chapter-Synced Rim Glow & Crisp Slide Animations
+   ========================================================================== */
+
+.sectionWrap {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 5.5vw, 4.75rem) 0 !important;
+}
+
+/* Soft moving aurora glow behind header, stats & tablet stage */
+.auroraBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.auroraOrb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.42;
+  will-change: transform, opacity;
+  animation: auroraDrift 14s ease-in-out infinite alternate;
+}
+
+.auroraOrange {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.36) 0%, transparent 70%);
+}
+
+.auroraCyan {
+  width: 560px;
+  height: 560px;
+  top: 20%;
+  right: -180px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, transparent 70%);
+  animation-delay: -5s;
+  animation-duration: 18s;
+}
+
+.auroraBottom {
+  width: 720px;
+  height: 360px;
+  bottom: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    var(--chapter-glow, rgba(255, 122, 0, 0.28)) 0%,
+    transparent 70%
+  );
+  transition: background 0.65s ease;
+  animation: none;
+  opacity: 0.55;
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(38px, 28px, 0) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+/* Subtle top/bottom section divider hairlines */
+.sectionWrap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 122, 0, 0.45),
+    rgba(56, 189, 248, 0.45),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Enhanced Section Header */
+.headerEnhanced {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem) !important;
+  position: relative;
+  z-index: 3;
+}
+
+.tagPulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff7a00;
+  box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.7);
+  animation: tagPing 2.2s cubic-bezier(0.66, 0, 0, 1) infinite;
+}
+
+@keyframes tagPing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(255, 122, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 122, 0, 0);
+  }
+}
+
+.headingGradient {
+  background: linear-gradient(120deg, #ff9433 0%, #ffb86c 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Interactive cursor-spotlight stat cards */
+.impactCardEnhanced {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease !important;
+  transition-delay: var(--stagger, 0ms) !important;
+}
+
+.isVisible .impactCardEnhanced {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.isVisible .impactCardEnhanced:hover {
+  transform: translateY(-5px);
+  transition-delay: 0ms !important;
+}
+
+.cardSpotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.1),
+    transparent 68%
+  );
+  z-index: 0;
+}
+
+.impactCardEnhanced:hover .cardSpotlight {
+  opacity: 1;
+}
+
+/* Chapter-synced tablet glow & interactive tilt wrapper */
+.stageEnhanced {
+  position: relative;
+  z-index: 3;
+  --chapter-accent: #ff7a00;
+  --chapter-glow: rgba(255, 122, 0, 0.28);
+}
+
+.chassisTilt {
+  transform: perspective(1600px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.55s ease !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 0 0 3px #111827,
+    0 0 0 4.5px rgba(255, 255, 255, 0.08),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.34),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.9),
+    0 24px 55px -12px rgba(0, 0, 0, 0.85),
+    0 42px 90px -20px rgba(0, 0, 0, 0.92),
+    0 0 65px -10px var(--chapter-glow) !important;
+}
+
+.chassisTilt:focus {
+  outline: none;
+}
+
+.chassisTilt:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--chapter-accent, #ff7a00) 65%, transparent);
+  outline-offset: 6px;
+}
+
+@media (min-width: 768px) {
+  .stageEnhanced :global(.tablet-screen-bezel) {
+    height: clamp(475px, 55vh, 520px);
+  }
+}
+
+/* Subtle metallic sheen sweeping across the tablet when changing slides */
+.glareSweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.glareSweep::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.09),
+    transparent
+  );
+  transform: rotate(22deg);
+  animation: sweepPass 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sweepPass {
+  from {
+    left: -60%;
+    opacity: 0.9;
+  }
+  to {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+/* Subtle top glowing chapter bar inside the screen */
+.screenTopBarGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--chapter-accent), transparent);
+  opacity: 0.75;
+  z-index: 12;
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+/* Slide inner entrance stagger when active */
+.slideAnimated .slideInner {
+  opacity: 0;
+  transform: translateY(10px) scale(0.99);
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slideActive .slideInner {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Ratio bar fill sweep on active Slide 01 */
+.ratioAnimated {
+  position: relative;
+  overflow: hidden;
+}
+
+.ratioAnimated::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: ratioShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes ratioShimmer {
+  0%,
+  20% {
+    transform: translateX(-100%);
+  }
+  65%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Enhanced Pillar Card top hairline accent */
+.pillarAccent {
+  position: relative;
+  overflow: hidden;
+}
+
+.pillarAccent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--p-accent, #38bdf8), transparent);
+  opacity: 0.65;
+  transition: opacity 0.25s ease, left 0.25s ease, right 0.25s ease;
+}
+
+.pillarAccent:hover::before {
+  opacity: 1;
+  left: 4%;
+  right: 4%;
+}
+
+/* Enhanced Comparison Matrix Icons */
+.tradCell,
+.miracleCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tradIcon {
+  color: #f87171;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.miracleIcon {
+  color: #34d399;
+  font-size: 0.76rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.compRowAlt {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+/* Subtle swipe hint above HUD dots on desktop/tablet */
+.swipeHint {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .swipeHint {
+    display: block;
+    text-align: center;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(148, 163, 184, 0.75);
+    padding-bottom: 0.25rem;
+    z-index: 10;
+  }
+
+  .chassisTilt {
+    transform: none !important;
+  }
+
+  .tradIcon,
+  .miracleIcon {
+    display: none;
+  }
+}
+
+/* Progress bar laser color synced to active chapter */
+.hudProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff7a00, var(--chapter-accent, #38bdf8));
+  box-shadow: 0 0 12px var(--chapter-glow, rgba(255, 122, 0, 0.6));
+  transition:
+    width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.45s ease;
+}
+
+/* Active dot indicator synced with chapter accent */
+.dotActive {
+  background: color-mix(in srgb, var(--chapter-accent, #ff7a00) 16%, transparent) !important;
+  border-color: color-mix(in srgb, var(--chapter-accent, #ff7a00) 48%, transparent) !important;
+  color: var(--chapter-accent, #ff9433) !important;
+}
+
+.dotActive .dotNumActive {
+  background: color-mix(in srgb, var(--chapter-accent, #ff7a00) 35%, transparent) !important;
+  color: #ffffff !important;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sealRingSpin {
+  transform-origin: 32px 32px;
+  animation: spinSlow 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auroraOrb,
+  .tagPulse,
+  .ratioAnimated::after,
+  .sealRingSpin,
+  .glareSweep::after {
+    animation: none !important;
+  }
+
+  .impactCardEnhanced {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .chassisTilt {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .slideAnimated .slideInner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
