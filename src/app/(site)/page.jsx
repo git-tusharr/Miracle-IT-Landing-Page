@@ -3,6 +3,7 @@ import Footer from '@/components/layout/Footer';
 import MobileStickyCTA from '@/components/layout/MobileStickyCTA';
 
 import HeroSection from '@/components/home/HeroSection';
+import RecentCampaignsSection from '@/components/home/RecentCampaignsSection';
 import PlacedStudentsSection from '@/components/home/PlacedStudentsSection';
 import AccreditationsSection from '@/components/home/AccreditationsSection';
 import InstituteTieupsSection from '@/components/home/InstituteTieupsSection';
@@ -23,6 +24,7 @@ export default function HomePage() {
       <Header />
       <main id="main-content">
         <HeroSection />
+        <RecentCampaignsSection />
         <PlacedStudentsSection />
         <AccreditationsSection />
         <InstituteTieupsSection />
