@@ -14,7 +14,6 @@ const MENTORS = [
     role: 'Full Stack & Database Mentor',
     track: 'Full Stack & Web',
     experience: '21+ Yrs',
-    tone: 'toneOrange',
     image: `${PORTRAITS_BASE}/rajesh-kumar-mishra.jpg`,
     imageAlt: 'Portrait of Rajesh Kumar Mishra, Full Stack & Database Mentor',
     bio: 'Over two decades of experience across modern JavaScript ecosystems, full-stack web architecture, and enterprise relational databases — mentoring students to build production-grade applications from the ground up.',
@@ -43,7 +42,6 @@ const MENTORS = [
     role: 'Full Stack & Data Analysis Mentor',
     track: 'Python & Data Analysis',
     experience: '16+ Yrs',
-    tone: 'toneEmerald',
     image: `${PORTRAITS_BASE}/neeraj-kumar.jpg`,
     imageAlt: 'Portrait of Neeraj Kumar, Full Stack & Data Analysis Mentor',
     bio: '16+ years of experience in building robust, scalable and high-performance web applications. Expert in Data Analysis to turn raw data into actionable insights and drive data-driven decisions.',
@@ -68,7 +66,6 @@ const MENTORS = [
     role: 'Lead ML Engineer',
     track: 'AI, ML & Gen AI',
     experience: '7+ Yrs',
-    tone: 'toneCyan',
     image: `${PORTRAITS_BASE}/deepak-patel.jpg`,
     imageAlt: 'Portrait of Deepak Patel, Lead ML Engineer',
     bio: 'Leading applied machine learning, generative AI, and agentic automation tracks — helping learners bridge data science fundamentals with practical AI engineering workflows.',
@@ -88,7 +85,6 @@ const MENTORS = [
     role: 'Chief Technology Officer (CTO)',
     track: 'Cloud, DevOps & Systems',
     experience: '7+ Yrs',
-    tone: 'toneBlue',
     image: `${PORTRAITS_BASE}/alok-singh.jpg`,
     imageAlt: 'Portrait of Alok Singh, Chief Technology Officer (CTO)',
     bio: 'Guiding system architecture, cloud deployment, DevOps practices, and core problem-solving across engineering cohorts so graduates step into real software teams with confidence.',
@@ -137,6 +133,12 @@ export default function OurMentorsSection() {
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
       selectMentor((index - 1 + MENTORS.length) % MENTORS.length);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      selectMentor(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      selectMentor(MENTORS.length - 1);
     }
   };
 
@@ -144,35 +146,39 @@ export default function OurMentorsSection() {
     <section
       className={styles.section}
       id="our-mentors"
-      data-theme="obsidian"
+      data-theme="light"
       aria-labelledby="our-mentors-heading"
     >
       <div className={`container ${styles.inner}`}>
-        <div className={styles.header}>
-          <span className={styles.pill}>
-            <span className={styles.pillDot} aria-hidden="true"></span>
-            OUR MENTORS &amp; LEADERSHIP
-          </span>
-          <h2 id="our-mentors-heading" className={styles.title}>
-            Learn Directly From Industry Veterans
-          </h2>
-          <p className={styles.subtitle}>
-            Hands-on classroom mentorship led by experienced engineers, analysts, ML leads, and architects committed to real-world project mastery.
-          </p>
-          <div className={styles.summaryRow} aria-label="Mentor highlights">
-            <span className={styles.summaryChip}>
-              <strong>51+ Yrs</strong> Combined Experience
-            </span>
-            <span className={styles.summaryChip}>
-              <strong>4 Core</strong> Industry Mentors
-            </span>
-            <span className={styles.summaryChip}>
-              Full Stack · Data · AI/ML · Cloud
-            </span>
+        {/* Editorial Header */}
+        <header className={styles.header}>
+          <div className={styles.headerCopy}>
+            <p className={styles.kicker}>
+              <span className={styles.kickerRule} aria-hidden="true"></span>
+              Our Mentors &amp; Leadership
+            </p>
+            <h2 id="our-mentors-heading" className={styles.title}>
+              Learn Directly From Industry Veterans
+            </h2>
+            <p className={styles.subtitle}>
+              Hands-on classroom mentorship led by experienced engineers, analysts, ML leads, and architects focused on real-world project work.
+            </p>
           </div>
-        </div>
 
-        {/* Interactive Mentor Selector Tabs */}
+          <dl className={styles.stats} aria-label="Mentor highlights">
+            <div className={styles.statItem}>
+              <dt className={styles.statValue}>51+ yrs</dt>
+              <dd className={styles.statLabel}>Combined experience</dd>
+            </div>
+            <div className={styles.statDivider} aria-hidden="true"></div>
+            <div className={styles.statItem}>
+              <dt className={styles.statValue}>4</dt>
+              <dd className={styles.statLabel}>Core track mentors</dd>
+            </div>
+          </dl>
+        </header>
+
+        {/* Quiet Tab Strip Roster */}
         <div
           className={styles.roster}
           role="tablist"
@@ -189,35 +195,36 @@ export default function OurMentorsSection() {
                 aria-selected={isActive}
                 aria-controls={`mentor-panel-${mentor.id}`}
                 tabIndex={isActive ? 0 : -1}
-                className={`${styles.tabCard} ${styles[mentor.tone]}${isActive ? ` ${styles.tabCardActive}` : ''}`}
+                className={`${styles.tabButton}${isActive ? ` ${styles.tabButtonActive}` : ''}`}
                 onClick={() => selectMentor(index)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
               >
-                <div className={styles.tabAvatarWrap}>
+                <span className={styles.tabAvatarWrap}>
                   <img
                     src={mentor.image}
-                    alt={mentor.name}
+                    alt=""
                     className={styles.tabAvatar}
                     loading="lazy"
                   />
-                </div>
-                <div className={styles.tabInfo}>
-                  <span className={styles.tabExp}>{mentor.experience} Exp</span>
+                </span>
+                <span className={styles.tabMeta}>
                   <span className={styles.tabName}>{mentor.name}</span>
-                  <span className={styles.tabTrack}>{mentor.track}</span>
-                </div>
+                  <span className={styles.tabSub}>
+                    {mentor.track} · {mentor.experience}
+                  </span>
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Interactive Mentor Spotlight Panel */}
-        <div
+        {/* Clean Editorial Spotlight */}
+        <article
           key={activeMentor.id}
           id={`mentor-panel-${activeMentor.id}`}
           role="tabpanel"
           aria-labelledby={`mentor-tab-${activeMentor.id}`}
-          className={`${styles.spotlight} ${styles[activeMentor.tone]}`}
+          className={styles.spotlight}
         >
           <div className={styles.portraitCol}>
             <div className={styles.portraitFrame}>
@@ -226,33 +233,26 @@ export default function OurMentorsSection() {
                 alt={activeMentor.imageAlt}
                 className={styles.portraitImg}
               />
-              <div className={styles.portraitScrim} aria-hidden="true"></div>
-              <span className={styles.expBadge}>
-                {activeMentor.experience} Experience
+            </div>
+            <div className={styles.portraitMeta}>
+              <span>{activeMentor.experience} industry experience</span>
+              <span className={styles.counter} aria-hidden="true">
+                {String(activeIndex + 1).padStart(2, '0')} / {String(MENTORS.length).padStart(2, '0')}
               </span>
-              <div className={styles.portraitCaption}>
-                <span className={styles.portraitCaptionLabel}>{activeMentor.track}</span>
-                <span className={styles.portraitCaptionRole}>{activeMentor.role}</span>
-              </div>
             </div>
           </div>
 
           <div className={styles.detailsCol}>
-            <div className={styles.topBar}>
-              <span className={styles.trackPill}>
-                {activeMentor.track}
-              </span>
+            <div className={styles.topRow}>
+              <span className={styles.trackLabel}>{activeMentor.track}</span>
               <div className={styles.navControls}>
-                <span className={styles.navCounter} aria-hidden="true">
-                  0{activeIndex + 1} / 0{MENTORS.length}
-                </span>
                 <button
                   type="button"
                   className={styles.navBtn}
                   onClick={handlePrev}
                   aria-label="Previous mentor"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <polyline points="15 18 9 12 15 6" />
                   </svg>
                 </button>
@@ -262,20 +262,22 @@ export default function OurMentorsSection() {
                   onClick={handleNext}
                   aria-label="Next mentor"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6" />
                   </svg>
                 </button>
               </div>
             </div>
 
-            <div className={styles.nameRow}>
-              <h3 className={styles.mentorName}>{activeMentor.name}</h3>
+            <h3 className={styles.mentorName}>
+              {activeMentor.name}
               {activeMentor.qualification && (
-                <span className={styles.qualification}>{activeMentor.qualification}</span>
+                <span className={styles.qualification}>, {activeMentor.qualification}</span>
               )}
-            </div>
+            </h3>
             <p className={styles.mentorRole}>{activeMentor.role}</p>
+
+            <div className={styles.divider} aria-hidden="true"></div>
 
             <p className={styles.bio}>{activeMentor.bio}</p>
 
@@ -291,26 +293,26 @@ export default function OurMentorsSection() {
               {activeMentor.skillGroups ? (
                 <div className={styles.skillGroups}>
                   {activeMentor.skillGroups.map((group) => (
-                    <div key={group.title} className={styles.skillGroupCard}>
+                    <div key={group.title} className={styles.skillGroup}>
                       <p className={styles.skillGroupTitle}>{group.title}</p>
-                      <div className={styles.skillsList}>
+                      <ul className={styles.skillsList}>
                         {group.items.map((skill) => (
-                          <span key={skill} className={styles.skillChip}>
+                          <li key={skill} className={styles.skillItem}>
                             {skill}
-                          </span>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className={styles.skillsList}>
+                <ul className={styles.skillsList}>
                   {activeMentor.skills.map((skill) => (
-                    <span key={skill} className={styles.skillChip}>
+                    <li key={skill} className={styles.skillItem}>
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
             </div>
 
@@ -326,8 +328,7 @@ export default function OurMentorsSection() {
                   })
                 }
               >
-                <span>Book Free Counselling Session</span>
-                <span aria-hidden="true">→</span>
+                Book Free Counselling Session
               </Link>
               <Link
                 href={activeMentor.courseHref}
@@ -341,11 +342,11 @@ export default function OurMentorsSection() {
                 }
               >
                 <span>{activeMentor.courseLabel}</span>
-                <span aria-hidden="true">→</span>
+                <span className={styles.arrow} aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
   );
