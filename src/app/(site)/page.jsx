@@ -10,6 +10,7 @@ import InstituteTieupsSection from '@/components/home/InstituteTieupsSection';
 import StudentVideoReviewSection from '@/components/home/StudentVideoReviewSection';
 import CoursesSection from '@/components/home/CoursesSection';
 import WhyMiracleSection from '@/components/home/WhyMiracleSection';
+import OurMentorsSection from '@/components/home/OurMentorsSection';
 import LearningExperienceSection from '@/components/home/LearningExperienceSection';
 import WhoCanJoinSection from '@/components/home/WhoCanJoinSection';
 import CounsellingProcessSection from '@/components/home/CounsellingProcessSection';
@@ -31,6 +32,7 @@ export default function HomePage() {
         <StudentVideoReviewSection />
         <CoursesSection />
         <WhyMiracleSection />
+        <OurMentorsSection />
         <LearningExperienceSection />
         <WhoCanJoinSection />
         <CounsellingProcessSection />
