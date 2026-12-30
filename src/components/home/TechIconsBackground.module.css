@@ -41,7 +41,37 @@
 .iconsLayer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   z-index: 1;
+}
+
+/* Seamless continuous upward parallax tracks (mirrors the previous starfield) */
+.layerTrack {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: scrollUp var(--layer-dur, 38s) linear infinite;
+}
+
+.layerTile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.layerTileClone {
+  top: 100%;
+  bottom: auto;
+}
+
+@keyframes scrollUp {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
 }
 
 .iconBadge {
@@ -67,9 +97,7 @@
   color: var(--accent, #38bdf8);
   opacity: var(--opacity, 0.55);
   filter: blur(var(--blur, 0px));
-  transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
-  will-change: transform;
-  animation: floatDrift var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate;
+  transform: rotate(var(--rot, 0deg));
 }
 
 .iconBadge svg {
@@ -95,18 +123,6 @@
   min-width: calc(var(--size, 48px) + 6px);
   height: auto;
   padding: 9px 10px 7px;
-}
-
-@keyframes floatDrift {
-  0% {
-    transform: translate3d(0, -10px, 0) rotate(calc(var(--rot, 0deg) - 4deg));
-  }
-  50% {
-    transform: translate3d(var(--drift-x, 8px), 6px, 0) rotate(calc(var(--rot, 0deg) + 2deg));
-  }
-  100% {
-    transform: translate3d(calc(var(--drift-x, 8px) * -0.5), 14px, 0) rotate(calc(var(--rot, 0deg) + 5deg));
-  }
 }
 
 /* Tablet: slightly softer & hide innermost items */
@@ -145,7 +161,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .iconBadge {
+  .layerTrack {
     animation: none !important;
   }
 }

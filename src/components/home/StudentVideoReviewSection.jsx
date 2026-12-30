@@ -155,7 +155,7 @@ export default function StudentVideoReviewSection() {
         if (!muted) {
           video.muted = true;
           setIsMuted(true);
-          video.play().catch(() => {});
+          video.play().catch(() => { });
         }
       });
     }
@@ -493,7 +493,7 @@ export default function StudentVideoReviewSection() {
     }
 
     if (video.paused) {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     } else {
       video.pause();
     }
@@ -543,7 +543,7 @@ export default function StudentVideoReviewSection() {
         playWithSound(0, 'fullscreen');
       }
       if (video.requestFullscreen) {
-        video.requestFullscreen().catch(() => {});
+        video.requestFullscreen().catch(() => { });
       } else if (video.webkitEnterFullscreen) {
         video.webkitEnterFullscreen();
       }
@@ -671,9 +671,8 @@ export default function StudentVideoReviewSection() {
                     <button
                       key={`${activeReview.id}-${ch.id}`}
                       type="button"
-                      className={`${styles.chapterBtn} ${
-                        isActive ? styles.chapterBtnActive : ''
-                      }`}
+                      className={`${styles.chapterBtn} ${isActive ? styles.chapterBtnActive : ''
+                        }`}
                       onClick={() => playWithSound(ch.time, `chapter_${ch.id}`)}
                     >
                       <span className={styles.chapterTime}>
@@ -766,9 +765,8 @@ export default function StudentVideoReviewSection() {
           {/* Right Column: 3D Rotating Auto-Advance Video Carousel */}
           <div ref={stageRef} className={styles.stageWrap} data-interactive-ui="true">
             <div
-              className={`${styles.stageAura} ${
-                activeSoundPlaying ? styles.stageAuraActive : ''
-              }`}
+              className={`${styles.stageAura} ${activeSoundPlaying ? styles.stageAuraActive : ''
+                }`}
               aria-hidden="true"
             />
 
@@ -853,11 +851,11 @@ export default function StudentVideoReviewSection() {
                       onKeyDown={
                         !isCenter
                           ? (e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                selectSlide(idx, 'side_card_key');
-                              }
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              selectSlide(idx, 'side_card_key');
                             }
+                          }
                           : undefined
                       }
                       role={!isCenter ? 'button' : undefined}
@@ -867,13 +865,11 @@ export default function StudentVideoReviewSection() {
                       }
                     >
                       <div
-                        className={`${styles.phoneFrame} ${
-                          isCenter ? styles.phoneFrameActive : styles.phoneFrameSide
-                        } ${
-                          isCenter && activeSoundPlaying
+                        className={`${styles.phoneFrame} ${isCenter ? styles.phoneFrameActive : styles.phoneFrameSide
+                          } ${isCenter && activeSoundPlaying
                             ? styles.phoneFramePlaying
                             : ''
-                        }`}
+                          }`}
                       >
                         <div
                           className={styles.videoShell}
@@ -941,9 +937,8 @@ export default function StudentVideoReviewSection() {
                           {isCenter && (isPreviewMode || !isPlaying || isEnded) && (
                             <button
                               type="button"
-                              className={`${styles.centerOverlay} ${
-                                isPreviewMode ? styles.centerOverlayPreview : ''
-                              }`}
+                              className={`${styles.centerOverlay} ${isPreviewMode ? styles.centerOverlayPreview : ''
+                                }`}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 if (isPreviewMode || isEnded) {
@@ -1214,9 +1209,8 @@ export default function StudentVideoReviewSection() {
                       role="tab"
                       aria-selected={isActive}
                       aria-label={`Review ${idx + 1}: ${review.name}`}
-                      className={`${styles.navDot} ${
-                        isActive ? styles.navDotActive : ''
-                      }`}
+                      className={`${styles.navDot} ${isActive ? styles.navDotActive : ''
+                        }`}
                       onClick={() => selectSlide(idx, 'dot')}
                     >
                       {isActive && (
